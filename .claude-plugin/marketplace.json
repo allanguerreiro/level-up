@@ -1,0 +1,14 @@
+{
+  "name": "level-up",
+  "description": "Marketplace do Level Up, plugin de estudos para o ensino médio e o ENEM.",
+  "owner": {
+    "name": "Allan Guerreiro Carneiro"
+  },
+  "plugins": [
+    {
+      "name": "level-up",
+      "source": "./",
+      "description": "Mentor de estudos para o ensino médio e o ENEM."
+    }
+  ]
+}

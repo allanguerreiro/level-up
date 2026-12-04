@@ -1,0 +1,33 @@
+{
+  "name": "level-up",
+  "displayName": "Level Up",
+  "version": "0.1.0",
+  "description": "Mentor de estudos para o ensino médio e o ENEM: aulas sob medida por disciplina, redação, planejamento, cartões diários de revisão e gamificação.",
+  "author": {
+    "name": "Allan Guerreiro Carneiro"
+  },
+  "repository": "https://github.com/allanguerreiro/level-up",
+  "keywords": [
+    "enem",
+    "ensino-medio",
+    "estudos",
+    "educacao",
+    "flashcards",
+    "redacao",
+    "pt-br"
+  ],
+  "userConfig": {
+    "servidor_url": {
+      "type": "string",
+      "title": "Endereço do servidor do Level Up (fase 2)",
+      "description": "Opcional. Deixe em branco para guardar tudo no computador. Para usar a nuvem, cole o endereço do servidor, por exemplo https://levelup-mcp.seu-usuario.workers.dev",
+      "default": "https://levelup.invalid"
+    },
+    "codigo_acesso": {
+      "type": "string",
+      "title": "Código de acesso do Level Up (fase 2)",
+      "description": "Opcional. O código LU-… gerado na página /entrar do servidor. Deixe em branco para o modo local.",
+      "sensitive": true
+    }
+  }
+}
