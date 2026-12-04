@@ -45,6 +45,10 @@ Para atualizar depois de mudar o código: `npm run deploy` (e `npm run db:migrat
 
 ## Criar uma turma
 
+O jeito mais fácil é pela página `https://levelup-mcp.<seu-subdominio>.workers.dev/admin`: digite o nome da turma e a senha de administração (`ADMIN_TOKEN`). A página mostra o código da turma e os links de cadastro e do placar.
+
+Também dá para criar pelo terminal:
+
 ```bash
 curl -X POST https://levelup-mcp.<seu-subdominio>.workers.dev/admin/turmas \
   -H "Authorization: Bearer <ADMIN_TOKEN>" \

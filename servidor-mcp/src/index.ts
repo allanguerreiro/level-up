@@ -7,6 +7,7 @@
 //   GET  /placar/<código da turma> página só de leitura do placar
 //   GET  /api/placar/<turma>       o mesmo placar em JSON
 //   POST /admin/turmas             cria turma (Authorization: Bearer <ADMIN_TOKEN>)
+//   GET  /admin  POST /admin       página para criar turma com a senha de administração
 
 import { createMcpHandler } from "agents/mcp/server";
 import placarHtml from "../placar-web/placar.html";
@@ -100,6 +101,46 @@ async function criarTurma(request: Request, env: Env): Promise<Response> {
   return json({ codigo_turma: codigo, nome, entrar: `${base}/entrar`, placar: `${base}/placar/${codigo}` }, 201);
 }
 
+function formularioAdmin(erro = "", nome = "") {
+  return pagina(
+    "Criar turma",
+    `<h1>Level Up · criar turma</h1>
+<p>Página de administração. Use a senha de administração (o <code>ADMIN_TOKEN</code> criado na publicação).</p>
+${erro ? `<p class="aviso">${esc(erro)}</p>` : ""}
+<form method="post" action="/admin">
+<label for="nome">Nome da turma</label>
+<input id="nome" name="nome" required maxlength="60" placeholder="ex.: 3º B 2027" value="${esc(nome)}">
+<small>Não use o nome da escola nem da cidade.</small>
+<label for="senha">Senha de administração</label>
+<input id="senha" name="senha" type="password" required autocomplete="current-password">
+<button type="submit">Criar turma</button>
+</form>`,
+    erro ? 400 : 200,
+  );
+}
+
+async function criarTurmaPelaPagina(request: Request, env: Env): Promise<Response> {
+  const form = await request.formData();
+  const nome = String(form.get("nome") ?? "").trim();
+  const senha = String(form.get("senha") ?? "");
+  if (!env.ADMIN_TOKEN || !iguaisSeguro(senha, env.ADMIN_TOKEN)) {
+    await new Promise((r) => setTimeout(r, 1000)); // atrasa tentativas de adivinhar a senha
+    return formularioAdmin("Senha de administração incorreta.", nome);
+  }
+  if (!nome || nome.length > 60) return formularioAdmin("Informe o nome da turma (até 60 caracteres).", nome);
+  const codigo = gerarCodigoTurma();
+  await env.DB.prepare("INSERT INTO turmas (codigo, nome, criada_em) VALUES (?, ?, ?)").bind(codigo, nome, hoje(env)).run();
+  const base = new URL(request.url).origin;
+  return pagina(
+    "Turma criada",
+    `<h1>Turma criada: ${esc(nome)}</h1>
+<p>Código da turma:</p><span class="codigo">${esc(codigo)}</span>
+<p>Passe para os alunos o código e o link de cadastro: <a href="/entrar">${esc(base)}/entrar</a></p>
+<p>Placar da turma: <a href="/placar/${esc(codigo)}">${esc(base)}/placar/${esc(codigo)}</a></p>
+<p><a href="/admin">Criar outra turma</a></p>`,
+  );
+}
+
 async function mcp(request: Request, env: Env, ctx: ExecutionContext, codigoNaUrl: string | null): Promise<Response> {
   const url = new URL(request.url);
   const codigo = codigoNaUrl ?? request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
@@ -137,6 +178,10 @@ export default {
         return placar ? json(placar) : json({ erro: "Turma não encontrada." }, 404);
       }
       if (url.pathname === "/admin/turmas" && request.method === "POST") return await criarTurma(request, env);
+      if (url.pathname === "/admin") {
+        if (request.method === "POST") return await criarTurmaPelaPagina(request, env);
+        return formularioAdmin();
+      }
       if (url.pathname === "/") {
         return pagina(
           "Início",
