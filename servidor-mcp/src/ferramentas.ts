@@ -33,7 +33,12 @@ async function executar(fn: () => Promise<unknown>) {
   try {
     return resposta(await fn());
   } catch (e) {
-    const msg = e instanceof ErroDeUso ? e.message : "Erro interno do servidor do Level Up. Tente de novo em instantes.";
+    const msg =
+      e instanceof ErroDeUso
+        ? e.message
+        : String(e).includes("no such table")
+          ? "O servidor do Level Up foi publicado sem criar as tabelas do banco. Quem publicou precisa rodar `npm run db:migrate:remote` na pasta servidor-mcp."
+          : "Erro interno do servidor do Level Up. Tente de novo em instantes.";
     if (!(e instanceof ErroDeUso)) console.error(e);
     return { content: [{ type: "text" as const, text: msg }], isError: true };
   }

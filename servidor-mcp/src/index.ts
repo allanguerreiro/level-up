@@ -148,6 +148,12 @@ export default {
       return json({ erro: "Não encontrado." }, 404);
     } catch (e) {
       console.error(e);
+      if (String(e).includes("no such table")) {
+        return json(
+          { erro: "O banco de dados ainda não tem as tabelas. Rode `npm run db:migrate:remote` na pasta servidor-mcp e tente de novo." },
+          503,
+        );
+      }
       return json({ erro: "Erro interno." }, 500);
     }
   },
