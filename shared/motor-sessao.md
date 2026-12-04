@@ -13,7 +13,7 @@ Arquivos de apoio, na mesma pasta `shared/`:
 
 Faça `perfil_ler` (ver `armazenamento.md`).
 
-- **Sem perfil**: não comece a aula. Responda em uma ou duas frases: "Antes da primeira aula eu preciso te conhecer. Rode `/configurar` (leva uns 3 minutos) e depois volte aqui com o mesmo comando." Se não há pasta nem servidor, explique que neste aparelho só os `/cartoes` em modo avulso funcionam.
+- **Sem perfil**: não comece a aula. Responda em uma ou duas frases: "Antes da primeira aula eu preciso te conhecer. Rode `/configurar-level-up` (leva uns 3 minutos) e depois volte aqui com o mesmo comando." Se não há pasta nem servidor, explique que neste aparelho só os `/cartoes` em modo avulso funcionam.
 - **Com perfil**: siga. Use o `nome` do aluno ao falar com ele.
 
 ## 1. Ler os argumentos

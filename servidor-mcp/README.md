@@ -73,7 +73,7 @@ A resposta traz o `codigo_turma` (por exemplo, `T-ABCD-EF`), o link de cadastro 
 3. Conectar:
    - **App do Claude (computador, celular, tablet):** Configurações → Conectores → Adicionar conector personalizado, com a URL `https://<servidor>/mcp/<código de acesso>`.
    - **Claude Code (plugin `level-up`):** nas opções do plugin (`/plugin` → level-up → configurar), preencher o endereço do servidor e o código de acesso.
-4. Rodar `/configurar` (ou `/configurar nuvem` para levar o progresso que já está no computador).
+4. Rodar `/configurar-level-up` (ou `/configurar-level-up nuvem` para levar o progresso que já está no computador).
 
 ## Placar
 
@@ -94,13 +94,13 @@ A resposta traz o `codigo_turma` (por exemplo, `T-ABCD-EF`), o link de cadastro 
 | `levelup_material_salvar` / `levelup_material_ler` | Aulas, planos e cartões |
 | `levelup_placar` | Ranking da turma (liga semanal e evolução) |
 | `levelup_dados_apagar` | Exclusão de todos os dados do aluno |
-| `levelup_importar_local` | Migração do modo local (usada pelo `/configurar nuvem`) |
+| `levelup_importar_local` | Migração do modo local (usada pelo `/configurar-level-up nuvem`) |
 
 ## Privacidade e segurança
 
 - O banco guarda o código de acesso só como hash SHA-256. Quem tem o código acessa os dados daquele aluno, por isso ele deve ser tratado como senha. No app do Claude, o código vai na URL do conector.
 - Dados guardados: apelido, turma, perfil de estudo (o texto do `perfil.md`), atividades com data e XP, acertos, notas de redação e simulado, medalhas, fila de revisão, caderno de erros e materiais de estudo.
-- `/configurar apagar` (ferramenta `levelup_dados_apagar`) apaga tudo do aluno, inclusive o código.
+- `/configurar-level-up apagar` (ferramenta `levelup_dados_apagar`) apaga tudo do aluno, inclusive o código.
 - Se o servidor for usado com uma turma, peça autorização dos responsáveis e explique quais dados são guardados.
 - A página `/entrar` não tem limite de cadastros por pessoa. Se for divulgar o endereço publicamente, considere ativar uma regra de limite de requisições (rate limiting) no painel da Cloudflare.
 

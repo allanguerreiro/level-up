@@ -37,7 +37,7 @@ O level-up é um plugin de skills que acompanha um aluno do 1º ao 3º ano do en
 
 | Comando | O que faz |
 | --- | --- |
-| `/configurar` | Setup inicial e atualização do perfil |
+| `/configurar-level-up` | Setup inicial e atualização do perfil |
 | `/matematica`, `/portugues`, `/fisica`, `/quimica`, `/biologia`, `/historia`, `/geografia`, `/ingles`, `/espanhol`, `/filosofia`, `/sociologia` | Sessão de estudo de uma disciplina |
 | `/redacao` | Tema, correção por competência e repertório |
 | `/planejamento` | Intensivo para prova, plano semanal/mensal/anual, plano ENEM |
@@ -70,7 +70,7 @@ level-up/
 │       ├── anki.csv           # modelo de exportação de flashcards
 │       └── agenda.ics         # modelo de exportação do plano
 └── skills/
-    ├── configurar/SKILL.md
+    ├── configurar-level-up/SKILL.md
     ├── matematica/SKILL.md
     ├── portugues/SKILL.md
     ├── fisica/SKILL.md
@@ -96,7 +96,7 @@ servidor-mcp/                  # fase 2, projeto separado do plugin
 
 Nomes de skills e pastas ficam sem acento e em minúsculas, para os comandos funcionarem (`/matematica`, não `/Matemática`).
 
-**Dados do aluno (criados pelo `/configurar` na pasta de estudos)**
+**Dados do aluno (criados pelo `/configurar-level-up` na pasta de estudos)**
 
 ```
 <pasta-de-estudos>/
@@ -119,7 +119,7 @@ Regras:
 - Ao escrever em `CLAUDE.md` ou `AGENTS.md` existentes, acrescentar o bloco entre marcadores `<!-- level-up:inicio -->` e `<!-- level-up:fim -->`, sem apagar o resto.
 - Nenhuma skill lê ou grava arquivos diretamente: todas passam pela camada de dados de `shared/armazenamento.md`.
 - XP, streak e nível são recalculados a partir do histórico de `progresso.json` (fase 1) ou devolvidos pelo servidor (fase 2), seguindo `shared/pontuacao.md`.
-- Toda skill de disciplina verifica se existe perfil; se não existir, orienta o aluno a rodar `/configurar` primeiro.
+- Toda skill de disciplina verifica se existe perfil; se não existir, orienta o aluno a rodar `/configurar-level-up` primeiro.
 
 ## Armazenamento e uso no celular
 
@@ -154,7 +154,7 @@ CSV do Anki e agenda `.ics` são arquivos de texto. O Claude escreve os dois dir
 - Identificação sem dados pessoais: no cadastro, o aluno recebe um código de acesso e entra numa turma por um código de turma. Nada de e-mail ou nome completo.
 - O servidor calcula XP, streak e o limite diário de XP. Isso tira o cálculo do modelo e dificulta trapaça no ranking.
 - Uma página web só de leitura mostra o placar de cada turma.
-- `/configurar nuvem` migra os arquivos locais para o servidor. `/configurar apagar` exclui todos os dados do aluno no servidor.
+- `/configurar-level-up nuvem` migra os arquivos locais para o servidor. `/configurar-level-up apagar` exclui todos os dados do aluno no servidor.
 
 | Ferramenta do servidor | Função |
 | --- | --- |
@@ -167,9 +167,9 @@ CSV do Anki e agenda `.ics` são arquivos de texto. O Claude escreve os dois dir
 | `levelup_placar` | Ranking da turma (liga semanal e evolução) |
 | `levelup_dados_apagar` | Exclusão de todos os dados do aluno |
 
-## Skill /configurar (setup)
+## Skill /configurar-level-up (setup)
 
-O `/configurar` faz uma entrevista curta, grava `estudos/perfil.md` e prepara os arquivos de dados. Pode ser rodado de novo a qualquer momento: nesse caso mostra o perfil atual e pergunta só o que o aluno quer mudar.
+O `/configurar-level-up` faz uma entrevista curta, grava `estudos/perfil.md` e prepara os arquivos de dados. Pode ser rodado de novo a qualquer momento: nesse caso mostra o perfil atual e pergunta só o que o aluno quer mudar.
 
 **Comportamento**
 
@@ -444,7 +444,7 @@ Os usuários são em geral menores de idade.
 
 - No ranking, só apelido. Nunca nome completo, escola, cidade, e-mail ou foto.
 - Modo local: os dados ficam só no computador do aluno.
-- Modo nuvem: o servidor guarda só o necessário (perfil de estudo, progresso, materiais), identificado por código de acesso, sem dados pessoais. O aluno pode apagar tudo com `/configurar apagar`.
+- Modo nuvem: o servidor guarda só o necessário (perfil de estudo, progresso, materiais), identificado por código de acesso, sem dados pessoais. O aluno pode apagar tudo com `/configurar-level-up apagar`.
 - O README deve recomendar autorização dos responsáveis quando o plugin for usado em grupo ou turma, e explicar quais dados o servidor guarda.
 
 **Bem-estar**
@@ -460,7 +460,7 @@ Implementar em quatro etapas, testando cada uma antes da seguinte.
 
 1. **Base**
    - `plugin.json` (nome `level-up`, versão `0.1.0`), README, `shared/` completo (incluindo `armazenamento.md` no modo local), templates.
-   - `/configurar`.
+   - `/configurar-level-up`.
 2. **Disciplinas**
    - `/matematica` primeiro, como referência. Testar o fluxo inteiro antes de replicar.
    - Depois as demais disciplinas e `/redacao` (com `references/competencias.md`).
@@ -469,21 +469,21 @@ Implementar em quatro etapas, testando cada uma antes da seguinte.
    - `/placar` local.
 4. **Nuvem (fase 2)**
    - `servidor-mcp/` com as ferramentas `levelup_*`, cálculo de XP e streak, turmas e página de placar.
-   - Modo nuvem em `armazenamento.md`, `.mcp.json`, `/configurar nuvem` e `/configurar apagar`.
+   - Modo nuvem em `armazenamento.md`, `.mcp.json`, `/configurar-level-up nuvem` e `/configurar-level-up apagar`.
    - Teste no app do Claude pelo celular.
 
 **Critérios de aceite**
 
 - [ ] O plugin passa em `claude plugin validate`, e todo `SKILL.md` tem `name` e `description` com frases de disparo em português.
 - [ ] Nada no plugin exige Python ou outro programa instalado; tudo funciona num computador Windows sem Python.
-- [ ] `/configurar` numa pasta vazia cria `perfil.md`, `progresso.json`, `caderno-de-erros.md`, `revisoes.json` e os blocos em `CLAUDE.md`, `AGENTS.md` e `.github/copilot-instructions.md`.
-- [ ] Rodar `/configurar` de novo não apaga o progresso nem o conteúdo existente nos arquivos de instrução.
+- [ ] `/configurar-level-up` numa pasta vazia cria `perfil.md`, `progresso.json`, `caderno-de-erros.md`, `revisoes.json` e os blocos em `CLAUDE.md`, `AGENTS.md` e `.github/copilot-instructions.md`.
+- [ ] Rodar `/configurar-level-up` de novo não apaga o progresso nem o conteúdo existente nos arquivos de instrução.
 - [ ] `/matematica Adição, Subtração, Números Naturais, Mínimo Múltiplo Comum 1 hora` mostra um roteiro de cerca de 60 minutos, trata os assuntos como revisão de base, corrige exercícios um por vez, salva a aula e soma XP.
 - [ ] `/matematica` sem argumentos pergunta assuntos e duração.
-- [ ] Qualquer skill de disciplina sem perfil orienta a rodar `/configurar`.
+- [ ] Qualquer skill de disciplina sem perfil orienta a rodar `/configurar-level-up`.
 - [ ] `/planejamento intensivo quimica 5 estequiometria, balanceamento` gera 5 dias com simulado no penúltimo e revisão leve no último.
 - [ ] `/cartoes` usa a fila de revisão vencida e não dá XP duas vezes no mesmo dia.
 - [ ] XP, streak (com o dia de descanso), multiplicador e limite diário do ranking batem com `pontuacao.md` em 3 cenários de exemplo escritos no próprio arquivo.
 - [ ] Fase 2: perfil e progresso criados no computador aparecem no celular pelo mesmo código de acesso.
-- [ ] Fase 2: o placar não expõe nenhum dado além dos listados na seção de ranking, e `/configurar apagar` remove tudo do aluno.
+- [ ] Fase 2: o placar não expõe nenhum dado além dos listados na seção de ranking, e `/configurar-level-up apagar` remove tudo do aluno.
 - [ ] O README explica instalação, os comandos, a tarefa agendada dos cartões, como conectar o servidor no celular e a nota sobre privacidade.

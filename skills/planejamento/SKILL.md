@@ -18,7 +18,7 @@ Arquivos de apoio:
 
 ## Antes de tudo
 
-1. `perfil_ler`. Sem perfil: oriente a rodar `/configurar` primeiro.
+1. `perfil_ler`. Sem perfil: oriente a rodar `/configurar-level-up` primeiro.
 2. Leia também: `progresso_ler` (o que foi feito), `revisoes_ler` (o que vence no período), `erros_ler` (erros abertos) e `material_ler` em `planos/` (plano em andamento).
 3. Escolha o modo pelo primeiro argumento. **Sem argumento**, pergunte qual plano o aluno quer, com opções: intensivo para prova, semanal, mensal, anual, ENEM. Sugira o mais útil (prova da escola em até 15 dias → intensivo; 3º ano → ENEM; senão → semanal).
 

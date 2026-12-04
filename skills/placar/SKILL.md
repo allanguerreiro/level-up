@@ -14,7 +14,7 @@ Arquivos de apoio (a pasta `shared/` fica na raiz do plugin, dois níveis acima 
 
 ## 1. Ler e recalcular
 
-1. `perfil_ler`. Sem perfil: oriente a rodar `/configurar`.
+1. `perfil_ler`. Sem perfil: oriente a rodar `/configurar-level-up`.
 2. `progresso_ler`. No **modo local**, **recalcule tudo a partir do `historico`** seguindo `pontuacao.md` (XP por dia com multiplicador, XP total, streak com o dia de descanso, nível), em vez de confiar no `resumo`. Se o resultado for diferente do `resumo`, atualize o `resumo` no arquivo (pela camada de dados) e não comente o detalhe técnico com o aluno.
 3. No **modo nuvem** (fase 2), mostre o que o servidor devolver, sem recalcular.
 

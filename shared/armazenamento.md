@@ -80,7 +80,7 @@ O código de acesso (`LU-XXXX-XXXX-XXXX`) é criado na página `https://<servido
 | `material_salvar` / `material_ler` | `levelup_material_salvar` / `levelup_material_ler` | Mesmos caminhos do modo local, sem o `estudos/` (por exemplo, `aulas/2026-03-02-matematica-mmc.md`). `material_ler` aceita `caminho` exato ou `prefixo` para listar |
 | `placar_consultar` | `levelup_placar` | Ranking da turma (liga semanal e evolução) |
 | `dados_apagar` | `levelup_dados_apagar` | Só com `confirmacao: "APAGAR"`, depois de o aluno confirmar |
-| migração do modo local | `levelup_importar_local` | Usada só pelo `/configurar nuvem` |
+| migração do modo local | `levelup_importar_local` | Usada só pelo `/configurar-level-up nuvem` |
 
 Cuidados:
 

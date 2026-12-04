@@ -38,7 +38,7 @@ historico:
 
 # Perfil de estudos de <nome>
 
-> Este arquivo é a fonte única de verdade do Level Up. Para mudar algo, rode `/configurar`.
+> Este arquivo é a fonte única de verdade do Level Up. Para mudar algo, rode `/configurar-level-up`.
 
 - **Ano:** <ano>º ano do ensino médio
 - **Nível das perguntas:** <nível>
