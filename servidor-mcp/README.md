@@ -15,8 +15,9 @@ Pré-requisitos: uma conta na Cloudflare e o [Node.js](https://nodejs.org) 20 ou
 No terminal (no Windows, o PowerShell), dentro da pasta `servidor-mcp` do repositório:
 
 ```bash
-# 1. Instalar as dependências
-npm install
+# 1. Instalar as dependências (npm ci usa as versões exatas do package-lock.json,
+#    sem alterar o arquivo)
+npm ci
 
 # 2. Entrar na sua conta da Cloudflare (abre o navegador)
 npx wrangler login
@@ -107,7 +108,7 @@ A resposta traz o `codigo_turma` (por exemplo, `T-ABCD-EF`), o link de cadastro 
 ## Desenvolvimento
 
 ```bash
-npm install
+npm ci
 npm test                    # cenários de pontuação de shared/pontuacao.md
 npm run typecheck
 echo "ADMIN_TOKEN=teste-local" > .dev.vars
