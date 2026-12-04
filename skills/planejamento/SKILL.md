@@ -1,6 +1,6 @@
 ---
 name: planejamento
-description: Monta planos de estudo do ensino médio e do ENEM: intensivo para prova da escola, semanal, mensal, anual e plano ENEM, respeitando o tempo e os dias do aluno, com revisão espaçada e exportação para agenda (.ics). Use quando o aluno disser "montar plano de estudos", "tenho prova de química sexta", "cronograma da semana", "plano para o ENEM", "organizar meus estudos do ano", "perdi uns dias, refaz meu plano" ou rodar /planejamento.
+description: "Monta planos de estudo do ensino médio e do ENEM: intensivo para prova da escola, semanal, mensal, anual e plano ENEM, respeitando o tempo e os dias do aluno, com revisão espaçada e exportação para agenda (.ics). Use quando o aluno disser \"montar plano de estudos\", \"tenho prova de química sexta\", \"cronograma da semana\", \"plano para o ENEM\", \"organizar meus estudos do ano\", \"perdi uns dias, refaz meu plano\" ou rodar /planejamento."
 argument-hint: "intensivo <disciplina> <dias> <conteúdo> | semanal | mensal | anual | enem"
 ---
 

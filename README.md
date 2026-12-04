@@ -6,27 +6,47 @@ Não precisa de Python nem de nenhum outro programa: funciona num computador Win
 
 > A especificação completa está em [SPEC.md](SPEC.md).
 
-## Instalação
+## Instalação (30 segundos)
 
-### Claude Code (terminal ou extensão de IDE)
+**1. Instale o plugin**
+
+No **Claude Code**, rode no terminal:
+
+```bash
+claude plugin marketplace add allanguerreiro/level-up
+```
+
+```bash
+claude plugin install level-up@level-up
+```
+
+No **app do Claude** (Cowork, no computador): **Customize → Plugins → Add marketplace**, digite `allanguerreiro/level-up` e instale o **level-up**.
+
+**2. Configure**
+
+Abra o Claude numa pasta vazia, que será a sua **pasta de estudos** (por exemplo, `Documentos/estudos`; no Cowork, conecte essa pasta à tarefa), e rode:
 
 ```
-/plugin marketplace add allanguerreiro/level-up
-/plugin install level-up@level-up
+/configurar-level-up
 ```
 
-Depois, abra o Claude Code numa pasta vazia que será a sua **pasta de estudos** (por exemplo, `Documentos/estudos`) e rode `/configurar-level-up`.
+**3. Pronto!** Experimente `/matematica funções 30 min` ou peça em palavras: "quero estudar funções por 30 minutos".
 
-### App do Claude (Cowork, no computador)
+> **Pode ignorar:** as opções de servidor e código de acesso são só para a [nuvem](#ranking-e-uso-no-celular-fase-2). Deixe em branco; se o conector `level-up` aparecer como desconectado, está tudo certo.
 
-1. Abra **Customize → Plugins**.
-2. Clique em **Add marketplace** e digite `allanguerreiro/level-up`.
-3. Instale o **level-up**.
-4. Numa tarefa do Cowork, conecte uma pasta vazia para ser a sua pasta de estudos e rode `/configurar-level-up`.
+Os comandos podem aparecer com o prefixo do plugin, como `/level-up:matematica`. As duas formas valem, desde que não haja outro comando com o mesmo nome.
 
-### Nomes dos comandos
+### Atualizar
 
-Os comandos do plugin podem aparecer com o prefixo do plugin, como `/level-up:matematica`. Se o seu Claude mostrar assim, use essa forma; quando não há outro comando com o mesmo nome, `/matematica` também funciona. Você também pode simplesmente pedir em palavras ("quero estudar funções por 40 minutos").
+```bash
+claude plugin marketplace update level-up
+```
+
+```bash
+claude plugin update level-up@level-up
+```
+
+Depois, reinicie o Claude Code. Para atualizar automaticamente, abra `/plugin` → **Marketplaces** → **level-up** → **Enable auto-update**.
 
 ## Comandos
 
@@ -153,3 +173,7 @@ servidor-mcp/                # servidor da fase 2 (Cloudflare Workers + D1), pro
 ```
 
 Para validar o plugin: `claude plugin validate .`
+
+## Licença
+
+[MIT](LICENSE)

@@ -1,6 +1,6 @@
 ---
 name: redacao
-description: Treino de redação do ENEM (texto dissertativo-argumentativo): propõe tema com textos motivadores, corrige com nota estimada por competência e lista repertório sociocultural com fonte. Use quando o aluno disser "treinar redação", "me dá um tema de redação", "corrige minha redação", "quanto tiraria minha redação", "repertório para redação sobre…", "proposta de intervenção" ou rodar /redacao.
+description: "Treino de redação do ENEM (texto dissertativo-argumentativo): propõe tema com textos motivadores, corrige com nota estimada por competência e lista repertório sociocultural com fonte. Use quando o aluno disser \"treinar redação\", \"me dá um tema de redação\", \"corrige minha redação\", \"quanto tiraria minha redação\", \"repertório para redação sobre…\", \"proposta de intervenção\" ou rodar /redacao."
 argument-hint: "tema | corrigir | repertorio <tema>"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: placar
-description: Mostra o placar do aluno no Level Up: XP total, nível com barra até o próximo, streak, medalhas e evolução de acertos por disciplina (e o ranking da turma, na fase 2). Use quando o aluno disser "meu placar", "quanto XP eu tenho", "meu nível", "minhas medalhas", "meu streak", "ranking", "como estou indo" ou rodar /placar.
+description: "Mostra o placar do aluno no Level Up: XP total, nível com barra até o próximo, streak, medalhas e evolução de acertos por disciplina (e o ranking da turma, na fase 2). Use quando o aluno disser \"meu placar\", \"quanto XP eu tenho\", \"meu nível\", \"minhas medalhas\", \"meu streak\", \"ranking\", \"como estou indo\" ou rodar /placar."
 ---
 
 # /placar

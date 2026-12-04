@@ -1,6 +1,6 @@
 ---
 name: checkin
-description: Check-in semanal do Level Up: pergunta o que foi feito, o que faltou e como o aluno está se sentindo, compara com o plano, mostra a evolução por disciplina e propõe o plano da semana seguinte. Use quando o aluno disser "check-in", "revisar minha semana", "como foi minha semana", "fazer o plano da próxima semana", "não consegui estudar essa semana" ou rodar /checkin.
+description: "Check-in semanal do Level Up: pergunta o que foi feito, o que faltou e como o aluno está se sentindo, compara com o plano, mostra a evolução por disciplina e propõe o plano da semana seguinte. Use quando o aluno disser \"check-in\", \"revisar minha semana\", \"como foi minha semana\", \"fazer o plano da próxima semana\", \"não consegui estudar essa semana\" ou rodar /checkin."
 ---
 
 # /checkin

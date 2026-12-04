@@ -1,6 +1,6 @@
 ---
 name: cartoes
-description: Cartões do dia do Level Up (cerca de 10 minutos): flashcards da revisão espaçada, uma questão no estilo ENEM corrigida na hora e um item de redação, para manter o streak; também exporta flashcards para o Anki. Use quando o aluno disser "cartões do dia", "revisão rápida", "flashcards", "só tenho 10 minutos", "manter meu streak", "exportar para o Anki" ou rodar /cartoes.
+description: "Cartões do dia do Level Up (cerca de 10 minutos): flashcards da revisão espaçada, uma questão no estilo ENEM corrigida na hora e um item de redação, para manter o streak; também exporta flashcards para o Anki. Use quando o aluno disser \"cartões do dia\", \"revisão rápida\", \"flashcards\", \"só tenho 10 minutos\", \"manter meu streak\", \"exportar para o Anki\" ou rodar /cartoes."
 argument-hint: "[anki]"
 ---
 
