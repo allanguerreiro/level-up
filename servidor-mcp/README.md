@@ -25,7 +25,7 @@ npx wrangler login
 npx wrangler d1 create levelup
 ```
 
-O passo 3 mostra um `database_id`. Copie esse valor para o campo `database_id` em `wrangler.jsonc` (no lugar de `00000000-0000-0000-0000-000000000000`).
+O passo 3 mostra um `database_id`. Copie esse valor para o campo `database_id` em `wrangler.jsonc`. (Na conta do Allan o banco já foi criado e o id já está no arquivo: pule o passo 3.)
 
 ```bash
 # 4. Criar as tabelas no banco

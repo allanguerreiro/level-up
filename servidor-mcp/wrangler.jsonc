@@ -9,8 +9,8 @@
     {
       "binding": "DB",
       "database_name": "levelup",
-      // Troque pelo id que o comando `npx wrangler d1 create levelup` mostrar.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Banco "levelup" já criado na conta da Cloudflare. Em outra conta, troque pelo id de `npx wrangler d1 create levelup`.
+      "database_id": "eed32b1f-e4b0-4c12-a61e-54fe540dc65a",
       "migrations_dir": "migrations"
     }
   ],
