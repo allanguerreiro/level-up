@@ -1,0 +1,11 @@
+{
+  "name": "level-up",
+  "displayName": "Level Up",
+  "version": "0.1.0",
+  "description": "Mentor de estudos para o ensino médio e o ENEM: aulas sob medida por disciplina, redação, planejamento, cartões diários de revisão e gamificação.",
+  "author": {
+    "name": "Allan Guerreiro Carneiro"
+  },
+  "repository": "https://github.com/allanguerreiro/level-up",
+  "keywords": ["enem", "ensino-medio", "estudos", "educacao", "flashcards", "redacao", "pt-br"]
+}

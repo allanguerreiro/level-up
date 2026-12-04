@@ -1,0 +1,13 @@
+{
+  "name": "level-up",
+  "owner": {
+    "name": "Allan Guerreiro Carneiro"
+  },
+  "plugins": [
+    {
+      "name": "level-up",
+      "source": "./",
+      "description": "Mentor de estudos para o ensino médio e o ENEM."
+    }
+  ]
+}
