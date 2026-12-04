@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "level-up": {
+      "type": "http",
+      "url": "${user_config.servidor_url}/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.codigo_acesso}"
+      }
+    }
+  }
+}

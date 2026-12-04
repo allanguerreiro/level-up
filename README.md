@@ -110,13 +110,21 @@ Streak de 7, 14 e 30 dias multiplica o XP por 1,1, 1,2 e 1,3. Um dia de descanso
 
 ## Ranking e uso no celular (fase 2)
 
-Ainda em construção. A fase 2 traz um servidor do Level Up na nuvem que:
+A fase 2 usa o **servidor do Level Up na nuvem** (pasta [`servidor-mcp/`](servidor-mcp/README.md), Cloudflare Workers com banco D1, plano gratuito). Com ele:
 
-- guarda o perfil e o progresso para você usar o mesmo Level Up no computador, no celular e no tablet;
-- calcula XP e streak no servidor;
-- mantém um placar por turma (liga semanal e ranking de evolução), com uma página web só de leitura.
+- o mesmo perfil e o mesmo progresso funcionam no computador, no celular e no tablet;
+- XP, streak, multiplicador, limite diário e medalhas são calculados no servidor;
+- cada turma tem um placar (liga semanal e ranking de evolução), com uma página web só de leitura.
 
-**Como conectar no celular (quando a fase 2 estiver no ar):** no app do Claude, adicione o servidor do Level Up como **conector personalizado** (Settings → Connectors → Add custom connector) com o endereço que será publicado aqui, e rode `/configurar` informando o seu código de acesso e o código da turma.
+Quem cuida da turma publica o servidor uma vez e cria os códigos de turma (passo a passo em [`servidor-mcp/README.md`](servidor-mcp/README.md)). Depois, cada aluno:
+
+1. Abre `https://<servidor>/entrar`, escolhe um apelido, cola o código da turma (se houver) e **guarda o código de acesso** que aparece.
+2. Conecta o servidor:
+   - **No celular, no tablet ou no app do computador:** no app do Claude, **Configurações → Conectores → Adicionar conector personalizado**, com a URL `https://<servidor>/mcp/<código de acesso>`.
+   - **No Claude Code:** nas opções do plugin `level-up` (`/plugin`), preenche o endereço do servidor e o código de acesso.
+3. Roda `/configurar`. Se já usava o modo local no computador, roda `/configurar nuvem` para levar o progresso.
+
+Enquanto o servidor não estiver configurado, o plugin funciona normalmente no modo local; o conector do Level Up só aparece como desconectado no Claude Code.
 
 O ranking é **amigável**: cada aluno corrige as próprias atividades com o seu próprio Claude, então não dá para garantir que ninguém trapaceie. Não use o ranking para dar prêmios.
 
@@ -138,8 +146,10 @@ O Level Up não monta planos com mais de 4 horas de estudo extra por dia nem sem
 ```
 .claude-plugin/plugin.json   # manifesto (nome level-up)
 .claude-plugin/marketplace.json
+.mcp.json                    # conexão com o servidor da fase 2 (endereço e código nas opções do plugin)
 shared/                      # motor comum, camada de dados, pontuação, fontes, formatos e templates
 skills/<comando>/SKILL.md    # uma skill por comando
+servidor-mcp/                # servidor da fase 2 (Cloudflare Workers + D1), projeto separado
 ```
 
 Para validar o plugin: `claude plugin validate .`

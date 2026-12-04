@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "levelup-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": false }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "levelup",
+      // Troque pelo id que o comando `npx wrangler d1 create levelup` mostrar.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "FUSO": "America/Sao_Paulo"
+  }
+  // Segredo (não fica neste arquivo): ADMIN_TOKEN, criado com `npx wrangler secret put ADMIN_TOKEN`.
+}

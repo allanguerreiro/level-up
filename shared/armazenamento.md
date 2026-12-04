@@ -15,7 +15,7 @@ Faça isto uma vez por sessão, antes da primeira operação:
    - Senão (por exemplo, no app do celular sem servidor) → **modo avulso**: avisar que o progresso não será salvo e oferecer só os `/cartoes` em modo avulso.
 3. Se o perfil diz `nuvem` mas as ferramentas `levelup_*` não estão disponíveis, não cair para o modo local: avisar o aluno que o servidor não está conectado e explicar como conectar (ver README).
 
-> **Fase 1:** o modo nuvem ainda não está implementado. Na prática, use o modo local, ou o avulso quando não houver pasta.
+> O modo nuvem exige o servidor da fase 2 publicado e conectado (ver o README e `servidor-mcp/README.md`).
 
 ## 2. Operações
 
@@ -63,20 +63,30 @@ Cuidados:
 
 ## 4. Modo nuvem (fase 2)
 
-Reservado para o servidor MCP do Level Up. Cada operação corresponde a uma ferramenta:
+Os dados ficam no servidor MCP do Level Up (pasta `servidor-mcp/` do repositório). O aluno conecta o servidor de um destes jeitos:
 
-| Operação | Ferramenta |
-| --- | --- |
-| `perfil_ler` / `perfil_salvar` | `levelup_perfil_ler` / `levelup_perfil_salvar` |
-| `atividade_registrar` | `levelup_atividade_registrar` |
-| `progresso_ler` | `levelup_progresso_ler` |
-| `revisoes_ler` / `revisoes_atualizar` | `levelup_revisoes_ler` / `levelup_revisoes_atualizar` |
-| `erro_registrar` / `erros_ler` / `erro_resolver` | `levelup_erro_registrar` / `levelup_erros_ler` |
-| `material_salvar` / `material_ler` | `levelup_material_salvar` / `levelup_material_ler` |
-| `placar_consultar` | `levelup_placar` |
-| `dados_apagar` | `levelup_dados_apagar` |
+- **App do Claude (computador, celular, tablet):** conector personalizado com a URL `https://<servidor>/mcp/<código de acesso>`.
+- **Claude Code (plugin):** ao ativar o plugin, preencher "Endereço do servidor" e "Código de acesso". O `.mcp.json` do plugin usa esses valores.
 
-No modo nuvem o servidor calcula XP, streak e o limite diário; o Claude só exibe o que o servidor devolve. Esta seção será completada na etapa 4.
+O código de acesso (`LU-XXXX-XXXX-XXXX`) é criado na página `https://<servidor>/entrar`. Ele funciona como senha: **nunca grave o código no perfil, em arquivos nem no chat** depois de configurado, e não peça para o aluno repeti-lo.
+
+| Operação | Ferramenta | Observações |
+| --- | --- | --- |
+| `perfil_ler` / `perfil_salvar` | `levelup_perfil_ler` / `levelup_perfil_salvar` | Conteúdo completo do `perfil.md`, com `armazenamento: nuvem`. O apelido do placar é um campo à parte (`apelido`) |
+| `atividade_registrar` | `levelup_atividade_registrar` | Envie `tipo` e, conforme o caso, `quantidade` (exercícios), `disciplina`, `assunto`, `acertos` (`certas`, `total`), `redacao` (`c1`…`c5`) ou `simulado` (`certas`, `total`). **Não envie XP nem data**: o servidor usa a data de hoje, aplica a tabela, o multiplicador, os limites (setup, cartões do dia, check-in da semana) e o bônus de simulado, e devolve XP ganho, streak, nível e medalhas novas |
+| `progresso_ler` | `levelup_progresso_ler` | Já vem calculado; só exiba |
+| `revisoes_ler` / `revisoes_atualizar` | `levelup_revisoes_ler` (`somente_vencidos`) / `levelup_revisoes_atualizar` | Itens no mesmo formato de `revisoes.json`; o `id` identifica o item. As datas de revisão continuam sendo calculadas pela skill |
+| `erro_registrar` / `erros_ler` / `erro_resolver` | `levelup_erro_registrar` / `levelup_erros_ler` / `levelup_erro_resolver` | O servidor cria o id `E-…` e dá os +15 XP ao resolver |
+| `material_salvar` / `material_ler` | `levelup_material_salvar` / `levelup_material_ler` | Mesmos caminhos do modo local, sem o `estudos/` (por exemplo, `aulas/2026-03-02-matematica-mmc.md`). `material_ler` aceita `caminho` exato ou `prefixo` para listar |
+| `placar_consultar` | `levelup_placar` | Ranking da turma (liga semanal e evolução) |
+| `dados_apagar` | `levelup_dados_apagar` | Só com `confirmacao: "APAGAR"`, depois de o aluno confirmar |
+| migração do modo local | `levelup_importar_local` | Usada só pelo `/configurar nuvem` |
+
+Cuidados:
+
+- No modo nuvem **não grave nada em arquivos locais**, nem mesmo uma cópia. Exportações (`.ics`, Anki) são a exceção: salve com `material_salvar` e, se houver pasta, ofereça também gravar o arquivo na pasta para o aluno importar.
+- Se uma ferramenta `levelup_*` responder com erro de código inválido, diga que o código de acesso não está funcionando e peça para o aluno conferir a configuração do conector. Não caia para o modo local.
+- Se o servidor estiver fora do ar, avise e sugira tentar mais tarde. Os `/cartoes` podem seguir em modo avulso, sem salvar.
 
 ## 5. Modo avulso
 

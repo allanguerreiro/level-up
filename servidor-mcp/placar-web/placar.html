@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Placar · Level Up</title>
+<style>
+  :root { --fundo:#f7f7fb; --card:#fff; --texto:#1d1b2c; --suave:#6b6880; --destaque:#5b3df5; --borda:#e6e4f0; }
+  @media (prefers-color-scheme: dark) { :root { --fundo:#14121f; --card:#1e1b2e; --texto:#ecebf5; --suave:#a29fb8; --destaque:#9d8cff; --borda:#2e2a44; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fundo); color:var(--texto); }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--suave); margin: 0 0 24px; font-size: .95rem; }
+  .abas { display:flex; gap:8px; margin-bottom:16px; }
+  .abas button { border:1px solid var(--borda); background:var(--card); color:var(--texto); padding:8px 14px; border-radius:999px; cursor:pointer; font-size:.95rem; }
+  .abas button[aria-selected="true"] { background:var(--destaque); border-color:var(--destaque); color:#fff; }
+  table { width:100%; border-collapse: collapse; background:var(--card); border:1px solid var(--borda); border-radius:12px; overflow:hidden; }
+  th, td { padding: 10px 12px; text-align:left; border-bottom:1px solid var(--borda); font-size:.95rem; }
+  th { color: var(--suave); font-weight:600; font-size:.8rem; text-transform: uppercase; letter-spacing:.03em; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  .pos { font-weight:700; width: 2.5em; }
+  .medalhas { color: var(--suave); font-size:.85rem; }
+  .nota { color: var(--suave); font-size: .85rem; margin-top: 16px; }
+  .vazio { padding: 24px; text-align:center; color: var(--suave); }
+  @media (max-width: 560px) { .esconde-celular { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titulo">Placar</h1>
+  <p class="sub" id="sub">Carregando…</p>
+  <div class="abas" role="tablist">
+    <button role="tab" aria-selected="true" data-aba="liga">Liga da semana</button>
+    <button role="tab" aria-selected="false" data-aba="evolucao">Evolução</button>
+  </div>
+  <div id="conteudo"></div>
+  <p class="nota" id="nota"></p>
+</main>
+<script>
+  const turma = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (n) => Number(n).toLocaleString("pt-BR");
+  const data = (d) => d ? d.split("-").reverse().join("/") : "—";
+  let dados = null, aba = "liga";
+
+  function render() {
+    const alvo = document.getElementById("conteudo");
+    if (!dados) return;
+    if (aba === "liga") {
+      if (!dados.liga_semanal.length) { alvo.innerHTML = '<div class="vazio">Ninguém entrou na turma ainda.</div>'; return; }
+      alvo.innerHTML = `<table><thead><tr><th>#</th><th>Apelido</th><th class="num">XP da semana</th><th class="num esconde-celular">XP total</th><th class="esconde-celular">Nível</th><th class="num">🔥</th><th class="esconde-celular">Última atividade</th></tr></thead><tbody>${
+        dados.liga_semanal.map((l) => `<tr><td class="pos">${l.posicao}</td><td>${esc(l.apelido)}${l.medalhas.length ? `<div class="medalhas">🏅 ${l.medalhas.map(esc).join(" · ")}</div>` : ""}</td><td class="num">${fmt(l.xp_semana)}</td><td class="num esconde-celular">${fmt(l.xp_total)}</td><td class="esconde-celular">${esc(l.nivel)}</td><td class="num">${l.streak}</td><td class="esconde-celular">${data(l.ultima_atividade)}</td></tr>`).join("")
+      }</tbody></table>`;
+    } else {
+      if (!dados.ranking_evolucao.length) { alvo.innerHTML = '<div class="vazio">Ainda não há dados de acertos suficientes (esta semana e as 4 anteriores).</div>'; return; }
+      alvo.innerHTML = `<table><thead><tr><th>#</th><th>Apelido</th><th class="num">Melhora nos acertos</th></tr></thead><tbody>${
+        dados.ranking_evolucao.map((l) => `<tr><td class="pos">${l.posicao}</td><td>${esc(l.apelido)}</td><td class="num">${l.melhora_pontos_percentuais > 0 ? "+" : ""}${String(l.melhora_pontos_percentuais).replace(".", ",")} p.p.</td></tr>`).join("")
+      }</tbody></table>`;
+    }
+  }
+
+  document.querySelectorAll(".abas button").forEach((b) => b.addEventListener("click", () => {
+    aba = b.dataset.aba;
+    document.querySelectorAll(".abas button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    render();
+  }));
+
+  fetch(`/api/placar/${encodeURIComponent(turma)}`).then(async (r) => {
+    if (!r.ok) throw new Error(r.status === 404 ? "Turma não encontrada." : "Não foi possível carregar o placar.");
+    dados = await r.json();
+    document.getElementById("titulo").textContent = `Placar · ${dados.turma}`;
+    document.getElementById("sub").textContent = `Liga da semana desde ${data(dados.semana_desde)} · atualizado em ${data(dados.atualizado_em)} · até 400 XP por dia contam na liga`;
+    document.getElementById("nota").textContent = dados.observacao;
+    render();
+  }).catch((e) => { document.getElementById("sub").textContent = e.message; });
+</script>
+</body>
+</html>

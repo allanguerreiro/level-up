@@ -18,8 +18,8 @@ Arquivos de apoio do plugin, na pasta `shared/` (em `${CLAUDE_PLUGIN_ROOT}/share
 ## Argumentos
 
 - Sem argumento: setup (primeira vez) ou atualização (se já existe perfil).
-- `nuvem`: migrar os dados locais para o servidor na nuvem. **Fase 2, ainda não disponível**: diga que essa opção chega com o servidor do Level Up e que, por enquanto, os dados ficam no computador.
-- `apagar`: apagar os dados do aluno no servidor. **Fase 2, ainda não disponível.** No modo local, explique que os dados são só arquivos na pasta `estudos/` do computador dele, e que ele pode apagar essa pasta se quiser. Não apague nada por conta própria.
+- `nuvem`: migrar os dados locais para o servidor na nuvem (seção "/configurar nuvem" abaixo).
+- `apagar`: apagar todos os dados do aluno no servidor (seção "/configurar apagar" abaixo).
 
 ## Se já existe perfil (atualização)
 
@@ -40,7 +40,7 @@ Cumprimente e explique em duas frases: "O Level Up é seu mentor de estudos para
 
 Siga a seção "Escolher o modo" de `armazenamento.md`:
 
-- Ferramentas `levelup_*` disponíveis → modo nuvem (fase 2): pedir o código de acesso e o código de turma.
+- Ferramentas `levelup_*` disponíveis → modo **nuvem**. O código de acesso e a turma já vêm da conexão (o aluno criou na página `/entrar` do servidor); não peça o código no chat. Faça `levelup_perfil_ler`: se já existir perfil na nuvem (por exemplo, criado no computador e agora aberto no celular), trate como atualização. Se o aluno também tem uma pasta com `estudos/perfil.md` no modo local, ofereça `/configurar nuvem` para migrar.
 - Senão, pasta de trabalho disponível → modo **local**. Diga em uma frase onde os dados vão ficar: "Vou guardar seu progresso na pasta `estudos/` desta pasta, só no seu computador."
 - Sem pasta nem servidor → explique que neste aparelho não dá para salvar o perfil e ofereça os `/cartoes` em modo avulso. Encerre.
 
@@ -103,7 +103,11 @@ Mostre o resumo do perfil (como na parte legível de `templates/perfil.md`) e pe
 
 ### 6. Gravar
 
-Pela camada de dados (`armazenamento.md`). No modo local:
+Pela camada de dados (`armazenamento.md`).
+
+No modo nuvem: `levelup_perfil_salvar` com o perfil completo (`armazenamento: nuvem`) e o `apelido`. Não há arquivos de progresso, revisões ou erros para criar, nem arquivos de instrução. Siga para o passo 7.
+
+No modo local:
 
 1. `estudos/perfil.md`: preencha `templates/perfil.md` (cabeçalho YAML e resumo legível), com `armazenamento: local`, `criado_em` e `atualizado_em` = hoje.
 2. `estudos/progresso.json`: copie `templates/progresso.json` **só se não existir**.
@@ -127,6 +131,29 @@ Pela camada de dados (`armazenamento.md`). No modo local:
    - 3º ano ou objetivo ENEM claro → `/planejamento enem`.
    - Caso geral → `/planejamento semanal`.
    - E lembre dos `/cartoes`: "10 minutos por dia mantêm seu streak vivo."
+
+## /configurar nuvem (migrar para a nuvem)
+
+Leva o perfil e o progresso do modo local para o servidor, para o aluno usar o Level Up no celular e no tablet.
+
+1. Confira se as ferramentas `levelup_*` estão disponíveis. Se não estiverem, explique o passo a passo (o mesmo do README): abrir `https://<servidor>/entrar`, criar o código de acesso (com o código da turma, se houver) e conectar o servidor (no Claude Code, preencher endereço e código nas configurações do plugin; no app, adicionar o conector personalizado com a URL que a página mostra). Depois, rodar `/configurar nuvem` de novo. Encerre.
+2. Leia os arquivos locais de `estudos/` (perfil, `progresso.json`, `revisoes.json`, `caderno-de-erros.md` e a lista de `aulas/`, `planos/` e `cartoes/`). Mostre um resumo do que vai ser levado (XP, número de atividades, itens de revisão, erros e materiais) e peça confirmação.
+3. Faça `levelup_progresso_ler`. Se a nuvem já tiver atividades, **pare**: a migração só pode ser feita uma vez, numa conta nova. Explique e pergunte se o aluno quer continuar na nuvem sem migrar ou criar outro código.
+4. Migre, nesta ordem:
+   1. `levelup_perfil_salvar` com o perfil, trocando `armazenamento: local` por `armazenamento: nuvem`.
+   2. `levelup_importar_local` com `historico`, `acertos`, `redacoes`, `simulados` (de `progresso.json`), `erros` (cada item do caderno: id, data, disciplina, assunto, questão, respostas, causa, status e data de resolução) e `revisoes` (itens de `revisoes.json`). Se a fila tiver mais de 5.000 itens, leve os ativos primeiro.
+   3. `levelup_material_salvar` para cada arquivo de `aulas/`, `planos/` e `cartoes/` (caminho sem o `estudos/`). Se forem muitos (mais de 50), pergunte se quer levar todos ou só os dos últimos 60 dias.
+5. Compare o XP total devolvido pelo servidor com o local. Pequenas diferenças vêm do servidor recalcular tudo pela tabela; explique em uma frase se houver.
+6. Atualize o perfil local: troque `armazenamento: local` por `armazenamento: nuvem` em `estudos/perfil.md`, para nenhuma skill gravar metade dos dados em cada lugar. **Não apague** os arquivos locais: eles ficam como cópia de segurança. Diga isso ao aluno.
+7. Confirme: "Pronto! Seu progresso agora está na nuvem. No celular, conecte o mesmo endereço com o seu código e rode `/placar` para conferir."
+
+## /configurar apagar (apagar dados da nuvem)
+
+1. Se o modo for local (sem ferramentas `levelup_*`): explique que os dados ficam só no computador, na pasta `estudos/`, e que ele pode apagar essa pasta se quiser. Não apague nada por conta própria. Encerre.
+2. No modo nuvem, explique **exatamente** o que será apagado: perfil, todo o progresso e XP, medalhas, fila de revisão, caderno de erros, materiais salvos e o próprio código de acesso (que deixa de funcionar), além da posição no placar da turma. Não tem volta.
+3. Peça uma confirmação explícita: o aluno precisa escrever **APAGAR**. Se ele for menor de idade e estiver em dúvida, sugira conversar com um responsável antes.
+4. Só depois disso chame `levelup_dados_apagar` com `confirmacao: "APAGAR"` e mostre o resultado.
+5. Se houver pasta local com `estudos/perfil.md` em `armazenamento: nuvem`, pergunte se ele quer voltar a usar o modo local com os arquivos de lá (trocar para `armazenamento: local`).
 
 ## Regras
 
