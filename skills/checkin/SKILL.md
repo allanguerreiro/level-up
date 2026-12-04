@@ -16,7 +16,7 @@ Arquivos de apoio (a pasta `shared/` fica na raiz do plugin, dois níveis acima 
 
 ## 1. Preparar
 
-1. `perfil_ler`. Sem perfil: oriente a rodar `/configurar`.
+1. `perfil_ler`. Sem perfil: oriente a rodar `/configurar-level-up`.
 2. `progresso_ler`: atividades da semana atual (segunda até hoje) e da anterior, `acertos` por disciplina, redações e simulados.
 3. `material_ler` em `planos/`: o plano semanal desta semana (ou o plano em andamento).
 4. `revisoes_ler` e `erros_ler`: revisões vencidas e erros abertos.

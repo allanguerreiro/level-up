@@ -230,7 +230,7 @@ export function criarServidor(env: Env, aluno: Aluno): McpServer {
     "levelup_importar_local",
     {
       description:
-        "Migra o progresso do modo local para a nuvem (usado por /configurar nuvem): histórico de progresso.json, acertos, redações, simulados, caderno de erros e fila de revisão. Só funciona uma vez, antes de qualquer atividade na nuvem. O XP é recalculado pelo servidor. Envie o perfil com levelup_perfil_salvar e os materiais com levelup_material_salvar.",
+        "Migra o progresso do modo local para a nuvem (usado por /configurar-level-up nuvem): histórico de progresso.json, acertos, redações, simulados, caderno de erros e fila de revisão. Só funciona uma vez, antes de qualquer atividade na nuvem. O XP é recalculado pelo servidor. Envie o perfil com levelup_perfil_salvar e os materiais com levelup_material_salvar.",
       inputSchema: z.object({
         historico: z.array(
           z.object({

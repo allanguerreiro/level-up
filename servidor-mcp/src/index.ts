@@ -78,7 +78,7 @@ async function entrar(request: Request, env: Env): Promise<Response> {
 <h2>Conectar no app do Claude (computador, celular e tablet)</h2>
 <ol><li>No app do Claude, abra <strong>Configurações → Conectores → Adicionar conector personalizado</strong>.</li>
 <li>Nome: <code>Level Up</code>. URL:<br><span class="codigo">${esc(base)}/mcp/${esc(codigo)}</span></li>
-<li>Numa conversa, rode <code>/configurar</code> (ou diga “configurar o Level Up”).</li></ol>
+<li>Numa conversa, rode <code>/configurar-level-up</code> (ou diga “configurar o Level Up”).</li></ol>
 <h2>Conectar no Claude Code (plugin)</h2>
 <p>Ao ativar o plugin <code>level-up</code>, preencha <em>Endereço do servidor</em> com <code>${esc(base)}</code> e <em>Código de acesso</em> com o código acima.</p>
 ${turma ? `<p>Você entrou na turma. Placar: <a href="/placar/${esc(turma)}">${esc(base)}/placar/${esc(turma)}</a></p>` : ""}`,
@@ -187,7 +187,7 @@ export default {
           "Início",
           `<h1>Level Up</h1><p>Servidor do Level Up, o mentor de estudos para o ensino médio e o ENEM que roda no Claude.</p>
 <p><a href="/entrar">Criar meu código de acesso</a></p>
-<p><small>Guardamos só o necessário para estudar: perfil de estudo, progresso, materiais e fila de revisão, identificados por um código de acesso, sem dados pessoais. Para apagar tudo, rode <code>/configurar apagar</code> no Claude.</small></p>`,
+<p><small>Guardamos só o necessário para estudar: perfil de estudo, progresso, materiais e fila de revisão, identificados por um código de acesso, sem dados pessoais. Para apagar tudo, rode <code>/configurar-level-up apagar</code> no Claude.</small></p>`,
         );
       }
       return json({ erro: "Não encontrado." }, 404);

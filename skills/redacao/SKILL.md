@@ -12,7 +12,7 @@ Argumentos recebidos: `$ARGUMENTS`
 
 ## Antes de tudo
 
-1. Faça `perfil_ler` pela camada de dados de `${CLAUDE_PLUGIN_ROOT}/shared/armazenamento.md` (a pasta `shared/` fica na raiz do plugin, dois níveis acima desta skill). Sem perfil: oriente a rodar `/configurar` primeiro, como em `shared/motor-sessao.md`.
+1. Faça `perfil_ler` pela camada de dados de `${CLAUDE_PLUGIN_ROOT}/shared/armazenamento.md` (a pasta `shared/` fica na raiz do plugin, dois níveis acima desta skill). Sem perfil: oriente a rodar `/configurar-level-up` primeiro, como em `shared/motor-sessao.md`.
 2. Siga as regras pedagógicas, de privacidade e de bem-estar de `shared/motor-sessao.md`.
 3. Escolha o modo pelo primeiro argumento. Sem argumento, pergunte: "Quer um **tema** novo, **corrigir** uma redação ou ver **repertório** para um tema?".
 

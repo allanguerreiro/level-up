@@ -21,7 +21,7 @@ Arquivos de apoio (a pasta `shared/` fica na raiz do plugin, dois níveis acima 
 
 1. Escolha o modo conforme `armazenamento.md`.
    - **Modo avulso** (sem pasta e sem servidor): avise uma vez que o progresso não será salvo, pergunte o ano escolar e 1 ou 2 disciplinas, e faça os cartões com conteúdo gerado na hora (passos 3 a 6, sem gravar nada e sem XP).
-   - **Sem perfil**, mas com pasta: oriente a rodar `/configurar` (leva 3 minutos) ou ofereça fazer os cartões em modo avulso agora.
+   - **Sem perfil**, mas com pasta: oriente a rodar `/configurar-level-up` (leva 3 minutos) ou ofereça fazer os cartões em modo avulso agora.
 2. Com perfil, use o `nome` do aluno.
 
 ## 2. Já fez hoje?
