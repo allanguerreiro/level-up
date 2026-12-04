@@ -161,8 +161,11 @@ Nome do assunto em minúsculas, sem acento, com hífens (`mínimo múltiplo comu
 - `mensal-AAAA-MM.md`
 - `anual-AAAA.md`
 - `enem-AAAA.md`
+- `redacao-tema-AAAA-MM-DD.md` (tema proposto pelo `/redacao tema`) e `repertorio-<tema>.md`
 - `.ics` exportados ao lado do plano, com o mesmo nome.
 
 ## `estudos/cartoes/AAAA-MM-DD.md`
 
 Cartão do dia: flashcards com o resultado de cada um, a questão estilo ENEM com resposta e correção, o item de redação e a frase de incentivo. A existência deste arquivo indica que os cartões do dia já foram feitos.
+
+Exportações do Anki ficam na mesma pasta, como `cartoes/anki-AAAA-MM-DD.csv`.
