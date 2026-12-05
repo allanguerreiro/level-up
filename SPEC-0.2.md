@@ -536,6 +536,8 @@ Testar o fluxo completo num tablet (setup, uma sessão de matemática, placar) a
 - No celular, a sessão completa é inviável no dia a dia, por causa da tela e do teclado virtual. Confirma a §9.2: o celular serve para `/cartoes`, `/placar` e sessões curtas.
 - Um aviso de "modo Agente pago" pode aparecer quando o aluno está no Copilot do site github.com (o agente na nuvem é pago) ou escolheu um modelo premium. O tutorial explica como evitar.
 - O README e o tutorial passam a dizer isso. O tablet continua sem teste.
+
+**Ampliação (05/12/2026):** o tutorial passa a apresentar o Codespaces também para **computador**, como opção "sem instalar nada" (computador da escola, Chromebook). O VS Code instalado continua como caminho principal, porque mantém o P1 (dados no aparelho) e não consome a cota de Codespaces. O tutorial ganha as seções "Não gastar a cota à toa" e "Atualizar para uma versão nova". A segunda ainda não foi testada: o repositório criado pelo template não recebe atualizações.
 - Ainda sem registro neste teste: como o Copilot achou as skills (§3.2), quantas mensagens a sessão gastou (§2.3), se a busca de vídeos funcionou (SPEC-0.2.1, §4) e a recuperação do progresso depois de recriar o Codespace.
 
 ---
@@ -563,7 +565,7 @@ Testar o fluxo completo num tablet (setup, uma sessão de matemática, placar) a
 | `skills/placar/SKILL.md` | Nível numérico, título da classe, planos ativos com % da meta e estado dos bosses; sem ranking |
 | `skills/cartoes/SKILL.md` | Flashcards sem XP; questão ENEM pela tabela; erro resolvido |
 | `skills/checkin/SKILL.md` | Sem XP; mostra prontidão dos planos; marca planos expirados e oferece refazer; nenhuma operação git |
-| `docs/` (tablet) | Tutorial do Codespaces como modo experimental, com o commit no repositório privado do aluno (§9) |
+| `docs/codespaces.md` | Tutorial do Codespaces como modo experimental, com o commit no repositório privado do aluno (§9). Nome original `tablet-codespaces.md`; renomeado quando passou a cobrir também o computador |
 | `skills/redacao/SKILL.md` | XP = nota ÷ 10; remover ranking |
 | `skills/<disciplinas>/SKILL.md` | Sem mudança esperada além do que vem do `motor-sessao.md`; revisar menções a XP fixo |
 | `SPEC.md` | Nota no topo apontando para esta especificação |
