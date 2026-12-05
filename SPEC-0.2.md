@@ -58,7 +58,7 @@ A 0.2 torna o Level Up **100% local**: sai a nuvem, entra uma gamificação liga
 | Claude Code (terminal) / app Claude (Cowork) | **Plano pago do Claude** (Pro, Max, Team ou Enterprise). A conta gratuita não permite instalar plugins. | Marketplace de plugins | Sim |
 | Codex (OpenAI) | **Plano pago do ChatGPT.** A conta gratuita não permitiu a instalação. | `AGENTS.md` + skills | Sim |
 | VS Code + GitHub Copilot | **Conta gratuita** (Copilot Free) | Abrir a pasta do Level Up no VS Code e usar o chat em modo Agente | Sim, com Copilot Free |
-| Tablet (navegador) | Conta GitHub gratuita | GitHub Codespaces (§9) | **Não testado** |
+| Celular e tablet (navegador) | Conta GitHub gratuita | GitHub Codespaces (§9) | Celular Android: funciona, mas é cansativo (05/12/2026). Tablet: não testado |
 
 ### 2.2 Textos obrigatórios no README
 
@@ -531,6 +531,13 @@ O Codespaces é o VS Code rodando num servidor do GitHub e aberto no navegador. 
 
 Testar o fluxo completo num tablet (setup, uma sessão de matemática, placar) antes de anunciar no README. Até lá, o README diz: "Celular e tablet: em teste; veja docs/…".
 
+**Resultado parcial (05/12/2026), celular Android pelo Chrome:**
+- O fluxo funciona com a conta gratuita: Codespaces e Copilot Free no modo Agente.
+- No celular, a sessão completa é inviável no dia a dia, por causa da tela e do teclado virtual. Confirma a §9.2: o celular serve para `/cartoes`, `/placar` e sessões curtas.
+- Um aviso de "modo Agente pago" pode aparecer quando o aluno está no Copilot do site github.com (o agente na nuvem é pago) ou escolheu um modelo premium. O tutorial explica como evitar.
+- O README e o tutorial passam a dizer isso. O tablet continua sem teste.
+- Ainda sem registro neste teste: como o Copilot achou as skills (§3.2), quantas mensagens a sessão gastou (§2.3), se a busca de vídeos funcionou (SPEC-0.2.1, §4) e a recuperação do progresso depois de recriar o Codespace.
+
 ---
 
 ## 10. Mapa de mudanças por arquivo
@@ -621,6 +628,7 @@ Testar o fluxo completo num tablet (setup, uma sessão de matemática, placar) a
 - [ ] **VS Code + Copilot Free**: o mesmo fluxo a partir do ZIP, seguindo só o tutorial. Anotar quantas requisições foram consumidas.
 - [ ] **Migração**: abrir uma pasta com `estudos/` da 0.1.2 e conferir o backup `progresso.v1.json`, o XP recalculado, o nível novo, os campos `proficiencia` no perfil e a pergunta da classe com "escolher depois".
 - [ ] **Tablet (Codespaces)**: setup, sessão e placar (§9.4).
+- [x] **Celular Android (Codespaces)**: funciona, mas é cansativo (§9.4).
 
 ### 11.3 Verificações automáticas simples
 

@@ -1,8 +1,11 @@
-# Level Up no tablet com o GitHub Codespaces (modo experimental)
+# Level Up no tablet ou no celular com o GitHub Codespaces (modo experimental)
 
-> **Em teste.** Este caminho ainda não foi testado do começo ao fim num tablet. Use por sua conta e conte como foi.
+> **Testado no celular Android (05/12/2026):** funciona com a conta gratuita (Copilot Free, modo Agente), mas é cansativo para uma sessão completa. **No tablet ainda não foi testado.** Se você tem computador, prefira o [tutorial do VS Code](instalacao-vscode-copilot.md).
 
-O **GitHub Codespaces** é o VS Code rodando num computador do GitHub e aberto no navegador. Assim, dá para usar o Level Up num tablet, de preferência com teclado. No celular funciona de forma limitada: dá para os `/cartoes` e o placar, mas a sessão completa fica desconfortável na tela pequena.
+O **GitHub Codespaces** é o VS Code rodando num computador do GitHub e aberto no navegador. Assim, dá para usar o Level Up sem computador:
+
+- **Tablet**, de preferência com teclado: é o cenário recomendado para quem não tem computador.
+- **Celular**: funciona, inclusive a sessão completa, mas a tela pequena e o teclado virtual cansam. Serve bem para os `cartões do dia`, o `meu placar` e uma sessão curta quando não houver outra opção.
 
 ## O que você precisa saber antes
 
@@ -10,6 +13,14 @@ O **GitHub Codespaces** é o VS Code rodando num computador do GitHub e aberto n
 - **Codespaces parados são apagados** depois de um tempo sem uso. Para não perder o progresso, você precisa **salvar (fazer commit)** da pasta `estudos/` no seu repositório privado, como explicado abaixo. O Level Up não faz isso sozinho.
 - **Custo:** a conta gratuita do GitHub tem uma cota mensal gratuita de Codespaces (confira o valor atual na [página de cobrança do Codespaces](https://docs.github.com/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces)). O Student Pack aumenta a cota.
 - **Agente:** é o mesmo Copilot Free do [tutorial do VS Code](instalacao-vscode-copilot.md), com o mesmo limite de mensagens.
+
+## Dicas para o celular
+
+- No Chrome, ative **"Site para computador"** no menu e use o celular **deitado**.
+- Feche a barra lateral e deixe só o chat do Copilot aberto.
+- Confira se o chat está no modo **Agente** e com o modelo **Auto**. Se aparecer oferta de assinatura, provavelmente foi escolhido um modelo que o Copilot Free não cobre, ou você está no Copilot do site github.com, e não no Codespace (o "agente na nuvem" do site é pago).
+- Durante a sessão, peça "manda as questões de uma vez": são menos mensagens para digitar.
+- Um teclado Bluetooth ajuda muito.
 
 ## Passo a passo
 
