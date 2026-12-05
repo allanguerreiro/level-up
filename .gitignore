@@ -14,11 +14,6 @@ desktop.ini
 node_modules/
 dist/
 
-# Cloudflare Wrangler (estado local e segredos)
-.wrangler/
-.dev.vars
-.dev.vars.*
-
 # Variáveis de ambiente e segredos
 .env
 .env.*
@@ -26,3 +21,6 @@ dist/
 # Logs
 *.log
 npm-debug.log*
+
+# Dados de estudo do aluno (ficam na pasta dele, nunca no repositório)
+estudos/
