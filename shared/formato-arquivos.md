@@ -180,7 +180,9 @@ Fila de revisão espaçada. Cada item é um flashcard ligado a um assunto.
 
 ## `estudos/aulas/AAAA-MM-DD-<disciplina>-<assunto>.md`
 
-Nome do assunto em minúsculas, sem acento, com hífens (`mínimo múltiplo comum` → `minimo-multiplo-comum`). Vários assuntos: usar o primeiro e acrescentar `-e-mais-N`. Seções: Roteiro, Explicação, Exemplos resolvidos, Exercícios (com as respostas do aluno), Gabarito comentado, Resumo, Flashcards criados, Fontes.
+Nome do assunto em minúsculas, sem acento, com hífens (`mínimo múltiplo comum` → `minimo-multiplo-comum`). Vários assuntos: usar o primeiro e acrescentar `-e-mais-N`. Seções: Roteiro, Explicação, Exemplos resolvidos, Exercícios (com as respostas do aluno), Gabarito comentado, Resumo, Flashcards criados, Fontes, Vídeos.
+
+A seção **Vídeos** traz a data da busca e, por assunto, até 2 itens `- [título](link) · canal · duração`, ou o link de pesquisa do YouTube marcado como `(pesquisa)`. Uma aula nova do mesmo `conteudo` reaproveita os links que não são pesquisa (`motor-sessao.md`, §3).
 
 ## `estudos/planos/`
 

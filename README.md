@@ -6,7 +6,7 @@
 
 **Tudo fica no seu computador.** O Level Up não usa servidor, conta de terceiros nem telemetria, e não compara alunos. Não precisa de Python nem de nenhum outro programa: funciona num computador Windows, Mac ou Linux só com o agente de IA.
 
-> A especificação da versão atual está em [SPEC-0.2.md](SPEC-0.2.md) (a [SPEC.md](SPEC.md) é o histórico da 0.1). O vocabulário está em [CONTEXT.md](CONTEXT.md).
+> A especificação da versão atual está em [SPEC-0.2.md](SPEC-0.2.md), com o complemento [SPEC-0.2.1.md](SPEC-0.2.1.md) (a [SPEC.md](SPEC.md) é o histórico da 0.1). O vocabulário está em [CONTEXT.md](CONTEXT.md).
 
 ## Plataformas e contas
 
@@ -78,7 +78,7 @@ Depois, reinicie o Claude Code. Para atualizar automaticamente, abra `/plugin` �
 | Comando | O que faz |
 | --- | --- |
 | `/configurar-level-up` | Setup inicial, atualização do perfil, troca de classe e migração da 0.1 |
-| `/matematica`, `/portugues`, `/fisica`, `/quimica`, `/biologia`, `/historia`, `/geografia`, `/ingles`, `/espanhol`, `/filosofia`, `/sociologia` | Sessão de estudo de uma disciplina |
+| `/matematica`, `/portugues`, `/fisica`, `/quimica`, `/biologia`, `/historia`, `/geografia`, `/ingles`, `/espanhol`, `/filosofia`, `/sociologia` | Sessão de estudo de uma disciplina, com até 2 aulas em vídeo por assunto no fim |
 | `/redacao` | Tema, correção por competência e repertório |
 | `/planejamento` | Plano com objetivo (prova, simulado, ENEM, apresentação de trabalho), com etapas, meta de XP e bosses; também semanal, mensal e anual |
 | `/cartoes` | Cartões do dia (flashcards, questão no estilo ENEM, redação) |
@@ -171,7 +171,7 @@ Os alunos são, em geral, menores de idade. Por isso:
 
 - O Level Up não pede nem guarda nome completo, escola, cidade, e-mail, telefone ou foto.
 - **Nenhum dado sai do seu computador.** Tudo fica na pasta `estudos/`. Para apagar, rode `/configurar-level-up apagar` ou apague essa pasta.
-- A única conexão externa é a busca na web que o agente já faz (nota de corte do SISU, repertório de redação, questões do INEP), sem enviar dados do aluno.
+- A única conexão externa é a busca na web que o agente já faz (nota de corte do SISU, repertório de redação, questões do INEP e aulas em vídeo do YouTube indicadas no fim das sessões), sem enviar dados do aluno.
 
 ## Bem-estar
 

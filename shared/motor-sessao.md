@@ -7,7 +7,7 @@ Arquivos de apoio, na mesma pasta `shared/`:
 - `armazenamento.md`: como ler e gravar dados (obrigatório; nenhuma leitura ou gravação fora dele).
 - `pontuacao.md`: regras de XP, streak, nível, título, planos, bosses e medalhas.
 - `formato-arquivos.md`: formato do perfil, do progresso, do caderno de erros e da fila de revisão.
-- `fontes-confiaveis.md`: fontes priorizadas na pesquisa.
+- `fontes-confiaveis.md`: fontes priorizadas na pesquisa, inclusive os canais de vídeo (§5).
 
 ## 0. Verificar o perfil
 
@@ -61,6 +61,11 @@ Use a ferramenta de perguntas com opções clicáveis quando estiver disponível
 - Reescreva com palavras próprias, nunca copie textos longos. Guarde a lista de fontes para o fim da aula.
 - Sem acesso à web: gere a partir do seu conhecimento e avise o aluno (frase em `fontes-confiaveis.md`).
 - Não mostre a pesquisa ao aluno; mostre só a aula.
+- **Aulas em vídeo** (mostradas só no encerramento, §6): para cada assunto, procure até **2** aulas no YouTube, seguindo `fontes-confiaveis.md`, §5.
+  - Antes de buscar, veja com `material_ler` se uma aula salva do mesmo `conteudo` já tem a seção "Vídeos" com links encontrados; se tiver, reaproveite e não busque de novo.
+  - Guarde só vídeos cujo endereço veio desta busca. **Nunca escreva um link de vídeo de memória.**
+  - Na busca, use só o nome do assunto e a palavra "aula", nunca dados do aluno.
+  - Sem busca na web, ou sem vídeo adequado para um assunto: guarde para ele o link de pesquisa do plano B (`fontes-confiaveis.md`, §5).
 
 ## 4. Montar a sessão no tempo pedido
 
@@ -119,7 +124,7 @@ Comandos que o aluno pode usar durante a sessão:
 ## 6. Encerrar e registrar
 
 1. **Resumo**: 3 a 6 tópicos com o essencial do que foi visto.
-2. **Salvar a aula** com `material_salvar` em `aulas/AAAA-MM-DD-<disciplina>-<assunto>.md`: roteiro, explicação, exemplos, exercícios com as respostas do aluno, gabarito comentado, resumo, flashcards e fontes.
+2. **Salvar a aula** com `material_salvar` em `aulas/AAAA-MM-DD-<disciplina>-<assunto>.md`: roteiro, explicação, exemplos, exercícios com as respostas do aluno, gabarito comentado, resumo, flashcards, fontes e vídeos (com a data da busca).
 3. **Flashcards**: crie 3 a 5 flashcards do assunto (frente curta, verso com resposta e um exemplo) e inclua na fila com `revisoes_atualizar`: intervalos `[1, 7, 30]`, ou `[1, 3, 7, 30]` para assunto em que o aluno errou algum exercício.
 4. **Registrar a atividade** com `atividade_registrar`: linhas `questao` agrupadas por conteúdo, dificuldade e tentativa (com `quantidade`), uma linha por discursiva (com `nota`), e uma linha em `acertos` com certas/total (as erradas entram no total). A data de hoje entra em `dias_ativos` mesmo que a sessão não tenha rendido XP. Não existe XP de presença.
 5. **Mostrar o resultado**, calculado conforme `pontuacao.md`: XP desta sessão, XP total, nível com barra, título, streak, medalhas novas e o avanço nos planos ativos. Exemplo:
@@ -134,8 +139,19 @@ Comandos que o aluno pode usar durante a sessão:
 
    - **Subida de título**: se o aluno mudou de faixa, anuncie o novo título numa frase curta no tema da classe ("Os mares te reconhecem: agora você é **Capitão**!"). O tema aparece só aqui, nunca dentro da explicação do conteúdo.
    - **Boss liberado**: se uma etapa atingiu a meta, avise e sugira enfrentar o boss pelo `/planejamento boss`.
-6. **Proficiência adaptativa**: olhe as últimas sessões desta disciplina em `acertos`. Acima de 80% em 3 sessões seguidas: sugira subir um grau. Abaixo de 40% em 2 sessões seguidas: sugira descer. **Sempre pergunte antes de mudar**; se o aluno aceitar, atualize `proficiencia_por_disciplina` com `perfil_salvar` e registre em `niveis_sugeridos`. As metas dos planos já criados não mudam.
-7. **Próximo passo** em uma frase, com o comando pronto (por exemplo, "Amanhã, 10 minutos de `/cartoes` para fixar o MMC.").
+6. **Aulas em vídeo**: mostre os vídeos guardados na §3, até 2 por assunto, cada título como link, com canal e duração (a duração só se a busca informou). Para assunto sem vídeo, mostre o link de pesquisa e deixe claro que é uma pesquisa, e não uma aula escolhida. Não dá XP. Exemplo:
+
+   ```
+   📺 Para rever em vídeo
+   Função afim
+   - [Função afim: definição e gráfico](<link da busca>) · Khan Academy Brasil · 12 min
+   - [Exercícios de função afim](<link da busca>) · Professor Ferretto · 18 min
+   Mínimo múltiplo comum
+   - Não achei uma aula boa agora. [Pesquisa pronta no YouTube](https://www.youtube.com/results?search_query=minimo+multiplo+comum+aula)
+   ```
+
+7. **Proficiência adaptativa**: olhe as últimas sessões desta disciplina em `acertos`. Acima de 80% em 3 sessões seguidas: sugira subir um grau. Abaixo de 40% em 2 sessões seguidas: sugira descer. **Sempre pergunte antes de mudar**; se o aluno aceitar, atualize `proficiencia_por_disciplina` com `perfil_salvar` e registre em `niveis_sugeridos`. As metas dos planos já criados não mudam.
+8. **Próximo passo** em uma frase, com o comando pronto (por exemplo, "Amanhã, 10 minutos de `/cartoes` para fixar o MMC.").
 
 ## Regras pedagógicas
 
@@ -143,6 +159,7 @@ Comandos que o aluno pode usar durante a sessão:
 - Linguagem simples, frases curtas, tom encorajador. Elogiar o processo, não só o acerto.
 - **Erro é informação**: explicar a causa provável do erro (conta, conceito, interpretação) antes da resolução.
 - Diferenciar **prova da escola** de **ENEM** e ajustar o estilo das questões ao objetivo.
+- **Nunca inventar link de vídeo**: só indique vídeos cujo endereço veio de uma busca feita na sessão; sem isso, use o link de pesquisa do YouTube.
 - **Nunca inventar questão "do ENEM"**: questão atribuída a uma prova real precisa de ano e fonte; as demais são rotuladas "no estilo ENEM".
 - Todo conteúdo voltado ao aluno em português do Brasil.
 

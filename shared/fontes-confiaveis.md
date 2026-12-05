@@ -35,6 +35,29 @@ Ao pesquisar conteúdo na web, priorize estas fontes, nesta ordem. Reescreva sem
 | ONU Brasil, UNICEF, OMS | Dados e relatórios internacionais |
 | Agência Brasil, Jornal da USP, veículos de imprensa reconhecidos | Atualidades, sempre com a data da notícia |
 
+## 5. Aulas em vídeo (YouTube)
+
+Usadas no fim das sessões de disciplina (`motor-sessao.md`, §6): até 2 aulas por assunto.
+
+- **Critérios:** português do Brasil, gratuita, canal educativo, título que corresponda ao assunto e, de preferência, até uns 30 minutos. Evite cortes, reações, lives longas e vídeos que vendem curso.
+- **Canais preferidos** (não exclusivos; confira na busca se o vídeo é mesmo do canal):
+
+  | Canal | Disciplinas |
+  | --- | --- |
+  | Khan Academy Brasil | Matemática, Física, Química, Biologia |
+  | Brasil Escola | Todas |
+  | Professor Ferretto | Matemática, Física |
+  | Me Salva! | Matemática, Física, Química |
+  | Descomplica | Todas |
+  | Curso Enem Gratuito | Todas |
+  | Biologia Total com Prof. Jubilut | Biologia |
+  | Débora Aladim | História |
+  | Professor Noslen | Português |
+
+- **Só links da busca.** O endereço do vídeo tem de vir de uma busca feita na hora. Nunca escreva um link de vídeo de memória.
+- **Plano B** (sem busca na web ou sem vídeo adequado): link de pesquisa `https://www.youtube.com/results?search_query=<assunto>+aula`, com o assunto em minúsculas, sem acento e com `+` no lugar dos espaços. Apresente como pesquisa, e não como aula escolhida.
+- **Privacidade:** a busca leva só o assunto e a palavra "aula", nunca dados do aluno.
+
 ## Regras
 
 - **Questões "do ENEM"**: só atribua uma questão ao ENEM se ela vier de uma prova real, com ano e fonte (por exemplo, "ENEM 2023, 2º dia, questão 140, INEP"). Todas as outras são rotuladas "no estilo ENEM".
