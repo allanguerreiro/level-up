@@ -1,6 +1,7 @@
 # Level Up 0.2: especificação
 
-> Estado: **rascunho para refinamento** (grill-with-docs). Data: 05/12/2026.
+> Estado: **refinada no grill-with-docs** (resta só a §12). Data: 05/12/2026.
+> Vocabulário: os termos de domínio (Nível, Dificuldade, Proficiência, Plano, Etapa, Boss etc.) seguem o [`CONTEXT.md`](CONTEXT.md).
 > Substitui partes do [`SPEC.md`](SPEC.md) (0.1), que fica como histórico. Onde esta especificação não fala de um tema, vale o `SPEC.md`.
 
 ## Sumário
@@ -157,7 +158,13 @@ No README, na seção de atualização: "Se o Claude mostrar erro de conexão do
 
 ### 4.4 Testes
 
-Os testes Vitest saem junto com `servidor-mcp/`. A referência de correção passa a ser formada pelos **cenários de conta fechada** em `shared/pontuacao.md` (§11.1), que o agente segue literalmente. Manter um script de referência só para mantenedores fica como questão em aberto (§12).
+Os testes Vitest saem junto com `servidor-mcp/`. A referência de correção passa a ser formada pelos **cenários de conta fechada** em `shared/pontuacao.md` (§11.1), que o agente segue literalmente.
+
+**Script de conferência para mantenedores:** a pasta `manutencao/` ganha um script sem dependências, que roda com o test runner nativo do Node (`node --test manutencao/`). Ele confere:
+- a fórmula e a tabela da curva de níveis (§5.4);
+- a aritmética de cada cenário de conta fechada de `shared/pontuacao.md`.
+
+Nenhuma skill chama esse script; o P4 continua valendo no uso. Ele roda antes de cada release, junto com as verificações da §11.3.
 
 ---
 
@@ -165,9 +172,9 @@ Os testes Vitest saem junto com `servidor-mcp/`. A referência de correção pas
 
 ### 5.1 XP por questão
 
-O que vale é o nível de dificuldade **da questão**, e não o do aluno. O motor de sessão já gera questões de dificuldade crescente, e cada uma passa a ser rotulada com o seu nível.
+O que vale é a **dificuldade da questão**, e não a proficiência do aluno. O motor de sessão já gera questões de dificuldade crescente, e cada uma passa a ser rotulada com a sua dificuldade.
 
-| Nível da questão | Acerto na 1ª tentativa | Acerto na 2ª tentativa (após dica) | Errou nas duas |
+| Dificuldade da questão | Acerto na 1ª tentativa | Acerto na 2ª tentativa (após dica) | Errou nas duas |
 |---|---|---|---|
 | Básico | **4** | 2 | 0 |
 | Intermediário | **6** | 3 | 0 |
@@ -175,8 +182,18 @@ O que vale é o nível de dificuldade **da questão**, e não o do aluno. O moto
 | ENEM | **10** | 5 | 0 |
 
 - **Erro nas duas tentativas:** a questão vai para o caderno de erros, como hoje.
-- **Erro resolvido:** quando o aluno resolve o erro depois (`/cartoes` ou revisão), ganha o XP de 1ª tentativa do nível original da questão. Isso vale uma vez por erro.
+- **Erro resolvido:** quando o aluno resolve o erro depois (`/cartoes` ou revisão), ganha o XP de 1ª tentativa da dificuldade original da questão. Isso vale uma vez por erro.
 - **Questão revisada:** refazer uma questão já acertada antes, numa revisão espaçada, não dá XP. O objetivo é fixar, e o ganho aparece no streak e nos acertos.
+
+**Questões discursivas** (prova escolar). A dificuldade é rotulada como nas objetivas. O agente corrige e dá uma nota de 0 a 100%. Discursiva não tem dica nem 2ª tentativa.
+
+| Nota da discursiva | XP | Caderno de erros |
+|---|---|---|
+| 70% ou mais | XP de 1ª tentativa da dificuldade | não |
+| 40% a 69% | XP de 2ª tentativa da dificuldade | não |
+| abaixo de 40% | 0 | sim |
+
+Dentro de um boss vale outra regra (§8.1).
 
 ### 5.2 Outras fontes de XP
 
@@ -192,7 +209,11 @@ O que vale é o nível de dificuldade **da questão**, e não o do aluno. O moto
 Estas ações deixam de dar XP: setup, presença em sessão (antes +50), check-in (antes +30), flashcards dos cartões (antes +20), montar plano, bônus de simulado e **multiplicador de streak**.
 
 - O **streak** continua sendo calculado e mostrado, com a mesma regra de 1 dia de folga por semana, mas não multiplica XP.
-- As **medalhas** continuam como conquistas, sem XP.
+- As **medalhas** continuam como conquistas, sem XP. Entram quatro novas:
+  - `primeiro-boss`: primeiro boss vencido, mini-boss ou boss final;
+  - `primeiro-preparado`: primeiro plano com o aluno "Preparado";
+  - `erros-resolvidos-10`: 10 erros resolvidos;
+  - `primeiro-titulo`: primeira subida de título.
 
 ### 5.4 Curva de níveis
 
@@ -229,17 +250,22 @@ Começa no nível 1, com 0 XP.
 - **Barra:** `floor(restante × 100 / custo)` %, desenhada com 10 blocos, como na 0.1.
 - **Ritmo esperado:** um aluno que acerta 20 questões intermediárias por dia faz cerca de 120 XP/dia.
   - Chega ao nível 5 em cerca de 1 semana e ao nível 10 em cerca de 5 semanas.
-  - Depois disso, cada nível leva semanas. A inclinação depois do 10 está em aberto (§12).
+  - Depois disso, cada nível leva semanas: o nível 15, último título, chega em cerca de 160 dias (19.500 XP), e um ano de estudo leva ao nível 17 ou 18.
+  - **Decisão:** a inclinação é intencional ("até o além"). O último título fica alcançável num semestre de preparação para o ENEM; o que vem depois é para quem continua.
 
 ### 5.5 Formato do histórico (`progresso.json` versão 2)
 
-Cada registro de questões passa a dizer o nível e a tentativa:
+Cada registro de questões passa a dizer a dificuldade, a tentativa e o conteúdo:
 
 ```json
 { "data": "2026-12-05", "tipo": "questao", "disciplina": "matematica", "assunto": "funções",
-  "nivel": "intermediario", "tentativa": 1, "quantidade": 4, "xp": 24 }
+  "conteudo": "matematica/funcoes", "dificuldade": "intermediario", "tentativa": 1,
+  "quantidade": 4, "xp": 24 }
 ```
 
+- `dificuldade`: `basico`, `intermediario`, `avancado` ou `enem`. O campo se chama `dificuldade`, e não `nivel`, porque "nível" é só o nível de XP (`CONTEXT.md`).
+- `conteudo`: identificador `disciplina/assunto-em-slug`, com a mesma regra de slug dos nomes de aula (minúsculas, sem acento, hífens). É por ele que o XP é ligado às etapas dos planos (§7.2). Vale também para `erro_resolvido`.
+- Discursiva: `tentativa` é sempre 1, e o registro leva `nota` (0 a 100).
 - `tipo` pode ser `questao`, `erro_resolvido`, `redacao`, `simulado` ou `boss`.
 - O registro de `boss` tem `plano`, `etapa` e `resultado` (`vitoria` ou `derrota`). Ver §8.
 - `historico` traz só o que dá XP. Streak e acertos continuam nos campos atuais (`acertos`, `redacoes`, `simulados`).
@@ -251,11 +277,15 @@ Quando o setup ou qualquer skill encontra `progresso.json` com `versao: 1`:
 
 1. Guarda uma cópia em `estudos/progresso.v1.json`.
 2. Recalcula o XP pelas regras novas:
-   - **exercícios:** usar o nível do perfil (`nivel_por_disciplina` ou `nivel`) como nível das questões, e mapear `exercicio_1a` para tentativa 1 e `exercicio_2a` para tentativa 2;
+   - **exercícios:** usar a proficiência do perfil (`nivel_por_disciplina` ou `nivel`, nomes da 0.1) como dificuldade das questões, mapear `exercicio_1a` para tentativa 1 e `exercicio_2a` para tentativa 2, e gerar `conteudo` a partir de `disciplina` e `assunto`;
    - **`exercicio_revisado`, sessão, setup, cartões e check-in:** viram 0;
    - **redação:** pela nota;
    - **simulado:** pelos acertos.
 3. Grava `versao: 2` e mostra ao aluno o nível novo, com uma frase explicando a mudança.
+
+**Perfil.** Os campos `nivel` e `nivel_por_disciplina` do `perfil.md` passam a se chamar `proficiencia` e `proficiencia_por_disciplina`. Ao encontrar os nomes antigos, o setup lê os valores e regrava com os nomes novos. As skills aceitam os dois nomes até a migração acontecer.
+
+**Classe.** Perfis da 0.1 não têm `classe`. Na migração, o setup faz só a pergunta da classe (§6.1), com a opção "escolher depois". Enquanto o aluno não escolher, o placar mostra o nível sem título.
 
 ---
 
@@ -266,7 +296,7 @@ Quando o setup ou qualquer skill encontra `progresso.json` com `versao: 1`:
 Bloco A do `/configurar-level-up`, depois do apelido: **"Que tipo de herói você quer ser na sua jornada?"**
 
 - O campo `classe` fica em `perfil.md`, no formato `classe: { id: pirata }` ou, para a personalizada, `classe: { id: personalizada, nome: "...", titulos: [...] }`.
-- A classe pode ser trocada a qualquer momento ("mudar minha classe") sem perder nível nem XP.
+- A classe pode ser trocada **livremente, a qualquer momento** ("mudar minha classe"), sem perder nível nem XP. Ela é só cosmética, então não há limite de trocas. O efeito nos bosses está na §8.2.
 - As classes são **arquétipos originais**. Nenhuma usa nome, personagem ou termo de franquia registrada, porque o repositório é público e MIT.
 
 ### 6.2 Títulos por faixa de nível
@@ -310,8 +340,8 @@ Depois vêm a data alvo, as disciplinas e conteúdos (para prova ou simulado da 
 
 | Objetivo | Estilo das questões | Boss final |
 |---|---|---|
-| Prova | No nível do aluno, no estilo de prova escolar (inclui discursivas) | Prova simulada dos conteúdos da prova |
-| Simulado da escola | Objetivas, no nível do aluno | Mini-simulado misturando as disciplinas |
+| Prova | Na proficiência do aluno, no estilo de prova escolar (inclui discursivas) | Prova simulada dos conteúdos da prova |
+| Simulado da escola | Objetivas, na proficiência do aluno | Mini-simulado misturando as disciplinas |
 | ENEM | Estilo ENEM a partir do nível intermediário | Mini-simulado ENEM (por área) |
 | Simulado ENEM | Estilo ENEM | Mini-simulado ENEM cronometrado |
 | Apresentação de trabalho | Sem questões objetivas (§7.4) | "Banca": perguntas difíceis sobre o tema |
@@ -324,18 +354,19 @@ O plano é dividido em **etapas**, uma por bloco de conteúdo. Uma prova com 3 c
 - conteúdos e sessões no calendário, como hoje;
 - **questões previstas**, que saem do tempo das sessões;
 - **meta de XP da etapa:**
-  `meta_etapa = questões_previstas × XP_1ª_tentativa(nível do aluno no conteúdo) × 0,7`
-  - O fator 0,7 representa cerca de 70% de acerto de primeira. Está em aberto (§12).
+  `meta_etapa = questões_previstas × XP_1ª_tentativa(proficiência do aluno no conteúdo) × 0,7`
+  - O fator 0,7 representa cerca de 70% de acerto de primeira. É **fixo para todos os objetivos**, coerente com o limiar de vitória dos bosses (§8.1).
   - Exemplo: 30 questões intermediárias → 30 × 6 × 0,7 = **126 XP**.
+  - A meta é **calculada na criação do plano e fica congelada**, mesmo que a proficiência do aluno mude depois. Quem melhora não vê a meta fugir, e a conta continua determinística (P3).
 - um **mini-boss** no fim (§8).
 
 **Meta do plano** = soma das metas das etapas.
 
 **XP que conta para o plano:**
-- XP ganho em questões dos conteúdos do plano, entre a criação do plano e a data alvo;
+- XP de registros `questao` e `erro_resolvido` cujo `conteudo` está nas etapas do plano, com data entre a criação do plano e a data alvo;
 - XP dos bosses do plano.
 
-O XP continua contando também para o nível geral. A meta do plano é uma visão separada do mesmo XP.
+O XP continua contando também para o nível geral. A meta do plano é uma visão separada do mesmo XP, e não um saldo: **o mesmo XP conta para todos os planos ativos** que incluem aquele conteúdo. Exemplo: com "Prova de Química (sexta)" e "ENEM" ativos, uma questão de `quimica/mol` conta para os dois.
 
 ### 7.3 Prontidão
 
@@ -345,7 +376,7 @@ O aluno está **"Preparado"** para o objetivo quando:
 
 Exibição no placar e no check-in: `Prova de Química (sexta): 74% da meta · Etapas 2/3 · Boss final bloqueado`.
 
-Se a data alvo chegar sem prontidão, o check-in mostra o que faltou (etapas e conteúdos) sem tom de culpa e oferece refazer o plano.
+Se a data alvo chegar sem prontidão, o plano fica **expirado**. O check-in mostra o que faltou (etapas e conteúdos) sem tom de culpa e oferece refazer o plano. Os bosses de um plano expirado podem ser enfrentados como treino, sem XP e sem mudar o estado do plano.
 
 ### 7.4 Apresentação de trabalho
 
@@ -356,7 +387,25 @@ Não tem questões objetivas. As etapas padrão são:
 3. Ensaio cronometrado: o aluno escreve ou fala o texto e o agente avalia tempo, clareza e cobertura.
 4. Banca, que funciona como boss final: o agente faz de 5 a 8 perguntas difíceis sobre o tema.
 
-O XP vem de **entregas avaliadas por rubrica**, com 4 critérios de 0 a 2 pontos cada. Cada ponto vale 5 XP. A rubrica e os valores devem ser detalhados no grill (§12).
+As etapas 1 a 3 são **entregas**: não têm mini-boss. A Banca é o boss final.
+
+**Rubrica das entregas.** 4 critérios de 0 a 2 pontos cada (0 = ausente, 1 = parcial, 2 = atende). Cada ponto vale 5 XP, então uma entrega rende até 40 XP.
+
+| Entrega | Critérios |
+|---|---|
+| Roteiro | estrutura, argumentação, fontes, adequação ao tempo |
+| Material de apoio | clareza, síntese, apoio visual, correção |
+| Ensaio cronometrado | tempo, clareza, cobertura, segurança |
+
+- **Meta de cada entrega:** 6 de 8 pontos (0,7 × 8 = 5,6, arredondado para cima), ou seja, 30 XP.
+- **Reavaliação (proposta, a confirmar: §12):** o aluno pode refazer uma entrega. O XP de uma entrega é o da **melhor** avaliação; refazer só rende a diferença.
+- **Liberação da Banca:** as três entregas com a meta atingida.
+
+**Banca (boss final).** De 5 a 8 perguntas, cada uma avaliada de 0 a 2.
+- Vitória com 70% ou mais dos pontos possíveis.
+- XP na vitória = pontos × 10 (o dobro dos 5 XP por ponto, como nos outros bosses).
+- Derrota segue a §8.1.
+- **Meta do plano** = 3 × 30 = 90 XP. O "Preparado" segue a §7.3.
 
 ### 7.5 Formato do plano
 
@@ -373,17 +422,21 @@ meta_xp: 378
 etapas:
   - id: e1
     titulo: "Mol e massa molar"
-    conteudos: [quimica/mol]
+    conteudos: [quimica/mol]      # mesmo identificador do campo conteudo do progresso.json
     questoes_previstas: 30
-    nivel: intermediario
+    proficiencia: intermediario   # na criação do plano; a meta fica congelada
     meta_xp: 126
     boss: { estado: bloqueado }   # bloqueado | liberado | vencido
   - id: final
     tipo: boss_final
     boss: { estado: bloqueado, tentativas: [] }
-estado: ativo              # ativo | concluido | preparado | expirado
+estado: ativo              # ativo | preparado | expirado
+arquivado: false
 ---
 ```
+
+- **Estados:** `ativo` até a data alvo; `preparado` ao atingir a meta e vencer o boss final; `expirado` quando a data alvo passa sem prontidão. Não existe estado "concluído".
+- **Arquivar** é uma ação do aluno ("arquivar esse plano"), registrada em `arquivado: true`, e não um estado. Plano arquivado some do placar e do check-in, mas o XP já ganho continua no histórico.
 
 O formato entra em `shared/formato-arquivos.md`. O XP acumulado no plano **não** fica gravado no plano: é recalculado do `progresso.json` (P3).
 
@@ -397,7 +450,7 @@ O formato entra em `shared/formato-arquivos.md`. O XP acumulado no plano **não*
 |---|---|---|
 | Quando aparece | No fim de cada etapa | No fim do plano |
 | Liberação | Meta de XP da etapa atingida | Todos os mini-bosses vencidos |
-| Questões | 5, **um nível acima** do nível do aluno no conteúdo (teto: ENEM) | 10, misturando todas as etapas, no estilo do objetivo (§7.1) |
+| Questões | 5, com **dificuldade um grau acima** da proficiência do aluno no conteúdo no dia do boss (teto: ENEM) | 10, misturando todas as etapas, no estilo do objetivo (§7.1) |
 | Ajuda | Sem dica e sem 2ª tentativa | Sem dica e sem 2ª tentativa |
 | Vitória | ≥ 70% de acerto (4 de 5) | ≥ 70% de acerto (7 de 10) |
 | XP na vitória | **2 × XP de 1ª tentativa** de cada questão acertada | **2 × XP de 1ª tentativa** de cada questão acertada |
@@ -409,6 +462,9 @@ O formato entra em `shared/formato-arquivos.md`. O XP acumulado no plano **não*
   - cria itens de revisão e registra os erros no caderno;
   - libera nova tentativa **a partir do dia seguinte**.
 - **Questões de boss** não contam também pela tabela da §5.1. O XP delas é só o de boss, para não contar duas vezes.
+- **Discursiva dentro de boss:** é acerto com nota de 70% ou mais; abaixo disso é erro. A faixa intermediária da §5.1 não existe no boss, porque ele não tem 2ª tentativa.
+- **Depois da data alvo:** com o plano expirado, o boss vira treino, sem XP (§7.3).
+- **Dificuldade do mini-boss:** usa a proficiência do aluno no dia em que ele enfrenta o boss, e não a da criação do plano (a meta, ao contrário, fica congelada: §7.2).
 
 ### 8.2 Tema
 
@@ -419,6 +475,8 @@ Cada boss recebe um nome e uma frase de apresentação no tema da classe, criado
 - Shinobi: "O Desafio do Mestre das Sombras: Revolução Francesa"
 
 O nome fica salvo no plano para se repetir nas próximas tentativas.
+
+**Troca de classe:** bosses ainda não vencidos ganham um nome novo no tema da classe nova na próxima tentativa. Bosses já vencidos mantêm o nome original no histórico.
 
 ### 8.3 Exemplo
 
@@ -443,10 +501,10 @@ O Codespaces é o VS Code rodando num servidor do GitHub e aberto no navegador. 
 ### 9.2 Tensões que precisam de decisão
 
 - **Os dados não ficam no aparelho.** Ficam no Codespace, que é um servidor do GitHub. Isso conflita com o princípio P1.
-- **Codespaces parados são apagados** depois de um período de inatividade. Para não perder `estudos/`, o aluno precisa fazer commit no **próprio repositório privado**. Isso pode ser uma instrução no `/checkin` semanal: "salvar meu progresso".
+- **Codespaces parados são apagados** depois de um período de inatividade. Para não perder `estudos/`, o aluno precisa fazer commit no **próprio repositório privado**. Isso fica **só na documentação**: o tutorial ensina o commit, e nenhuma skill executa git nem faz push.
 - **Celular:** a tela pequena e o teclado virtual tornam a sessão completa desconfortável. É viável para `/cartoes` e `/placar`. O cenário realista é tablet, de preferência com teclado.
 
-**Proposta:** documentar o Codespaces como "**modo experimental para tablet**", com estas tensões explícitas, e manter o P1 como regra do plugin. O plugin em si não envia nada. Quem usa o Codespaces escolhe guardar os dados no próprio GitHub.
+**Decisão:** documentar o Codespaces como "**modo experimental para tablet**", com estas tensões explícitas, e manter o P1 como regra do plugin. O plugin em si não envia nada. Quem usa o Codespaces escolhe guardar os dados no próprio GitHub.
 
 ### 9.3 Alternativas analisadas
 
@@ -474,16 +532,19 @@ Testar o fluxo completo num tablet (setup, uma sessão de matemática, placar) a
 | `.mcp.json` | **Apagar** |
 | `servidor-mcp/` | **Apagar** |
 | `.gitignore` | Adicionar `estudos/` |
-| `shared/pontuacao.md` | **Reescrita**: §5, §6.2, §8 e cenários da §11.1 |
+| `CONTEXT.md` | **Novo** (já criado no grill): glossário de domínio |
+| `manutencao/` | **Novo**: script de conferência da curva e dos cenários (§4.4) |
+| `shared/pontuacao.md` | **Reescrita**: §5 (inclusive discursivas e medalhas novas), §6.2, §7.4, §8 e cenários da §11.1 |
 | `shared/armazenamento.md` | Só os modos `local` e `avulso`; operações de plano e boss |
-| `shared/formato-arquivos.md` | `progresso.json` v2, campo `classe` no perfil, front matter do plano, migração |
-| `shared/motor-sessao.md` | Rotular o nível de cada questão; registrar por nível e tentativa; opção de exercícios agrupados (§2.3); avisar subida de título; somar ao plano ativo |
+| `shared/formato-arquivos.md` | `progresso.json` v2 (`dificuldade`, `conteudo`, `nota`), perfil com `classe` e `proficiencia`/`proficiencia_por_disciplina`, front matter do plano (estados e `arquivado`), migração; regra de slug do `conteudo` |
+| `shared/motor-sessao.md` | Rotular a dificuldade de cada questão; registrar por dificuldade, tentativa e conteúdo; discursivas com nota; opção de exercícios agrupados (§2.3); avisar subida de título; somar aos planos ativos |
 | `shared/templates/perfil.md`, `progresso.json` | Campos novos |
-| `skills/configurar-level-up/SKILL.md` | Pergunta da classe; "mudar minha classe"; remover nuvem; migração v1→v2; converter perfil `nuvem` |
-| `skills/planejamento/SKILL.md` + `references/` | Pergunta de objetivo, etapas, metas, bosses, prontidão, apresentação de trabalho |
+| `skills/configurar-level-up/SKILL.md` | Pergunta da classe (com "escolher depois" na migração); "mudar minha classe"; remover nuvem; migração v1→v2 do progresso e do perfil; converter perfil `nuvem` |
+| `skills/planejamento/SKILL.md` + `references/` | Pergunta de objetivo, etapas, metas congeladas, bosses, prontidão, estados e arquivamento, apresentação de trabalho com rubrica |
 | `skills/placar/SKILL.md` | Nível numérico, título da classe, planos ativos com % da meta e estado dos bosses; sem ranking |
 | `skills/cartoes/SKILL.md` | Flashcards sem XP; questão ENEM pela tabela; erro resolvido |
-| `skills/checkin/SKILL.md` | Sem XP; mostra prontidão dos planos; lembrete de salvar no Codespace, se for o caso |
+| `skills/checkin/SKILL.md` | Sem XP; mostra prontidão dos planos; marca planos expirados e oferece refazer; nenhuma operação git |
+| `docs/` (tablet) | Tutorial do Codespaces como modo experimental, com o commit no repositório privado do aluno (§9) |
 | `skills/redacao/SKILL.md` | XP = nota ÷ 10; remover ranking |
 | `skills/<disciplinas>/SKILL.md` | Sem mudança esperada além do que vem do `motor-sessao.md`; revisar menções a XP fixo |
 | `SPEC.md` | Nota no topo apontando para esta especificação |
@@ -496,7 +557,7 @@ Testar o fluxo completo num tablet (setup, uma sessão de matemática, placar) a
 
 **Cenário A: sessão mista.** Aluno intermediário em funções, 6 questões:
 
-| Questão | Nível | Resultado | XP |
+| Questão | Dificuldade | Resultado | XP |
 |---|---|---|---|
 | 1 | Básico | 1ª tentativa | 4 |
 | 2 | Básico | 1ª tentativa | 4 |
@@ -526,12 +587,27 @@ Testar o fluxo completo num tablet (setup, uma sessão de matemática, placar) a
 - Meta do plano: 3 × 126 = **378 XP**.
 - O aluno ganhou 280 XP nos conteúdos do plano: **74%**.
 - O boss final continua bloqueado até os 3 mini-bosses serem vencidos.
+- O aluno também tem um plano ENEM ativo que inclui as mesmas etapas de química: os mesmos 280 XP contam para ele.
+
+**Cenário F: discursivas.** Prova escolar, 3 discursivas intermediárias:
+- Nota 85%: **6 XP**.
+- Nota 55%: **3 XP**.
+- Nota 30%: **0 XP**, e a questão vai para o caderno de erros.
+- Num boss, as mesmas notas dariam acerto, erro e erro.
+
+**Cenário G: apresentação de trabalho.**
+- Roteiro com 2 + 2 + 1 + 2 = 7 pontos: **35 XP** (meta de 6 atingida).
+- Banca com 6 perguntas (12 pontos possíveis) e 9 pontos (75%): **vitória**, 9 × 10 = **90 XP**.
+
+**Cenário H: meta congelada.** O plano foi criado com o aluno intermediário em mol (meta 126). Na semana seguinte ele passa a avançado:
+- A meta continua **126**.
+- O mini-boss, enfrentado nesse dia, vem com questões **ENEM** (um grau acima de avançado).
 
 ### 11.2 Checklist por plataforma (verificação manual)
 
 - [ ] **Claude Code** (plano pago): instalar pelo marketplace, rodar o setup com escolha de classe, fazer uma sessão, abrir o placar, montar um plano de prova e vencer um mini-boss.
 - [ ] **VS Code + Copilot Free**: o mesmo fluxo a partir do ZIP, seguindo só o tutorial. Anotar quantas requisições foram consumidas.
-- [ ] **Migração**: abrir uma pasta com `estudos/` da 0.1.2 e conferir o backup `progresso.v1.json`, o XP recalculado e o nível novo.
+- [ ] **Migração**: abrir uma pasta com `estudos/` da 0.1.2 e conferir o backup `progresso.v1.json`, o XP recalculado, o nível novo, os campos `proficiencia` no perfil e a pergunta da classe com "escolher depois".
 - [ ] **Tablet (Codespaces)**: setup, sessão e placar (§9.4).
 
 ### 11.3 Verificações automáticas simples
@@ -539,20 +615,13 @@ Testar o fluxo completo num tablet (setup, uma sessão de matemática, placar) a
 - Este comando não pode devolver nada fora de `SPEC.md` e `SPEC-0.2.md`:
   `grep -rniE "cloudflare|wrangler|levelup_|servidor_url|codigo_acesso|ranking|turma|fase 2" --exclude=SPEC*.md .`
 - `claude plugin validate .` precisa passar.
+- `node --test manutencao/` precisa passar (§4.4).
 
 ---
 
 ## 12. Questões em aberto
 
-Estas questões ficam para o grill-with-docs.
+As questões originais foram resolvidas no grill-with-docs de 05/12/2026 e incorporadas nas seções acima. Restam:
 
-1. **Inclinação depois do nível 10.** O nível 20 pede 59.500 XP, o que dá cerca de 7.400 questões avançadas. É desejado ("até o além") ou deve ser suavizado?
-2. **Fator 0,7 da meta de etapa.** Ele deve variar com o objetivo, por exemplo 0,8 para o ENEM?
-3. **Rubrica e XP da apresentação de trabalho** (§7.4).
-4. **Persistência no Codespace** versus o P1 (§9.2). Aceitar como modo experimental com commit no repositório privado do aluno?
-5. **Espelhar as skills em `.github/skills/`** para o Copilot, dependendo do resultado da §3.2.
-6. **Script de referência para mantenedores**, sem ir junto no uso, para testar as regras de XP e de nível automaticamente.
-7. **Medalhas novas:** primeiro boss vencido, primeiro plano "Preparado", 10 erros resolvidos, subir de título.
-8. **Questões discursivas** (prova escolar): como definir o nível e o "acerto" com nota parcial.
-9. **Vários planos ativos ao mesmo tempo:** uma questão de química conta para todos os planos que incluem aquele conteúdo?
-10. **Troca de classe:** é livre a qualquer momento ou limitada, por exemplo uma vez por mês, para manter o peso da escolha?
+1. **Espelhar as skills em `.github/skills/`** para o Copilot. Depende do teste da §3.2. O setup gera `AGENTS.md` e `.github/copilot-instructions.md`, o que explicaria o mecanismo (a), mas não explica como o Copilot achou as skills **antes** do setup. Só o teste manual responde.
+2. **Reavaliação de entregas** (§7.4). Proposta: vale a melhor avaliação, e refazer só rende a diferença. Falta confirmar.
