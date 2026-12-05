@@ -87,24 +87,72 @@ Depois, reinicie o Claude Code. Para atualizar automaticamente, abra `/plugin` �
 | `/checkin` | Revisão semanal dos planos e replanejamento |
 | `/placar` | Nível, título, XP, streak, planos, medalhas e evolução |
 
-### Exemplos
+### Casos de uso
 
-```
-/configurar-level-up
-/matematica Adição, Subtração, Números Naturais, Mínimo Múltiplo Comum 1 hora
-/biologia Divisão celular 45 min
-/redacao tema
-/redacao corrigir
-/redacao repertorio desinformação nas redes sociais
-/planejamento
-/planejamento boss
-/planejamento semanal
-/cartoes
-/cartoes anki
-/checkin
-/placar
-/configurar-level-up classe
-```
+Cada comando também pode ser pedido em palavras. Os exemplos abaixo mostram a situação, o comando e um jeito de pedir sem comando.
+
+**`/configurar-level-up`: perfil de estudos**
+
+| Situação | Comando | Ou peça assim |
+| --- | --- | --- |
+| Primeira vez no Level Up | `/configurar-level-up` | "quero começar a usar o Level Up" |
+| Mudou o tempo de estudo, a série ou as matérias de foco | `/configurar-level-up` | "atualizar meu tempo de estudo" |
+| Quer outra classe | `/configurar-level-up classe` | "quero trocar minha classe" |
+| Quer apagar todo o progresso | `/configurar-level-up apagar` | "apagar meus dados de estudo" |
+
+**Disciplinas: `/matematica`, `/portugues`, `/fisica`, `/quimica`, `/biologia`, `/historia`, `/geografia`, `/ingles`, `/espanhol`, `/filosofia`, `/sociologia`**
+
+Escreva os assuntos separados por vírgula e a duração no fim (`30 min`, `1 hora`, `1h30`). Sem assunto ou sem duração, o Level Up pergunta.
+
+| Situação | Comando | Ou peça assim |
+| --- | --- | --- |
+| Rever a base do fundamental | `/matematica Adição, Subtração, Mínimo Múltiplo Comum 1 hora` | "revisar MMC por uma hora" |
+| Não entendeu um assunto da aula | `/fisica Leis de Newton 50 min` | "não entendi as leis de Newton" |
+| Prova de química chegando | `/quimica Estequiometria, Balanceamento 45 min` | "exercícios de estequiometria" |
+| Assunto de biologia | `/biologia Divisão celular 45 min` | "aula de mitose" |
+| Interpretação e gramática | `/portugues Crase, Concordância verbal 40 min` | "revisar crase" |
+| Literatura | `/portugues Modernismo 30 min` | "estudar Modernismo" |
+| Período histórico | `/historia Era Vargas 1 hora` | "aula de Era Vargas" |
+| Geografia e atualidades | `/geografia Urbanização 30 min` | "revisar urbanização" |
+| Inglês ou espanhol do ENEM | `/ingles Falsos cognatos 30 min`, `/espanhol Falsos amigos 30 min` | "revisar falsos cognatos" |
+| Pensadores e conceitos | `/filosofia Contrato social 40 min`, `/sociologia Fato social 40 min` | "o que é contrato social" |
+
+**`/redacao`: redação do ENEM**
+
+| Situação | Comando | Ou peça assim |
+| --- | --- | --- |
+| Quer treinar com um tema novo | `/redacao tema` | "me dá um tema de redação" |
+| Escreveu e quer a nota por competência | `/redacao corrigir` (cole o texto e diga o tema) | "corrige minha redação" |
+| Precisa de repertório sobre um assunto | `/redacao repertorio desinformação nas redes sociais` | "repertório para redação sobre desinformação" |
+
+**`/planejamento`: planos de estudo**
+
+| Situação | Comando | Ou peça assim |
+| --- | --- | --- |
+| Tem uma prova, um simulado, o ENEM ou uma apresentação com data | `/planejamento` | "tenho prova de química sexta" |
+| Um mini-boss do plano foi liberado | `/planejamento boss` | "quero enfrentar o boss" |
+| Quer só organizar a semana, o mês ou o ano | `/planejamento semanal`, `/planejamento mensal`, `/planejamento anual` | "monta meu cronograma da semana" |
+| Um plano não serve mais | `/planejamento arquivar` | "arquivar meu plano de física" |
+
+**`/cartoes`: revisão diária**
+
+| Situação | Comando | Ou peça assim |
+| --- | --- | --- |
+| Tem só 10 minutos e quer manter o streak | `/cartoes` | "só tenho 10 minutos" |
+| Prefere revisar no Anki | `/cartoes anki` | "exportar meus flashcards para o Anki" |
+
+**`/checkin`: fim de semana**
+
+| Situação | Comando | Ou peça assim |
+| --- | --- | --- |
+| Fechar a semana e montar a próxima | `/checkin` | "como foi minha semana" |
+| Não conseguiu estudar e quer um plano mais leve | `/checkin` | "não consegui estudar essa semana" |
+
+**`/placar`: progresso**
+
+| Situação | Comando | Ou peça assim |
+| --- | --- | --- |
+| Ver XP, nível, streak e medalhas | `/placar` | "como estou indo" |
 
 Uma sessão de disciplina sempre mostra o roteiro com os tempos antes de começar, corrige os exercícios um por vez (com dica e segunda tentativa), salva a aula e soma o XP das questões acertadas. Quem usa o Copilot Free pode pedir "manda as questões de uma vez" para economizar a cota.
 
