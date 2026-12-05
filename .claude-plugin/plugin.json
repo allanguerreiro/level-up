@@ -1,8 +1,8 @@
 {
   "name": "level-up",
   "displayName": "Level Up",
-  "version": "0.1.2",
-  "description": "Mentor de estudos para o ensino médio e o ENEM: aulas sob medida por disciplina, redação, planejamento, cartões diários de revisão e gamificação.",
+  "version": "0.2.0",
+  "description": "Mentor de estudos para o ensino médio e o ENEM, 100% local: aulas sob medida por disciplina, redação, planejamento com objetivo, cartões diários de revisão e gamificação com XP, níveis, classes e bosses.",
   "author": {
     "name": "Allan Guerreiro Carneiro"
   },
@@ -16,19 +16,5 @@
     "flashcards",
     "redacao",
     "pt-br"
-  ],
-  "userConfig": {
-    "servidor_url": {
-      "type": "string",
-      "title": "Endereço do servidor do Level Up (fase 2)",
-      "description": "Opcional. Deixe em branco para guardar tudo no computador. Para usar a nuvem, cole o endereço do servidor, por exemplo https://levelup-mcp.seu-usuario.workers.dev",
-      "default": "https://levelup.invalid"
-    },
-    "codigo_acesso": {
-      "type": "string",
-      "title": "Código de acesso do Level Up (fase 2)",
-      "description": "Opcional. O código LU-… gerado na página /entrar do servidor. Deixe em branco para o modo local.",
-      "sensitive": true
-    }
-  }
+  ]
 }

@@ -1,5 +1,7 @@
 # Especificação do Plugin Level Up
 
+> **Histórico.** Na 0.2 a nuvem foi removida e a gamificação mudou; ver [`SPEC-0.2.md`](SPEC-0.2.md).
+
 Dec 4, 2026 · @Allan Guerreiro Carneiro
 
 ## Como usar este documento
