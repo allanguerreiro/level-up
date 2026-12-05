@@ -5,6 +5,8 @@ description: "Mostra o placar do aluno no Level Up: XP total, nível com barra a
 
 # /placar
 
+> **Caminhos:** se algum caminho ainda mostrar a variável CLAUDE_PLUGIN_ROOT sem substituição (acontece fora do Claude), ela é a raiz do plugin: a pasta dois níveis acima da pasta desta skill. Caminhos que começam com `shared/` também partem dessa raiz.
+
 Mostra o progresso do aluno. Não dá XP.
 
 Arquivos de apoio (a pasta `shared/` fica na raiz do plugin, dois níveis acima desta skill):

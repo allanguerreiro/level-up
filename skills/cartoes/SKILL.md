@@ -6,6 +6,8 @@ argument-hint: "[anki]"
 
 # /cartoes
 
+> **Caminhos:** se algum caminho ainda mostrar a variável CLAUDE_PLUGIN_ROOT sem substituição (acontece fora do Claude), ela é a raiz do plugin: a pasta dois níveis acima da pasta desta skill. Caminhos que começam com `shared/` também partem dessa raiz.
+
 Um bloco de **cerca de 10 minutos por dia** para manter o ritmo, mesmo em dias sem sessão completa. É a skill pensada para o celular.
 
 Argumentos recebidos: `$ARGUMENTS`

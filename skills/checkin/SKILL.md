@@ -5,6 +5,8 @@ description: "Check-in semanal do Level Up: pergunta o que foi feito, o que falt
 
 # /checkin
 
+> **Caminhos:** se algum caminho ainda mostrar a variável CLAUDE_PLUGIN_ROOT sem substituição (acontece fora do Claude), ela é a raiz do plugin: a pasta dois níveis acima da pasta desta skill. Caminhos que começam com `shared/` também partem dessa raiz.
+
 Revisão semanal (segunda a domingo) do plano, com replanejamento. Vale **+30 XP**, uma vez por semana.
 
 Arquivos de apoio (a pasta `shared/` fica na raiz do plugin, dois níveis acima desta skill):

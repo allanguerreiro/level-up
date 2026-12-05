@@ -6,6 +6,8 @@ argument-hint: "<assunto 1>, <assunto 2>, ... <duração>"
 
 # /historia
 
+> **Caminhos:** se algum caminho ainda mostrar a variável CLAUDE_PLUGIN_ROOT sem substituição (acontece fora do Claude), ela é a raiz do plugin: a pasta dois níveis acima da pasta desta skill. Caminhos que começam com `shared/` também partem dessa raiz.
+
 Área do ENEM: **Ciências Humanas e suas Tecnologias**.
 
 ## Como conduzir

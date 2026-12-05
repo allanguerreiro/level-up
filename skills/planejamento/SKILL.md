@@ -6,6 +6,8 @@ argument-hint: "intensivo <disciplina> <dias> <conteúdo> | semanal | mensal | a
 
 # /planejamento
 
+> **Caminhos:** se algum caminho ainda mostrar a variável CLAUDE_PLUGIN_ROOT sem substituição (acontece fora do Claude), ela é a raiz do plugin: a pasta dois níveis acima da pasta desta skill. Caminhos que começam com `shared/` também partem dessa raiz.
+
 Gera planos em Markdown dentro de `estudos/planos/`, **sempre respeitando os dias e o tempo diário do perfil**.
 
 Argumentos recebidos: `$ARGUMENTS`

@@ -6,6 +6,8 @@ argument-hint: "[nuvem | apagar]"
 
 # /configurar-level-up: setup e atualização do perfil
 
+> **Caminhos:** se algum caminho ainda mostrar a variável CLAUDE_PLUGIN_ROOT sem substituição (acontece fora do Claude), ela é a raiz do plugin: a pasta dois níveis acima da pasta desta skill. Caminhos que começam com `shared/` também partem dessa raiz.
+
 Você vai conhecer o aluno com uma entrevista curta, gravar o perfil de estudos e preparar os arquivos de dados. Tudo em português do Brasil, com tom acolhedor e frases curtas.
 
 Arquivos de apoio do plugin, na pasta `shared/` (em `${CLAUDE_PLUGIN_ROOT}/shared/`, dois níveis acima desta skill):

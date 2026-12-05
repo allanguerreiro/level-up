@@ -6,6 +6,8 @@ argument-hint: "tema | corrigir | repertorio <tema>"
 
 # /redacao
 
+> **Caminhos:** se algum caminho ainda mostrar a variável CLAUDE_PLUGIN_ROOT sem substituição (acontece fora do Claude), ela é a raiz do plugin: a pasta dois níveis acima da pasta desta skill. Caminhos que começam com `shared/` também partem dessa raiz.
+
 A redação do ENEM é dissertativo-argumentativa, tem até 30 linhas e vale até 1000 pontos, em 5 competências de até 200 pontos cada. Os critérios estão em `references/competencias.md` (nesta skill): **leia antes de corrigir ou orientar**.
 
 Argumentos recebidos: `$ARGUMENTS`

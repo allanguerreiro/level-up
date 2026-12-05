@@ -6,6 +6,8 @@ argument-hint: "<assunto 1>, <assunto 2>, ... <duração>"
 
 # /espanhol
 
+> **Caminhos:** se algum caminho ainda mostrar a variável CLAUDE_PLUGIN_ROOT sem substituição (acontece fora do Claude), ela é a raiz do plugin: a pasta dois níveis acima da pasta desta skill. Caminhos que começam com `shared/` também partem dessa raiz.
+
 Área do ENEM: **Linguagens, Códigos e suas Tecnologias** (língua estrangeira). No ENEM, o aluno faz só uma língua: se o perfil tiver `enem.lingua: ingles`, avise em uma frase que o ENEM dele será em inglês e pergunte se quer seguir com espanhol (por exemplo, para a escola).
 
 ## Como conduzir
