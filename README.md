@@ -1,6 +1,6 @@
 # Level Up
 
-> **Sem plano pago? Use o VS Code com o GitHub Copilot gratuito.** [Tutorial passo a passo](docs/instalacao-vscode-copilot.md)
+> **Sem plano pago? Use o VS Code com o GitHub Copilot gratuito.** [Tutorial passo a passo](docs/instalacao-vscode-copilot.md). Não pode instalar nada? Use [direto no navegador](docs/codespaces.md).
 
 **Level Up** é um plugin de estudos que acompanha alunos do 1º ao 3º ano do ensino médio no Brasil, preparando para as provas da escola e para o ENEM. Ele monta aulas sob medida por disciplina, do tamanho exato do tempo que o aluno tem, cria planos de estudo com objetivo, entrega cartões diários de revisão espaçada e motiva com XP, níveis, títulos de classe, bosses, medalhas e streak.
 
@@ -15,11 +15,11 @@
 | Claude Code (terminal) / app Claude (Cowork) | **Plano pago do Claude** (Pro, Max, Team ou Enterprise). A conta gratuita não permite instalar plugins. | Marketplace de plugins | Sim |
 | Codex (OpenAI) | **Plano pago do ChatGPT.** A conta gratuita não permitiu a instalação. | `AGENTS.md` + skills | Sim |
 | VS Code + GitHub Copilot | **Conta gratuita** (Copilot Free) | Abrir a pasta do Level Up no VS Code e usar o chat em modo Agente ([tutorial](docs/instalacao-vscode-copilot.md)) | Sim, com Copilot Free |
-| Celular e tablet (navegador) | Conta GitHub gratuita | GitHub Codespaces ([modo experimental](docs/tablet-codespaces.md)) | Celular Android: funciona, mas é cansativo. Tablet: **em teste** |
+| Navegador: computador, tablet ou celular | **Conta gratuita** do GitHub (Copilot Free e cota de Codespaces) | GitHub Codespaces, sem instalar nada ([tutorial](docs/codespaces.md)) | Celular Android: funciona, mas é cansativo. Computador e tablet: **em teste** |
 
 Planos verificados em: **(a confirmar antes do release)**. As ofertas mudam; confira no site de cada empresa.
 
-**Celular e tablet:** funciona pelo GitHub Codespaces com a conta gratuita. No celular, a sessão completa é cansativa: use para os cartões do dia, o placar e sessões curtas. Veja [docs/tablet-codespaces.md](docs/tablet-codespaces.md).
+**Sem instalar nada:** o GitHub Codespaces abre o VS Code no navegador, com a conta gratuita. Serve para o computador da escola, um Chromebook, um tablet ou o celular (neste, a sessão completa é cansativa: use para os cartões do dia, o placar e sessões curtas). Os dados ficam no seu repositório privado do GitHub, e não no aparelho, e é preciso fazer commit para salvar. Se você pode instalar o VS Code, prefira a instalação: os dados ficam no seu computador. Veja [docs/codespaces.md](docs/codespaces.md).
 
 ## Instalação no Claude (30 segundos)
 
@@ -70,6 +70,8 @@ claude plugin update level-up@level-up
 Depois, reinicie o Claude Code. Para atualizar automaticamente, abra `/plugin` → **Marketplaces** → **level-up** → **Enable auto-update**.
 
 **ZIP (VS Code, Codex):** baixe a versão nova numa pasta nova, copie a pasta `estudos/` da versão antiga para a nova e rode "configurar o Level Up". Detalhes no [tutorial](docs/instalacao-vscode-copilot.md#atualizar-para-uma-versão-nova).
+
+**Codespaces:** o repositório criado pelo template não recebe as versões novas sozinho. Veja [Atualizar para uma versão nova](docs/codespaces.md#atualizar-para-uma-versão-nova).
 
 **Vindo da 0.1:** ao rodar `/configurar-level-up`, o Level Up migra o seu progresso para o XP novo (a cópia antiga fica em `estudos/progresso.v1.json`) e pergunta a sua classe. Se o Claude mostrar erro de conexão do servidor `level-up` (`levelup.invalid` ou `INVALID_CONFIG`), remova esse servidor MCP da sua configuração e atualize o plugin: a nuvem foi removida na 0.2.
 
@@ -185,7 +187,7 @@ O Level Up não monta planos com mais de 4 horas de estudo extra por dia nem sem
 CONTEXT.md                   # glossário do domínio
 shared/                      # motor comum, camada de dados, pontuação, fontes, formatos e templates
 skills/<comando>/SKILL.md    # uma skill por comando
-docs/                        # tutoriais (VS Code + Copilot, tablet e celular)
+docs/                        # tutoriais (VS Code + Copilot, Codespaces no navegador)
 manutencao/                  # conferência automática das regras (só para mantenedores)
 ```
 
