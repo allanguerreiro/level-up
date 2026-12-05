@@ -192,3 +192,81 @@ test('exemplo do resumo em formato-arquivos.md é coerente', () => {
   assert.equal(dados.resumo.titulo, TITULOS_PIRATA[faixa(nv.nivel)]);
   assert.equal(dados.resumo.streak, streak(dados.dias_ativos, dados.resumo.atualizado_em));
 });
+
+// ---- Tempo necessário (skills/planejamento/references/tempo-necessario.md, 0.2.2) ----
+
+const tempoDoc = readFileSync(fileURLToPath(new URL('skills/planejamento/references/tempo-necessario.md', raiz)), 'utf8');
+const TAMANHO = { pequeno: 60, medio: 120, grande: 240 };
+
+// ajuste: 'dificuldade' (× 3 ÷ 2), 'avancado' (× 3 ÷ 4), 'normal' (× 1) ou 'base' (revisão de base: 30 fixo)
+function tempoAssunto(tamanho, ajuste) {
+  if (ajuste === 'base') return 30;
+  const t = TAMANHO[tamanho];
+  if (ajuste === 'dificuldade') return (t * 3) / 2;
+  if (ajuste === 'avancado') return (t * 3) / 4;
+  return t;
+}
+
+function tempoTotal(assuntos) {
+  const c = assuntos.reduce((soma, [tamanho, ajuste]) => soma + tempoAssunto(tamanho, ajuste), 0);
+  const r = Math.ceil(c / 5);
+  return { c, r, t: c + r + 100 };
+}
+
+// Dias de amanhã até a véspera da data alvo que caem nos dias da semana do perfil.
+function diasEstudo(hoje, alvo, diasSemana) {
+  const nomes = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+  const dia = new Date(`${hoje}T12:00:00Z`);
+  const fim = new Date(`${alvo}T12:00:00Z`);
+  let total = 0;
+  for (dia.setUTCDate(dia.getUTCDate() + 1); dia < fim; dia.setUTCDate(dia.getUTCDate() + 1)) {
+    if (diasSemana.includes(nomes[dia.getUTCDay()])) total += 1;
+  }
+  return total;
+}
+
+const minutosPorDia = (t, d) => Math.max(60, Math.ceil(t / d / 15) * 15);
+
+function cenarioTempo(letra) {
+  const inicio = tempoDoc.indexOf(`### Cenário ${letra}:`);
+  assert.notEqual(inicio, -1, `Cenário ${letra} não encontrado em tempo-necessario.md`);
+  const fim = tempoDoc.indexOf('\n### ', inicio + 1);
+  return tempoDoc.slice(inicio, fim === -1 ? undefined : fim);
+}
+
+const SEG_SEX = ['seg', 'ter', 'qua', 'qui', 'sex'];
+
+test('Tempo necessário, cenário A: três assuntos', () => {
+  const texto = cenarioTempo('A');
+  const { c, r, t } = tempoTotal([['grande', 'dificuldade'], [null, 'base'], ['medio', 'normal']]);
+  contem(texto, `**${tempoAssunto('grande', 'dificuldade')}**`);
+  contem(texto, `C = **${c}**, R = **${r}**, F = 100, T = **${t}**`);
+  const d = diasEstudo('2026-03-01', '2026-03-13', SEG_SEX);
+  contem(texto, `**${d} dias**`);
+  const m = minutosPorDia(t, d);
+  contem(texto, `**${m} minutos por dia**`);
+  assert.ok(m + 60 <= 240);
+  // A tabela de exemplo do §6 usa os mesmos números.
+  contem(tempoDoc, `${t} min`);
+  contem(tempoDoc, `Dias de estudo (seg a sex, até quinta 12/03) ........ ${d}`);
+});
+
+test('Tempo necessário, cenário B: mínimo de 1 hora', () => {
+  const texto = cenarioTempo('B');
+  const { c, r, t } = tempoTotal([['pequeno', 'normal']]);
+  contem(texto, `C = **${c}**, R = **${r}**, F = 100, T = **${t}**`);
+  const d = diasEstudo('2026-03-01', '2026-03-13', SEG_SEX);
+  assert.ok(Math.ceil(t / d / 15) * 15 < 60);
+  contem(texto, `**${minutosPorDia(t, d)} minutos por dia**`);
+});
+
+test('Tempo necessário, cenário C: acima do teto', () => {
+  const texto = cenarioTempo('C');
+  const { c, r, t } = tempoTotal([['grande', 'avancado'], ['grande', 'avancado']]);
+  contem(texto, `C = **${c}**, R = **${r}**, F = 100, T = **${t}**`);
+  const d = diasEstudo('2026-03-01', '2026-03-04', SEG_SEX);
+  contem(texto, `**${d} dias**`);
+  const m = minutosPorDia(t, d);
+  contem(texto, `**${m} minutos**`);
+  assert.ok(m > 240);
+});

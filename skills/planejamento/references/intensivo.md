@@ -10,7 +10,7 @@ Exemplo: `/planejamento intensivo quimica 5 estequiometria, balanceamento` → p
 - **Dias**: dias de estudo até a prova, sem contar o dia da prova. Se o aluno der uma data, calcule os dias a partir de hoje.
 - **Conteúdo**: lista separada por vírgula.
 - Faltou algo: pergunte só o que faltou.
-- Tempo por dia: `tempo.diario_min` do perfil. Num intensivo, o aluno pode querer mais: pergunte "Quer usar seus 60 min de sempre ou um pouco mais nesses dias?" e respeite o limite de 4 h por dia.
+- Tempo por dia: com tempo **calculado** (`references/tempo-necessario.md`), use o `minutos_por_dia` da conta e pule o passo 3. Senão, `tempo.diario_min` do perfil. Num intensivo, o aluno pode querer mais: pergunte "Quer usar seus 60 min de sempre ou um pouco mais nesses dias?" e respeite o limite de 4 h por dia.
 - Nos dias intensivos, considere todos os dias até a prova, mesmo fora de `tempo.dias`, mas pergunte se o aluno pode estudar nesses dias e respeite se ele disser que não.
 
 ## Passo 1: blocos e pesos
@@ -39,6 +39,8 @@ Casos de poucos dias:
 - **N = 3**: dia 1 conteúdo, dia 2 simulado, dia 3 revisão leve.
 
 ## Passo 3: cabe no tempo?
+
+Só com tempo **informado**. Com tempo calculado, o tempo já foi dimensionado para o conteúdo.
 
 Estime o tempo de cada bloco (conteúdo novo ~30 a 45 min para a proficiência do aluno; revisão de base ~15 a 20 min). Se a soma passar do tempo disponível nos dias de conteúdo:
 
