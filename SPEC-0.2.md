@@ -1,6 +1,6 @@
 # Level Up 0.2: especificação
 
-> Estado: **refinada no grill-with-docs** (resta só a §12). Data: 05/12/2026.
+> Estado: **implementada** (PR #4); resta só a §12. Refinada no grill-with-docs em 05/12/2026; decisões de implementação incorporadas no mesmo dia.
 > Vocabulário: os termos de domínio (Nível, Dificuldade, Proficiência, Plano, Etapa, Boss etc.) seguem o [`CONTEXT.md`](CONTEXT.md).
 > Substitui partes do [`SPEC.md`](SPEC.md) (0.1), que fica como histórico. Onde esta especificação não fala de um tema, vale o `SPEC.md`.
 
@@ -206,7 +206,7 @@ Dentro de um boss vale outra regra (§8.1).
 
 ### 5.3 O que deixa de dar XP
 
-Estas ações deixam de dar XP: setup, presença em sessão (antes +50), check-in (antes +30), flashcards dos cartões (antes +20), montar plano, bônus de simulado e **multiplicador de streak**.
+Estas ações deixam de dar XP: setup (inclusive o mini diagnóstico), presença em sessão (antes +50), check-in (antes +30), flashcards dos cartões (antes +20), montar plano, bônus de simulado e **multiplicador de streak**.
 
 - O **streak** continua sendo calculado e mostrado, com a mesma regra de 1 dia de folga por semana, mas não multiplica XP.
 - As **medalhas** continuam como conquistas, sem XP. Entram quatro novas:
@@ -266,9 +266,11 @@ Cada registro de questões passa a dizer a dificuldade, a tentativa e o conteúd
 - `dificuldade`: `basico`, `intermediario`, `avancado` ou `enem`. O campo se chama `dificuldade`, e não `nivel`, porque "nível" é só o nível de XP (`CONTEXT.md`).
 - `conteudo`: identificador `disciplina/assunto-em-slug`, com a mesma regra de slug dos nomes de aula (minúsculas, sem acento, hífens). É por ele que o XP é ligado às etapas dos planos (§7.2). Vale também para `erro_resolvido`.
 - Discursiva: `tentativa` é sempre 1, e o registro leva `nota` (0 a 100).
-- `tipo` pode ser `questao`, `erro_resolvido`, `redacao`, `simulado` ou `boss`.
-- O registro de `boss` tem `plano`, `etapa` e `resultado` (`vitoria` ou `derrota`). Ver §8.
-- `historico` traz só o que dá XP. Streak e acertos continuam nos campos atuais (`acertos`, `redacoes`, `simulados`).
+- `tipo` pode ser `questao`, `erro_resolvido`, `redacao`, `simulado`, `boss` ou `entrega`.
+- O registro de `boss` tem `plano`, `etapa`, `resultado: vitoria` e `quantidade` (acertos). **Só a primeira vitória** entra no histórico, porque só ela dá XP; derrotas e treinos ficam em `tentativas`, no plano (§7.5). Ver §8.
+- O registro de `entrega` (apresentação de trabalho, §7.4) tem `plano`, `etapa` e `pontos` (0 a 8); o `xp` é só a diferença em relação à melhor avaliação anterior.
+- `historico` traz só o que dá XP. Acertos continuam nos campos atuais (`acertos`, `redacoes`, `simulados`).
+- **`dias_ativos`** (novo): lista de datas distintas com qualquer atividade de estudo, mesmo sem XP (cartões, check-in, boss perdido). É a base do streak. Sem ela, as atividades que deixaram de dar XP (§5.3) quebrariam o streak.
 - `resumo` passa a ter `nivel` (número), `xp_no_nivel`, `custo_proximo` e `titulo`.
 
 ### 5.6 Migração da 0.1
@@ -398,7 +400,7 @@ As etapas 1 a 3 são **entregas**: não têm mini-boss. A Banca é o boss final.
 | Ensaio cronometrado | tempo, clareza, cobertura, segurança |
 
 - **Meta de cada entrega:** 6 de 8 pontos (0,7 × 8 = 5,6, arredondado para cima), ou seja, 30 XP.
-- **Reavaliação (proposta, a confirmar: §12):** o aluno pode refazer uma entrega. O XP de uma entrega é o da **melhor** avaliação; refazer só rende a diferença.
+- **Reavaliação:** o aluno pode refazer uma entrega quantas vezes quiser. O XP da entrega é o da **melhor** avaliação, e cada refação rende só a diferença em relação à melhor anterior (0 se não melhorou). Exemplo: roteiro com 7 pontos (35 XP) refeito com 8 pontos rende +5 XP; refeito de novo com 6 pontos, 0 XP. Todas as avaliações ficam em `avaliacoes`, no plano.
 - **Liberação da Banca:** as três entregas com a meta atingida.
 
 **Banca (boss final).** De 5 a 8 perguntas, cada uma avaliada de 0 a 2.
@@ -411,11 +413,14 @@ As etapas 1 a 3 são **entregas**: não têm mini-boss. A Banca é o boss final.
 
 Cada plano ganha um **front matter YAML** no `.md` que já existe em `estudos/planos/`. Assim o aluno continua lendo o plano normalmente e as skills leem o estado.
 
+**Nome do arquivo:** `<objetivo>-<descricao-curta>-AAAA-MM-DD.md`, com a data alvo (por exemplo, `prova-quimica-2026-12-12.md`). O nome sem `.md` é o `id` do plano. Calendários sem objetivo (`semanal-…`, `mensal-…`, `anual-…`) continuam como na 0.1, sem front matter.
+
 ```yaml
 ---
 id: prova-quimica-2026-12-12
 objetivo: prova            # prova | simulado_escola | enem | simulado_enem | apresentacao | outro
 descricao: "Prova de Química: estequiometria e soluções"
+formato: intensivo         # intensivo | semanal | mensal | anual | enem (formato do calendário, §7.1)
 criado_em: 2026-12-05
 data_alvo: 2026-12-12
 meta_xp: 378
@@ -426,10 +431,13 @@ etapas:
     questoes_previstas: 30
     proficiencia: intermediario   # na criação do plano; a meta fica congelada
     meta_xp: 126
-    boss: { estado: bloqueado }   # bloqueado | liberado | vencido
+    boss:
+      estado: bloqueado           # bloqueado | liberado | vencido
+      nome: ""                    # criado na primeira liberação (§8.2)
+      tentativas: []              # [{ data, acertos, total, resultado: vitoria | derrota | treino }]
   - id: final
     tipo: boss_final
-    boss: { estado: bloqueado, tentativas: [] }
+    boss: { estado: bloqueado, nome: "", tentativas: [] }
 estado: ativo              # ativo | preparado | expirado
 arquivado: false
 ---
@@ -437,6 +445,10 @@ arquivado: false
 
 - **Estados:** `ativo` até a data alvo; `preparado` ao atingir a meta e vencer o boss final; `expirado` quando a data alvo passa sem prontidão. Não existe estado "concluído".
 - **Arquivar** é uma ação do aluno ("arquivar esse plano"), registrada em `arquivado: true`, e não um estado. Plano arquivado some do placar e do check-in, mas o XP já ganho continua no histórico.
+
+- **Apresentação de trabalho:** as etapas `roteiro`, `material` e `ensaio` têm `tipo: entrega`, `meta_pontos: 6`, `meta_xp: 30` e `avaliacoes: [{ data, pontos, criterios }]`, sem boss; a etapa `final` é a Banca, com `perguntas` (5 a 8).
+
+**Comandos e operações.** O `/planejamento` ganha os argumentos `boss` (enfrentar o boss liberado) e `arquivar`. A camada de dados (`shared/armazenamento.md`) ganha `planos_ler`, que lista os planos e recalcula XP, % da meta e estado dos bosses, e `plano_atualizar`, que altera só o front matter.
 
 O formato entra em `shared/formato-arquivos.md`. O XP acumulado no plano **não** fica gravado no plano: é recalculado do `progresso.json` (P3).
 
@@ -621,7 +633,8 @@ Testar o fluxo completo num tablet (setup, uma sessão de matemática, placar) a
 
 ## 12. Questões em aberto
 
-As questões originais foram resolvidas no grill-with-docs de 05/12/2026 e incorporadas nas seções acima. Restam:
+As questões originais foram resolvidas no grill-with-docs de 05/12/2026 e incorporadas nas seções acima. Resta:
 
 1. **Espelhar as skills em `.github/skills/`** para o Copilot. Depende do teste da §3.2. O setup gera `AGENTS.md` e `.github/copilot-instructions.md`, o que explicaria o mecanismo (a), mas não explica como o Copilot achou as skills **antes** do setup. Só o teste manual responde.
-2. **Reavaliação de entregas** (§7.4). Proposta: vale a melhor avaliação, e refazer só rende a diferença. Falta confirmar.
+
+Resolvida depois do grill: **reavaliação de entregas** (§7.4), confirmada em 05/12/2026: vale a melhor avaliação, e refazer só rende a diferença.
