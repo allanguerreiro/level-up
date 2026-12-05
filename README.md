@@ -15,11 +15,11 @@
 | Claude Code (terminal) / app Claude (Cowork) | **Plano pago do Claude** (Pro, Max, Team ou Enterprise). A conta gratuita não permite instalar plugins. | Marketplace de plugins | Sim |
 | Codex (OpenAI) | **Plano pago do ChatGPT.** A conta gratuita não permitiu a instalação. | `AGENTS.md` + skills | Sim |
 | VS Code + GitHub Copilot | **Conta gratuita** (Copilot Free) | Abrir a pasta do Level Up no VS Code e usar o chat em modo Agente ([tutorial](docs/instalacao-vscode-copilot.md)) | Sim, com Copilot Free |
-| Tablet (navegador) | Conta GitHub gratuita | GitHub Codespaces ([modo experimental](docs/tablet-codespaces.md)) | **Em teste** |
+| Celular e tablet (navegador) | Conta GitHub gratuita | GitHub Codespaces ([modo experimental](docs/tablet-codespaces.md)) | Celular Android: funciona, mas é cansativo. Tablet: **em teste** |
 
 Planos verificados em: **(a confirmar antes do release)**. As ofertas mudam; confira no site de cada empresa.
 
-**Celular e tablet:** em teste; veja [docs/tablet-codespaces.md](docs/tablet-codespaces.md).
+**Celular e tablet:** funciona pelo GitHub Codespaces com a conta gratuita. No celular, a sessão completa é cansativa: use para os cartões do dia, o placar e sessões curtas. Veja [docs/tablet-codespaces.md](docs/tablet-codespaces.md).
 
 ## Instalação no Claude (30 segundos)
 
@@ -185,7 +185,7 @@ O Level Up não monta planos com mais de 4 horas de estudo extra por dia nem sem
 CONTEXT.md                   # glossário do domínio
 shared/                      # motor comum, camada de dados, pontuação, fontes, formatos e templates
 skills/<comando>/SKILL.md    # uma skill por comando
-docs/                        # tutoriais (VS Code + Copilot, tablet)
+docs/                        # tutoriais (VS Code + Copilot, tablet e celular)
 manutencao/                  # conferência automática das regras (só para mantenedores)
 ```
 
