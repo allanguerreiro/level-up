@@ -8,7 +8,7 @@ argument-hint: "[anki]"
 
 > **Caminhos:** se algum caminho ainda mostrar a variável CLAUDE_PLUGIN_ROOT sem substituição (acontece fora do Claude), ela é a raiz do plugin: a pasta dois níveis acima da pasta desta skill. Caminhos que começam com `shared/` também partem dessa raiz.
 
-Um bloco de **cerca de 10 minutos por dia** para manter o ritmo, mesmo em dias sem sessão completa. É a skill pensada para o celular.
+Um bloco de **cerca de 10 minutos por dia** para manter o ritmo, mesmo em dias sem sessão completa. Os flashcards não dão XP: eles mantêm o streak e fixam o conteúdo. O XP vem da questão do dia e dos erros resolvidos.
 
 Argumentos recebidos: `$ARGUMENTS`
 
@@ -16,21 +16,21 @@ Arquivos de apoio (a pasta `shared/` fica na raiz do plugin, dois níveis acima 
 
 - `${CLAUDE_PLUGIN_ROOT}/shared/armazenamento.md`: toda leitura e gravação.
 - `${CLAUDE_PLUGIN_ROOT}/shared/formato-arquivos.md`: formato de `revisoes.json` e do cartão do dia.
-- `${CLAUDE_PLUGIN_ROOT}/shared/pontuacao.md`: XP e streak.
+- `${CLAUDE_PLUGIN_ROOT}/shared/pontuacao.md`: XP por questão, erro resolvido e streak.
 - `${CLAUDE_PLUGIN_ROOT}/shared/templates/anki.csv`: modelo da exportação.
 
 ## 1. Modo e perfil
 
 1. Escolha o modo conforme `armazenamento.md`.
-   - **Modo avulso** (sem pasta e sem servidor): avise uma vez que o progresso não será salvo, pergunte o ano escolar e 1 ou 2 disciplinas, e faça os cartões com conteúdo gerado na hora (passos 3 a 6, sem gravar nada e sem XP).
+   - **Modo avulso** (sem pasta): avise uma vez que o progresso não será salvo, pergunte o ano escolar e 1 ou 2 disciplinas, e faça os cartões com conteúdo gerado na hora (passos 3 a 6, sem gravar nada e sem XP).
    - **Sem perfil**, mas com pasta: oriente a rodar `/configurar-level-up` (leva 3 minutos) ou ofereça fazer os cartões em modo avulso agora.
 2. Com perfil, use o `nome` do aluno.
 
 ## 2. Já fez hoje?
 
-Verifique se já existe o cartão de hoje (`material_ler` em `cartoes/AAAA-MM-DD.md`) **ou** uma atividade `cartoes` com a data de hoje no histórico.
+Verifique se já existe o cartão de hoje (`material_ler` em `cartoes/AAAA-MM-DD.md`).
 
-- Se sim: mostre o cartão já feito (resumo dos resultados) e diga que o XP de hoje já foi contado. Ofereça revisar de novo **sem XP** ou fazer uma sessão de disciplina. **Não registre `cartoes` de novo.**
+- Se sim: mostre o cartão já feito (resumo dos resultados) e diga que o dia já está contado no streak. Ofereça revisar de novo **sem XP** ou fazer uma sessão de disciplina. **Não registre a questão do dia de novo.**
 
 ## 3. Montar o cartão do dia
 
@@ -38,11 +38,11 @@ Verifique se já existe o cartão de hoje (`material_ler` em `cartoes/AAAA-MM-DD
 
 1. Itens **vencidos** da fila de revisão (`revisoes_ler`: `status` ativo e `proxima` ≤ hoje), do mais atrasado para o mais recente.
 2. Itens **abertos do caderno de erros** (`erros_ler`), transformados em flashcard (frente: a questão ou o conceito; verso: a resposta certa e a causa do erro).
-3. **Assuntos novos do plano** em andamento (`material_ler` em `planos/`) ou, sem plano, das disciplinas de `foco.dificuldade`. Crie o flashcard e inclua na fila depois de respondido.
+3. **Conteúdos da etapa atual dos planos ativos** (`planos_ler`) ou, sem plano, das disciplinas de `foco.dificuldade`. Crie o flashcard e inclua na fila depois de respondido.
 
 Se houver mais de 5 vencidos, use os 5 mais atrasados e diga quantos ficaram para amanhã.
 
-**1 questão no estilo ENEM**, de uma disciplina de foco ou ligada a um assunto dos flashcards:
+**1 questão no estilo ENEM**, de preferência de um conteúdo de um plano ativo (assim o XP conta para a meta), senão de uma disciplina de foco ou ligada a um assunto dos flashcards. A dificuldade é `enem`, e o XP segue a tabela de `pontuacao.md`, §1 (10 na 1ª tentativa, 5 na 2ª):
 
 - De preferência uma questão **real** de prova anterior do ENEM, buscada na web, com **ano, dia e número e fonte (INEP)**. Se não conseguir buscar ou confirmar, crie uma e rotule como **"no estilo ENEM"**. Nunca atribua ao ENEM uma questão sem ano e fonte.
 
@@ -61,21 +61,21 @@ Se houver mais de 5 vencidos, use os 5 mais atrasados e diga quantos ficaram par
   - **errei** → volta **amanhã** (`proxima` = hoje + 1, `etapa` = 0);
   - **quase** → volta em **3 dias** (`proxima` = hoje + 3, etapa mantida);
   - **acertei** → segue para o **próximo intervalo** (+7, +30); depois do último, o item fica `dominado`.
-- Flashcard vindo do caderno de erros marcado "acertei": pergunte se ele quer dar o erro como resolvido; se sim, `erro_resolver` (+15 XP).
+- Flashcard vindo do caderno de erros marcado "acertei": proponha uma questão parecida com a original, na mesma dificuldade. Se o aluno acertar, `erro_resolver`: ele ganha o XP de 1ª tentativa da dificuldade original (uma vez por erro).
 - Flashcard novo: inclua na fila com intervalos `[1, 7, 30]` e já aplique a resposta de hoje.
 
 ## 5. Questão e redação
 
-- Mostre a questão e espere a resposta. Corrija na hora: certo → explique em uma frase por quê; errado → causa provável do erro e resolução curta, e registre no caderno de erros com `erro_registrar`.
+- Mostre a questão com o rótulo `[ENEM]` e espere a resposta. Corrija como no motor de sessão: certo na 1ª → explique em uma frase por quê; errado → causa provável e uma dica para a 2ª tentativa; errado de novo → resolução curta e `erro_registrar` (com dificuldade e conteúdo).
 - Mostre o item de redação (tema da semana, repertório ou dica). Não precisa de resposta.
 
 ## 6. Encerrar e registrar
 
 1. Salve o cartão com `material_salvar` em `cartoes/AAAA-MM-DD.md`: flashcards com o resultado, questão com resposta e correção, item de redação e frase de incentivo.
-2. `atividade_registrar` com `tipo: cartoes`, `xp: 20` (uma vez por dia). Se a questão foi respondida certa na 1ª, registre também `exercicio_1a` (+10); errada, `exercicio_revisado` (+2).
-3. Mostre XP ganho, streak atualizado, nível e medalhas novas (`pontuacao.md`), e quantos cartões vencem amanhã.
+2. `atividade_registrar`: a data de hoje entra em `dias_ativos` (os flashcards contam para o streak, sem XP). Se a questão foi acertada, registre uma linha `questao` com `dificuldade: enem`, a `tentativa` e o `conteudo`; errada nas duas, só a linha em `acertos`.
+3. Mostre XP ganho (se houver), streak atualizado, nível e título, avanço nos planos e medalhas novas (`pontuacao.md`), e quantos cartões vencem amanhã.
 
-Rodar de novo no mesmo dia mostra o cartão já feito, sem gerar XP extra (passo 2).
+Rodar de novo no mesmo dia mostra o cartão já feito, sem XP extra (passo 2).
 
 ## `/cartoes anki`: exportar para o Anki
 

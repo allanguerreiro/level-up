@@ -14,7 +14,7 @@ Regras transversais usadas por todos os planos.
 
 - Antes de montar qualquer plano, faça `erros_ler` (só os abertos) e conte por disciplina e assunto.
 - Os assuntos com mais erros abertos **ganham mais espaço** no próximo plano: um bloco de revisão dirigida, ou o assunto entra numa sessão com o comando pronto (`/matematica Revisão de porcentagem (caderno de erros) 30 min`).
-- Um erro do caderno resolvido corretamente depois (numa sessão, nos cartões ou numa questão de revisão) é marcado com `erro_resolver` (+15 XP).
+- Um erro do caderno resolvido corretamente depois (numa sessão, nos cartões ou numa questão de revisão) é marcado com `erro_resolver` e rende o XP de 1ª tentativa da dificuldade original (`shared/pontuacao.md`, §1).
 
 ## Replanejamento
 

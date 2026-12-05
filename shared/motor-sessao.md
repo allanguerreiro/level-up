@@ -5,7 +5,7 @@ Fluxo comum de toda skill de disciplina (`/matematica`, `/portugues`, `/fisica` 
 Arquivos de apoio, na mesma pasta `shared/`:
 
 - `armazenamento.md`: como ler e gravar dados (obrigatório; nenhuma leitura ou gravação fora dele).
-- `pontuacao.md`: regras de XP, streak, níveis e medalhas.
+- `pontuacao.md`: regras de XP, streak, nível, título, planos, bosses e medalhas.
 - `formato-arquivos.md`: formato do perfil, do progresso, do caderno de erros e da fila de revisão.
 - `fontes-confiaveis.md`: fontes priorizadas na pesquisa.
 
@@ -13,8 +13,8 @@ Arquivos de apoio, na mesma pasta `shared/`:
 
 Faça `perfil_ler` (ver `armazenamento.md`).
 
-- **Sem perfil**: não comece a aula. Responda em uma ou duas frases: "Antes da primeira aula eu preciso te conhecer. Rode `/configurar-level-up` (leva uns 3 minutos) e depois volte aqui com o mesmo comando." Se não há pasta nem servidor, explique que neste aparelho só os `/cartoes` em modo avulso funcionam.
-- **Com perfil**: siga. Use o `nome` do aluno ao falar com ele.
+- **Sem perfil**: não comece a aula. Responda em uma ou duas frases: "Antes da primeira aula eu preciso te conhecer. Rode `/configurar-level-up` (leva uns 3 minutos) e depois volte aqui com o mesmo comando." Se não há pasta, explique que neste aparelho só os `/cartoes` em modo avulso funcionam.
+- **Com perfil**: siga. Use o `nome` do aluno ao falar com ele. Se o perfil ou o `progresso.json` ainda forem da 0.1 (`versao: 1`), a migração do progresso acontece no primeiro `atividade_registrar` (`pontuacao.md`, §7); para o perfil, sugira rodar `/configurar-level-up` no fim da sessão.
 
 ## 1. Ler os argumentos
 
@@ -36,7 +36,7 @@ Sintaxe:
   | `45 minutos`, `45m` | 45 |
 
 - **Assuntos**: o restante, separado por vírgula. Tire espaços extras; mantenha a grafia do aluno.
-- **Sem assunto**: pergunte quais assuntos. Sugira até 3 opções: primeiro os itens vencidos da fila de revisão desta disciplina (`revisoes_ler`), depois o próximo assunto do plano em andamento (`material_ler` em `planos/`), depois os assuntos com mais erros abertos.
+- **Sem assunto**: pergunte quais assuntos. Sugira até 3 opções: primeiro os itens vencidos da fila de revisão desta disciplina (`revisoes_ler`), depois os conteúdos da etapa atual dos planos ativos (`planos_ler`), depois os assuntos com mais erros abertos.
 - **Sem duração**: pergunte, oferecendo o `tempo.diario_min` do perfil como padrão ("Quanto tempo você tem? Se quiser, uso seus 60 minutos de sempre.").
 - **Sem nenhum argumento**: pergunte assuntos e duração na mesma mensagem.
 - **Duração abaixo de 15 min ou acima de 3 h**: avise e proponha dividir. Abaixo de 15 min, sugira os `/cartoes` ou uma revisão relâmpago de um só assunto. Acima de 3 h, proponha 2 ou mais sessões com intervalo (bem-estar).
@@ -45,13 +45,14 @@ Use a ferramenta de perguntas com opções clicáveis quando estiver disponível
 
 ## 2. Calibrar pelo perfil
 
-1. Leia o perfil: `ano`, `nivel`, `nivel_por_disciplina` desta disciplina (se não houver, use `nivel`), `estilo`, `objetivo`.
+1. Leia o perfil: `ano`, `proficiencia_por_disciplina` desta disciplina (se não houver, use `proficiencia`; num perfil da 0.1, `nivel_por_disciplina` e `nivel`), `estilo`, `objetivo`.
 2. Faça `erros_ler` filtrando pela disciplina e pelos assuntos pedidos. Erros abertos viram exemplos e exercícios dirigidos.
 3. Compare cada assunto com o ano escolar (BNCC):
    - **Assunto do ensino fundamental** (por exemplo, números naturais, adição, MMC): trate como **revisão de base**, mais curta e direta, e diga isso ao aluno: "Esses assuntos são do fundamental, então vou fazer uma revisão de base rápida e focar em como eles aparecem no ensino médio e no ENEM." Use o tempo que sobrar para mais exercícios e aplicações.
    - **Assunto de ano posterior** ao do aluno: avise que é conteúdo adiantado e explique com mais calma, partindo do que ele já viu.
 4. **Muitos assuntos para o tempo**: se cada assunto não tiver pelo menos uns 10 minutos (revisão de base) ou 20 minutos (conteúdo novo), proponha priorizar e deixar o restante para outra sessão, sugerindo o comando pronto.
-5. Ajuste o estilo das questões ao objetivo: **prova da escola** (conteúdo do bimestre, questões diretas) ou **ENEM** (interpretação, contexto, interdisciplinaridade). Se o perfil tem prova da escola nos próximos 15 dias nesta disciplina, priorize o estilo escola.
+5. **Conteúdo**: defina o identificador `conteudo` de cada assunto (`formato-arquivos.md`). Se um plano ativo já tem um conteúdo equivalente, use o identificador dele, para o XP contar no plano.
+6. Ajuste o estilo das questões ao objetivo: **prova da escola** (conteúdo do bimestre, questões diretas) ou **ENEM** (interpretação, contexto, interdisciplinaridade). Se o perfil tem prova da escola nos próximos 15 dias nesta disciplina, ou há um plano ativo de prova com esses conteúdos, priorize o estilo escola (inclui questões discursivas).
 
 ## 3. Pesquisar o conteúdo
 
@@ -95,12 +96,15 @@ O aluno não precisa cronometrar; os tempos são um guia. Avise quando passar pa
 ## 5. Correção interativa
 
 - Apresente **um exercício por vez** e espere a resposta. Não mostre o gabarito antes.
+- **Rotule a dificuldade** de cada questão ao apresentá-la: `[Básico]`, `[Intermediário]`, `[Avançado]` ou `[ENEM]`. É ela que define o XP (`pontuacao.md`, §1).
+- **Exercícios agrupados** (opcional): se o aluno pedir ("manda as questões de uma vez") ou disser que usa o Copilot Free, apresente 3 questões por mensagem e corrija as três juntas. A regra de tentativas continua igual: as erradas voltam, numa mensagem só, com dica para a 2ª tentativa. Isso economiza requisições da cota mensal.
 - **Acertou na 1ª**: confirme, elogie o processo ("boa estratégia: você simplificou antes de multiplicar") e explique em uma frase por que está certo.
 - **Errou na 1ª**: diga a causa provável do erro (conta, conceito, interpretação, atenção) sem entregar a resposta, dê uma dica e uma segunda tentativa.
 - **Acertou na 2ª**: confirme e reforce o ponto da dica.
-- **Errou de novo**: mostre a resolução comentada passo a passo e faça `erro_registrar` com a questão, a resposta do aluno, a resposta certa e a causa provável. Pergunte se ficou claro antes de seguir.
-- **Graduação**: comece fácil e suba a dificuldade. Termine com pelo menos uma questão **no estilo ENEM** a partir do 2º ano, ou em qualquer ano se o nível for "Estilo ENEM".
-- Guarde a contagem: certas na 1ª, certas na 2ª, erradas com resolução revisada.
+- **Discursiva** (estilo escola): sem dica nem 2ª tentativa. Corrija, dê a nota de 0 a 100% com o que faltou e aplique as faixas de `pontuacao.md`, §1 (abaixo de 40% vai ao caderno de erros).
+- **Errou de novo**: mostre a resolução comentada passo a passo e faça `erro_registrar` com a questão, a dificuldade, o conteúdo, a resposta do aluno, a resposta certa e a causa provável. Pergunte se ficou claro antes de seguir.
+- **Graduação**: comece fácil e suba a dificuldade. Termine com pelo menos uma questão **no estilo ENEM** a partir do 2º ano, ou em qualquer ano se a proficiência for ENEM.
+- Guarde a contagem por dificuldade: certas na 1ª, certas na 2ª, erradas (e a nota de cada discursiva).
 
 Comandos que o aluno pode usar durante a sessão:
 
@@ -109,6 +113,7 @@ Comandos que o aluno pode usar durante a sessão:
 | "explica de outro jeito" | Nova explicação com outra analogia ou outro formato (esquema, tabela, passo a passo), conforme o `estilo` |
 | "mais um exemplo" | Mais um exemplo resolvido, parecido com o último |
 | "pular" | Pular o exercício atual sem registrar erro (sem XP) |
+| "manda de uma vez" | Passar a apresentar os exercícios agrupados, de 3 em 3 |
 | "pausar" | Salvar o que foi feito até agora como aula parcial (`material_salvar`), registrar só os exercícios feitos e dizer como retomar |
 
 ## 6. Encerrar e registrar
@@ -116,16 +121,20 @@ Comandos que o aluno pode usar durante a sessão:
 1. **Resumo**: 3 a 6 tópicos com o essencial do que foi visto.
 2. **Salvar a aula** com `material_salvar` em `aulas/AAAA-MM-DD-<disciplina>-<assunto>.md`: roteiro, explicação, exemplos, exercícios com as respostas do aluno, gabarito comentado, resumo, flashcards e fontes.
 3. **Flashcards**: crie 3 a 5 flashcards do assunto (frente curta, verso com resposta e um exemplo) e inclua na fila com `revisoes_atualizar`: intervalos `[1, 7, 30]`, ou `[1, 3, 7, 30]` para assunto em que o aluno errou algum exercício.
-4. **Registrar a atividade** com `atividade_registrar`: uma `sessao` (+50) e as linhas de exercícios (`exercicio_1a`, `exercicio_2a`, `exercicio_revisado` com `quantidade`), mais uma linha em `acertos` com certas/total. Sessão "pausada" com menos da metade do roteiro não conta como `sessao`, só os exercícios.
-5. **Mostrar o resultado**: XP ganho hoje (com multiplicador, se houver), XP total, nível, streak e medalhas novas, calculados conforme `pontuacao.md`. Exemplo:
+4. **Registrar a atividade** com `atividade_registrar`: linhas `questao` agrupadas por conteúdo, dificuldade e tentativa (com `quantidade`), uma linha por discursiva (com `nota`), e uma linha em `acertos` com certas/total (as erradas entram no total). A data de hoje entra em `dias_ativos` mesmo que a sessão não tenha rendido XP. Não existe XP de presença.
+5. **Mostrar o resultado**, calculado conforme `pontuacao.md`: XP desta sessão, XP total, nível com barra, título, streak, medalhas novas e o avanço nos planos ativos. Exemplo:
 
    ```
-   +115 XP nesta sessão · total 320 XP · Calouro ▓▓▓▓▓▓░░░░ 64%
+   +27 XP nesta sessão · total 1.240 XP
+   Nível 5 · Imediato (Pirata) ▓▓▓▓░░░░░░ 48%
    🔥 Streak: 3 dias
+   🎯 Prova de Química (sexta): 74% da meta · mini-boss "O Kraken da Estequiometria" liberado!
    🏅 Nova medalha: Primeira sessão
    ```
 
-6. **Nível adaptativo**: olhe as últimas sessões desta disciplina em `acertos`. Acima de 80% em 3 sessões seguidas: sugira subir um nível. Abaixo de 40% em 2 sessões seguidas: sugira descer. **Sempre pergunte antes de mudar**; se o aluno aceitar, atualize `nivel_por_disciplina` com `perfil_salvar` e registre em `niveis_sugeridos`.
+   - **Subida de título**: se o aluno mudou de faixa, anuncie o novo título numa frase curta no tema da classe ("Os mares te reconhecem: agora você é **Capitão**!"). O tema aparece só aqui, nunca dentro da explicação do conteúdo.
+   - **Boss liberado**: se uma etapa atingiu a meta, avise e sugira enfrentar o boss pelo `/planejamento boss`.
+6. **Proficiência adaptativa**: olhe as últimas sessões desta disciplina em `acertos`. Acima de 80% em 3 sessões seguidas: sugira subir um grau. Abaixo de 40% em 2 sessões seguidas: sugira descer. **Sempre pergunte antes de mudar**; se o aluno aceitar, atualize `proficiencia_por_disciplina` com `perfil_salvar` e registre em `niveis_sugeridos`. As metas dos planos já criados não mudam.
 7. **Próximo passo** em uma frase, com o comando pronto (por exemplo, "Amanhã, 10 minutos de `/cartoes` para fixar o MMC.").
 
 ## Regras pedagógicas
@@ -142,8 +151,7 @@ Comandos que o aluno pode usar durante a sessão:
 Os usuários são, em geral, menores de idade.
 
 - Não pedir nem guardar nome completo, escola, cidade, e-mail, telefone ou foto. Se o aluno informar, não gravar.
-- No ranking (fase 2), só o apelido.
-- No modo local, os dados ficam só no computador do aluno.
+- Os dados ficam só no computador do aluno. Não há comparação com outros alunos nem envio de dados.
 
 ## Bem-estar
 

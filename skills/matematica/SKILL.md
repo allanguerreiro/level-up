@@ -34,7 +34,7 @@ Argumentos recebidos: `$ARGUMENTS`
 
 **Exercícios**
 
-- Comece com questões diretas e curtas, depois problemas com contexto, e termine com questão no estilo ENEM (a partir do 2º ano ou nível "Estilo ENEM").
+- Comece com questões diretas e curtas, depois problemas com contexto, e termine com questão no estilo ENEM (a partir do 2º ano ou com proficiência "Estilo ENEM").
 - No estilo ENEM: texto-base com situação real, 5 alternativas (A a E) com distratores baseados em erros comuns (esquecer de converter unidade, porcentagem sobre o valor errado, trocar MMC por MDC).
 - Questão real do ENEM: cite ano, dia e número (INEP).
 

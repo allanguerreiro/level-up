@@ -4,7 +4,7 @@ Todas as skills do Level Up leem e gravam dados **somente** pelas operações ab
 
 O formato de cada arquivo está em `formato-arquivos.md` (na mesma pasta `shared/`). As regras de XP, nível, título e bosses estão em `pontuacao.md`.
 
-**Tudo é local.** O Level Up não usa servidor, conta de terceiros, ranking, turma nem telemetria. Os dados do aluno ficam na pasta `estudos/`, dentro da pasta que ele abriu no agente (Claude Code, Codex ou Copilot).
+**Tudo é local.** O Level Up não usa servidor, conta de terceiros nem telemetria, e não compara alunos. Os dados do aluno ficam na pasta `estudos/`, dentro da pasta que ele abriu no agente (Claude Code, Codex ou Copilot).
 
 ## 1. Escolher o modo
 

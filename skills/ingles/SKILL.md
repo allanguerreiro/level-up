@@ -24,7 +24,7 @@ Argumentos recebidos: `$ARGUMENTS`
 
 - O ENEM traz 5 questões de língua estrangeira, todas de **interpretação**: tirinhas, letras de música, poemas, notícias, anúncios, campanhas, trechos de livros.
 - Ensine estratégias: ler o enunciado e as alternativas primeiro (em português), identificar o gênero e a finalidade, usar cognatos e o contexto, procurar a palavra-chave no texto, não traduzir tudo.
-- Textos de exemplo escritos por você (ou trechos curtos com fonte), no nível do aluno; questões com enunciado e alternativas em português, como no ENEM.
+- Textos de exemplo escritos por você (ou trechos curtos com fonte), na proficiência do aluno; questões com enunciado e alternativas em português, como no ENEM.
 
 **Vocabulário em contexto**
 
