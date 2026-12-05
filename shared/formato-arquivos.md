@@ -205,6 +205,8 @@ descricao: "Prova de Química: estequiometria e soluções"
 formato: intensivo         # intensivo | semanal | mensal | anual | enem (formato do calendário)
 criado_em: 2026-12-05
 data_alvo: 2026-12-12
+tempo_modo: calculado        # informado | calculado (planejamento/references/tempo-necessario.md)
+minutos_por_dia: 90          # tempo diário do plano; não muda o tempo.diario_min do perfil
 meta_xp: 378
 etapas:
   - id: e1
@@ -227,6 +229,7 @@ arquivado: false
 
 - `meta_xp` do plano e das etapas é calculado na criação e não muda (`pontuacao.md`, §6.1).
 - O XP acumulado **não** é gravado: `planos_ler` recalcula do `progresso.json`.
+- `tempo_modo` e `minutos_por_dia`: com `informado`, `minutos_por_dia` é o tempo que o aluno confirmou; com `calculado`, é o resultado da conta. Plano da 0.2.1 ou anterior sem esses campos: tratar como `informado`, com o `tempo.diario_min` do perfil. O teto de 4 h por dia soma o `minutos_por_dia` dos planos ativos.
 - **Apresentação de trabalho:** as etapas são `roteiro`, `material` e `ensaio`, com `tipo: entrega`, `meta_pontos: 6`, `meta_xp: 30` e `avaliacoes: [{ data, pontos, criterios: {…} }]`, sem `boss`. A etapa `final` é a Banca, com `perguntas` (5 a 8). `meta_xp` do plano: 90.
 - **Objetivo `outro`:** as etapas e o boss final são combinados na conversa, mas seguem o mesmo formato.
 - Estados e liberação dos bosses: `pontuacao.md`, §6.3 e §6.4.

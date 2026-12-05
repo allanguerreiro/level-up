@@ -6,7 +6,7 @@
 
 **Tudo fica no seu computador.** O Level Up não usa servidor, conta de terceiros nem telemetria, e não compara alunos. Não precisa de Python nem de nenhum outro programa: funciona num computador Windows, Mac ou Linux só com o agente de IA.
 
-> A especificação da versão atual está em [SPEC-0.2.md](SPEC-0.2.md), com o complemento [SPEC-0.2.1.md](SPEC-0.2.1.md) (a [SPEC.md](SPEC.md) é o histórico da 0.1). O vocabulário está em [CONTEXT.md](CONTEXT.md).
+> A especificação da versão atual está em [SPEC-0.2.md](SPEC-0.2.md), com os complementos [SPEC-0.2.1.md](SPEC-0.2.1.md) e [SPEC-0.2.2.md](SPEC-0.2.2.md) (a [SPEC.md](SPEC.md) é o histórico da 0.1). O vocabulário está em [CONTEXT.md](CONTEXT.md).
 
 ## Plataformas e contas
 
@@ -82,7 +82,7 @@ Depois, reinicie o Claude Code. Para atualizar automaticamente, abra `/plugin` �
 | `/configurar-level-up` | Setup inicial, atualização do perfil, troca de classe e migração da 0.1 |
 | `/matematica`, `/portugues`, `/fisica`, `/quimica`, `/biologia`, `/historia`, `/geografia`, `/ingles`, `/espanhol`, `/filosofia`, `/sociologia` | Sessão de estudo de uma disciplina, com até 2 aulas em vídeo por assunto no fim |
 | `/redacao` | Tema, correção por competência e repertório |
-| `/planejamento` | Plano com objetivo (prova, simulado, ENEM, apresentação de trabalho), com etapas, meta de XP e bosses; também semanal, mensal e anual |
+| `/planejamento` | Plano com objetivo (prova, simulado, ENEM, apresentação de trabalho), com etapas, meta de XP e bosses; calcula quanto tempo por dia você precisa para cobrir o conteúdo até a data (mínimo de 1 h); também semanal, mensal e anual |
 | `/cartoes` | Cartões do dia (flashcards, questão no estilo ENEM, redação) |
 | `/checkin` | Revisão semanal dos planos e replanejamento |
 | `/placar` | Nível, título, XP, streak, planos, medalhas e evolução |

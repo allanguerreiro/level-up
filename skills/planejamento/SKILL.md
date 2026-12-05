@@ -18,7 +18,7 @@ Arquivos de apoio:
 - `${CLAUDE_PLUGIN_ROOT}/shared/pontuacao.md`: metas, XP do plano, estados e bosses (§6).
 - `${CLAUDE_PLUGIN_ROOT}/shared/formato-arquivos.md`: front matter do plano e identificadores de conteúdo.
 - `${CLAUDE_PLUGIN_ROOT}/shared/motor-sessao.md`: regras pedagógicas, de privacidade e de bem-estar.
-- `references/intensivo.md`, `references/enem.md`, `references/revisao-espacada.md`, `references/bosses.md`, `references/apresentacao.md` (nesta skill): leia os do objetivo e formato escolhidos e sempre o de revisão espaçada.
+- `references/intensivo.md`, `references/enem.md`, `references/revisao-espacada.md`, `references/bosses.md`, `references/apresentacao.md`, `references/tempo-necessario.md` (nesta skill): leia os do objetivo e formato escolhidos e sempre o de revisão espaçada.
 
 ## Antes de tudo
 
@@ -48,7 +48,10 @@ Depois pergunte só o que faltar, em no máximo 3 perguntas por vez:
 
 - **Data alvo** (dia da prova, do simulado ou da apresentação). ENEM: busque a data oficial (`references/enem.md`).
 - **Disciplinas e conteúdos** (prova ou simulado da escola). Apresentação: tema e duração.
-- **Tempo disponível**: confirme o `tempo.diario_min` ou um pouco mais nos dias antes da prova (até 4 h).
+- **Tempo por dia** (Prova, Simulado da escola e Outro): pergunte "Você me diz quanto tempo tem por dia, ou eu calculo quanto precisa para cobrir tudo até a data?"
+  - **Informado**: confirme o `tempo.diario_min` ou um pouco mais nos dias antes da prova (até 4 h). Se o conteúdo não couber, priorize como em `references/intensivo.md`, passo 3.
+  - **Calculado**: siga `references/tempo-necessario.md` (mínimo de 1 h por dia, teto de 4 h somando os outros planos ativos).
+  - ENEM e Simulado ENEM: confirme o `tempo.diario_min`, como antes. Apresentação de trabalho: `references/apresentacao.md`.
 - **Formato do calendário**: escolha você pelo prazo e diga qual usou: até 15 dias → intensivo (`references/intensivo.md`); até 6 semanas → semanal; até 6 meses → mensal; mais que isso → anual. ENEM usa `references/enem.md`.
 
 | Objetivo | `objetivo` | Estilo das questões | Boss final |
@@ -58,7 +61,7 @@ Depois pergunte só o que faltar, em no máximo 3 perguntas por vez:
 | ENEM | `enem` | Estilo ENEM a partir de intermediário | Mini-simulado ENEM por área |
 | Simulado ENEM | `simulado_enem` | Estilo ENEM | Mini-simulado ENEM cronometrado |
 | Apresentação de trabalho | `apresentacao` | Sem questões objetivas | Banca: perguntas difíceis sobre o tema |
-| Outro | `outro` | Combinado na conversa | Combinado na conversa |
+| Outro (por exemplo, "quero cobrir funções e logaritmo até o dia 30") | `outro` | Combinado na conversa; na falta de combinação, como na Prova | Combinado na conversa; na falta de combinação, como na Prova |
 
 Apresentação de trabalho: siga `references/apresentacao.md` em vez dos passos 2 e 3.
 
@@ -80,6 +83,7 @@ Divida o plano em **etapas**, uma por bloco de conteúdo (uma prova com 3 conte�
 Mostre:
 
 - objetivo, data alvo e formato do calendário;
+- o tempo por dia; se foi calculado, a conta de `references/tempo-necessario.md`, §6;
 - tabela de etapas: conteúdos, questões previstas, meta de XP e mini-boss;
 - boss final e o que é preciso para ficar **Preparado** (100% da meta + boss final vencido);
 - o calendário com os comandos prontos;
@@ -93,7 +97,7 @@ Pergunte se quer ajustar algo antes de salvar.
 
 ## Regras de todos os planos
 
-- Use só os dias de `tempo.dias` e no máximo `tempo.diario_min` por dia (o aluno pode pedir mais num intensivo, até 4 h).
+- Use só os dias de `tempo.dias` e no máximo `tempo.diario_min` por dia (o aluno pode pedir mais num intensivo, até 4 h). Com tempo **calculado**, use o `minutos_por_dia` do plano e os dias que entraram na conta.
 - **Bem-estar**: nunca mais de 4 h de estudo extra por dia e sempre pelo menos 1 dia livre na semana. Se o perfil marcar os 7 dias, deixe um dia só com `/cartoes` (10 min) ou livre, e explique por quê.
 - **Intercalar disciplinas**: nunca mais de 2 sessões seguidas da mesma disciplina.
 - **Mais tempo para as dificuldades** (`foco.dificuldade`, proficiência baixa, erros abertos) e espaço para o que o aluno quer aprofundar.
