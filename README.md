@@ -1,12 +1,29 @@
 # Level Up
 
-**Level Up** é um plugin do Claude que acompanha alunos do 1º ao 3º ano do ensino médio no Brasil, preparando para as provas da escola e para o ENEM. Ele monta aulas sob medida por disciplina, do tamanho exato do tempo que o aluno tem, cria planos de estudo, entrega cartões diários de revisão espaçada e motiva com XP, níveis, medalhas e streak.
+> **Sem plano pago? Use o VS Code com o GitHub Copilot gratuito.** [Tutorial passo a passo](docs/instalacao-vscode-copilot.md)
 
-Não precisa de Python nem de nenhum outro programa: funciona num computador Windows, Mac ou Linux só com o Claude.
+**Level Up** é um plugin de estudos que acompanha alunos do 1º ao 3º ano do ensino médio no Brasil, preparando para as provas da escola e para o ENEM. Ele monta aulas sob medida por disciplina, do tamanho exato do tempo que o aluno tem, cria planos de estudo com objetivo, entrega cartões diários de revisão espaçada e motiva com XP, níveis, títulos de classe, bosses, medalhas e streak.
 
-> A especificação completa está em [SPEC.md](SPEC.md).
+**Tudo fica no seu computador.** O Level Up não usa servidor, conta de terceiros nem telemetria, e não compara alunos. Não precisa de Python nem de nenhum outro programa: funciona num computador Windows, Mac ou Linux só com o agente de IA.
 
-## Instalação (30 segundos)
+> A especificação da versão atual está em [SPEC-0.2.md](SPEC-0.2.md) (a [SPEC.md](SPEC.md) é o histórico da 0.1). O vocabulário está em [CONTEXT.md](CONTEXT.md).
+
+## Plataformas e contas
+
+| Plataforma | Conta exigida | Como o Level Up entra | Testado |
+| --- | --- | --- | --- |
+| Claude Code (terminal) / app Claude (Cowork) | **Plano pago do Claude** (Pro, Max, Team ou Enterprise). A conta gratuita não permite instalar plugins. | Marketplace de plugins | Sim |
+| Codex (OpenAI) | **Plano pago do ChatGPT.** A conta gratuita não permitiu a instalação. | `AGENTS.md` + skills | Sim |
+| VS Code + GitHub Copilot | **Conta gratuita** (Copilot Free) | Abrir a pasta do Level Up no VS Code e usar o chat em modo Agente ([tutorial](docs/instalacao-vscode-copilot.md)) | Sim, com Copilot Free |
+| Tablet (navegador) | Conta GitHub gratuita | GitHub Codespaces ([modo experimental](docs/tablet-codespaces.md)) | **Em teste** |
+
+Planos verificados em: **(a confirmar antes do release)**. As ofertas mudam; confira no site de cada empresa.
+
+**Celular e tablet:** em teste; veja [docs/tablet-codespaces.md](docs/tablet-codespaces.md).
+
+## Instalação no Claude (30 segundos)
+
+Exige plano pago do Claude: a conta gratuita não permite instalar plugins.
 
 **1. Instale o plugin**
 
@@ -32,11 +49,15 @@ Abra o Claude numa pasta vazia, que será a sua **pasta de estudos** (por exempl
 
 **3. Pronto!** Experimente `/matematica funções 30 min` ou peça em palavras: "quero estudar funções por 30 minutos".
 
-> **Pode ignorar:** as opções de servidor e código de acesso são só para a [nuvem](#ranking-e-uso-no-celular-fase-2). Deixe em branco; se o conector `level-up` aparecer como desconectado, está tudo certo.
-
 Os comandos podem aparecer com o prefixo do plugin, como `/level-up:matematica`. As duas formas valem, desde que não haja outro comando com o mesmo nome.
 
-### Atualizar
+## Instalação no Codex
+
+Exige plano pago do ChatGPT: a conta gratuita não permitiu a instalação. Baixe o Level Up (**Code → Download ZIP** no GitHub), descompacte, abra a pasta no Codex e peça "configurar o Level Up". O `AGENTS.md` criado no setup aponta para o perfil e para as skills.
+
+## Atualizar
+
+**Claude Code:**
 
 ```bash
 claude plugin marketplace update level-up
@@ -48,17 +69,21 @@ claude plugin update level-up@level-up
 
 Depois, reinicie o Claude Code. Para atualizar automaticamente, abra `/plugin` → **Marketplaces** → **level-up** → **Enable auto-update**.
 
+**ZIP (VS Code, Codex):** baixe a versão nova numa pasta nova, copie a pasta `estudos/` da versão antiga para a nova e rode "configurar o Level Up". Detalhes no [tutorial](docs/instalacao-vscode-copilot.md#atualizar-para-uma-versão-nova).
+
+**Vindo da 0.1:** ao rodar `/configurar-level-up`, o Level Up migra o seu progresso para o XP novo (a cópia antiga fica em `estudos/progresso.v1.json`) e pergunta a sua classe. Se o Claude mostrar erro de conexão do servidor `level-up` (`levelup.invalid` ou `INVALID_CONFIG`), remova esse servidor MCP da sua configuração e atualize o plugin: a nuvem foi removida na 0.2.
+
 ## Comandos
 
 | Comando | O que faz |
 | --- | --- |
-| `/configurar-level-up` | Setup inicial e atualização do perfil |
+| `/configurar-level-up` | Setup inicial, atualização do perfil, troca de classe e migração da 0.1 |
 | `/matematica`, `/portugues`, `/fisica`, `/quimica`, `/biologia`, `/historia`, `/geografia`, `/ingles`, `/espanhol`, `/filosofia`, `/sociologia` | Sessão de estudo de uma disciplina |
 | `/redacao` | Tema, correção por competência e repertório |
-| `/planejamento` | Intensivo para prova, plano semanal, mensal, anual e plano ENEM |
+| `/planejamento` | Plano com objetivo (prova, simulado, ENEM, apresentação de trabalho), com etapas, meta de XP e bosses; também semanal, mensal e anual |
 | `/cartoes` | Cartões do dia (flashcards, questão no estilo ENEM, redação) |
-| `/checkin` | Revisão semanal do plano e replanejamento |
-| `/placar` | XP, nível, medalhas, streak e evolução |
+| `/checkin` | Revisão semanal dos planos e replanejamento |
+| `/placar` | Nível, título, XP, streak, planos, medalhas e evolução |
 
 ### Exemplos
 
@@ -69,31 +94,32 @@ Depois, reinicie o Claude Code. Para atualizar automaticamente, abra `/plugin` �
 /redacao tema
 /redacao corrigir
 /redacao repertorio desinformação nas redes sociais
-/planejamento intensivo quimica 5 estequiometria, balanceamento
+/planejamento
+/planejamento boss
 /planejamento semanal
-/planejamento enem
 /cartoes
 /cartoes anki
 /checkin
 /placar
+/configurar-level-up classe
 ```
 
-Uma sessão de disciplina sempre mostra o roteiro com os tempos antes de começar, corrige os exercícios um por vez (com dica e segunda tentativa), salva a aula e soma XP.
+Uma sessão de disciplina sempre mostra o roteiro com os tempos antes de começar, corrige os exercícios um por vez (com dica e segunda tentativa), salva a aula e soma o XP das questões acertadas. Quem usa o Copilot Free pode pedir "manda as questões de uma vez" para economizar a cota.
 
 ## Onde ficam os dados
 
-Na fase 1, tudo fica **só no seu computador**, na pasta de estudos:
+Tudo fica **só no seu computador**, na pasta de estudos:
 
 ```
 <pasta-de-estudos>/
 ├── CLAUDE.md, AGENTS.md, .github/copilot-instructions.md   # apontam para o perfil
 └── estudos/
     ├── perfil.md            # seu perfil (rode /configurar-level-up para mudar)
-    ├── progresso.json       # XP, streak, medalhas, histórico
+    ├── progresso.json       # XP, nível, streak, medalhas, histórico
     ├── caderno-de-erros.md  # questões erradas
     ├── revisoes.json        # fila de revisão espaçada
     ├── aulas/               # aulas salvas
-    ├── planos/              # planos e agendas .ics
+    ├── planos/              # planos (com etapas, metas e bosses) e agendas .ics
     └── cartoes/             # cartões do dia
 ```
 
@@ -113,49 +139,39 @@ Tarefas agendadas exigem um plano pago do Claude. Tarefas que usam pastas do com
 
 ## Pontuação
 
-| Ação | XP |
+O XP vem **só do que você aprende**: questão acertada, erro resolvido, redação avaliada, entrega avaliada e boss vencido. Presença, setup, check-in e flashcards não dão XP (mas os flashcards e o check-in mantêm o streak).
+
+| Dificuldade da questão | 1ª tentativa | 2ª tentativa (após dica) |
+| --- | --- | --- |
+| Básico | 4 | 2 |
+| Intermediário | 6 | 3 |
+| Avançado | 8 | 4 |
+| ENEM | 10 | 5 |
+
+| Outras fontes | XP |
 | --- | --- |
-| Setup concluído | +100 (uma vez) |
-| Sessão de disciplina concluída | +50 |
-| Exercício certo na 1ª tentativa | +10 |
-| Exercício certo na 2ª tentativa | +5 |
-| Exercício errado, mas resolução revisada | +2 |
-| Cartões do dia | +20 |
-| Redação entregue para correção | +80 |
-| Simulado concluído | +100, +50 se superar o anterior |
-| Check-in semanal | +30 |
-| Item do caderno de erros resolvido depois | +15 |
+| Erro do caderno resolvido depois | XP de 1ª tentativa da questão original |
+| Redação corrigida | nota ÷ 10 (760 → 76) |
+| Simulado | 10 por acerto |
+| Boss vencido (primeira vez) | o dobro do XP de 1ª tentativa de cada acerto |
 
-Streak de 7, 14 e 30 dias multiplica o XP por 1,1, 1,2 e 1,3. Um dia de descanso por semana não quebra o streak. Níveis: Calouro, Estudante (500), Dedicado (1.500), Veterano (4.000), Mestre (8.000) e Lenda do ENEM (15.000). As regras completas, com cenários de conferência, estão em [shared/pontuacao.md](shared/pontuacao.md).
+**Níveis:** começam no 1. Subir do nível *n* custa 100 × *n* até o 10 e 1000 × (*n* − 9) depois disso: o nível 10 pede 4.500 XP, e o 15, 19.500. Não há nível máximo.
 
-## Ranking e uso no celular (fase 2)
+**Classes:** no setup você escolhe que tipo de herói quer ser (Guardião da Força, Mago, Shinobi, Pirata, Herói, Explorador Estelar, Cavaleiro ou uma classe sua) e ganha um título novo a cada faixa de níveis. Dá para trocar a qualquer momento sem perder nada.
 
-A fase 2 usa o **servidor do Level Up na nuvem** (pasta [`servidor-mcp/`](servidor-mcp/README.md), Cloudflare Workers com banco D1, plano gratuito). Com ele:
+**Planos e bosses:** um plano com objetivo é dividido em etapas, cada uma com meta de XP e um mini-boss (5 questões um grau acima do seu, sem dica). Vencendo todos, o boss final é liberado. Você fica **Preparado** quando atinge a meta e vence o boss final.
 
-- o mesmo perfil e o mesmo progresso funcionam no computador, no celular e no tablet;
-- XP, streak, multiplicador, limite diário e medalhas são calculados no servidor;
-- cada turma tem um placar (liga semanal e ranking de evolução), com uma página web só de leitura.
+**Streak:** dias seguidos com estudo; um dia de descanso por semana não quebra. O streak dá medalhas, mas não multiplica XP.
 
-Quem cuida da turma publica o servidor uma vez e cria os códigos de turma (passo a passo em [`servidor-mcp/README.md`](servidor-mcp/README.md)). Depois, cada aluno:
-
-1. Abre `https://<servidor>/entrar`, escolhe um apelido, cola o código da turma (se houver) e **guarda o código de acesso** que aparece.
-2. Conecta o servidor:
-   - **No celular, no tablet ou no app do computador:** no app do Claude, **Configurações → Conectores → Adicionar conector personalizado**, com a URL `https://<servidor>/mcp/<código de acesso>`.
-   - **No Claude Code:** nas opções do plugin `level-up` (`/plugin`), preenche o endereço do servidor e o código de acesso.
-3. Roda `/configurar-level-up`. Se já usava o modo local no computador, roda `/configurar-level-up nuvem` para levar o progresso.
-
-Enquanto o servidor não estiver configurado, o plugin funciona normalmente no modo local; o conector do Level Up só aparece como desconectado no Claude Code.
-
-O ranking é **amigável**: cada aluno corrige as próprias atividades com o seu próprio Claude, então não dá para garantir que ninguém trapaceie. Não use o ranking para dar prêmios.
+As regras completas, com cenários de conta fechada, estão em [shared/pontuacao.md](shared/pontuacao.md).
 
 ## Privacidade
 
 Os alunos são, em geral, menores de idade. Por isso:
 
-- O Level Up não pede nem guarda nome completo, escola, cidade, e-mail, telefone ou foto. No ranking aparece só o apelido.
-- **Modo local (fase 1):** os dados ficam só no computador do aluno, na pasta `estudos/`. Para apagar, basta apagar essa pasta.
-- **Modo nuvem (fase 2):** o servidor guarda só o necessário (perfil de estudo, progresso, materiais e fila de revisão), identificado por um código de acesso, sem dados pessoais. O placar mostra apenas apelido, XP da semana, XP total, nível, streak, medalhas e data da última atividade. O aluno pode apagar tudo com `/configurar-level-up apagar`.
-- Se o plugin for usado em grupo ou turma (por exemplo, por um professor), recomendamos pedir **autorização dos responsáveis** e explicar a eles quais dados o servidor guarda.
+- O Level Up não pede nem guarda nome completo, escola, cidade, e-mail, telefone ou foto.
+- **Nenhum dado sai do seu computador.** Tudo fica na pasta `estudos/`. Para apagar, rode `/configurar-level-up apagar` ou apague essa pasta.
+- A única conexão externa é a busca na web que o agente já faz (nota de corte do SISU, repertório de redação, questões do INEP), sem enviar dados do aluno.
 
 ## Bem-estar
 
@@ -166,13 +182,14 @@ O Level Up não monta planos com mais de 4 horas de estudo extra por dia nem sem
 ```
 .claude-plugin/plugin.json   # manifesto (nome level-up)
 .claude-plugin/marketplace.json
-.mcp.json                    # conexão com o servidor da fase 2 (endereço e código nas opções do plugin)
+CONTEXT.md                   # glossário do domínio
 shared/                      # motor comum, camada de dados, pontuação, fontes, formatos e templates
 skills/<comando>/SKILL.md    # uma skill por comando
-servidor-mcp/                # servidor da fase 2 (Cloudflare Workers + D1), projeto separado
+docs/                        # tutoriais (VS Code + Copilot, tablet)
+manutencao/                  # conferência automática das regras (só para mantenedores)
 ```
 
-Para validar o plugin: `claude plugin validate .`
+Para validar o plugin: `claude plugin validate .` e `node --test manutencao/*.test.mjs`.
 
 ## Licença
 

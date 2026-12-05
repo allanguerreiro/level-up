@@ -3,7 +3,7 @@
 
 Esta pasta é a pasta de estudos de um aluno do ensino médio que usa o plugin **Level Up**.
 
-- Antes de cada sessão de estudo, leia `estudos/perfil.md`. Ele é a única fonte de verdade sobre o aluno (ano, nível, foco, tempo disponível, objetivo). Não copie dados do perfil para cá.
+- Antes de cada sessão de estudo, leia `estudos/perfil.md`. Ele é a única fonte de verdade sobre o aluno (ano, classe, proficiência, foco, tempo disponível, objetivo). Não copie dados do perfil para cá.
 - Dados de progresso: `estudos/progresso.json`, `estudos/revisoes.json` e `estudos/caderno-de-erros.md`. Não altere esses arquivos fora dos comandos do Level Up.
 - Comandos: `/configurar-level-up`, `/matematica`, `/portugues`, `/fisica`, `/quimica`, `/biologia`, `/historia`, `/geografia`, `/ingles`, `/espanhol`, `/filosofia`, `/sociologia`, `/redacao`, `/planejamento`, `/cartoes`, `/checkin`, `/placar`.
 

@@ -1,13 +1,13 @@
 # Plano ENEM
 
-Para `/planejamento enem` (e para o plano anual do 3º ano).
+Para os objetivos **ENEM** e **Simulado ENEM** (e para o plano anual do 3º ano). Cada bloco de assuntos prioritários vira uma **etapa** com meta de XP e mini-boss; o boss final é um mini-simulado ENEM por área (ver a skill e `references/bosses.md`).
 
 ## Entradas
 
 1. **Data da prova**: pesquise na web a data oficial do próximo ENEM no site do INEP (gov.br/inep, edital ou cronograma). Mostre as datas e a fonte e **confirme com o aluno**. Se o edital ainda não saiu, use a data prevista com o aviso "data ainda não oficial" e peça para ele rodar o plano de novo quando o edital sair. Grave em `enem.data_prova` com `perfil_salvar`.
 2. **Língua estrangeira**: `enem.lingua`. Se faltar, pergunte. O plano inclui **só** a língua escolhida.
 3. **Objetivo**: `objetivo.curso` e `objetivo.nota_meta`. Se houver curso, pesquise os **pesos por área** mais comuns para esse curso no SISU (por exemplo, Medicina costuma pesar mais Natureza e Redação; Engenharia, Matemática e Natureza; Direito, Humanas, Linguagens e Redação), cite a fonte e use para distribuir o tempo.
-4. Perfil: tempo diário, dias, `foco.dificuldade`, níveis por disciplina, provas da escola, caderno de erros.
+4. Perfil: tempo diário, dias, `foco.dificuldade`, proficiência por disciplina, provas da escola, caderno de erros.
 
 ## Áreas e disciplinas
 
@@ -46,7 +46,7 @@ Com menos de 8 semanas até a prova, pule a fase de base (faça só revisão dir
 - **Simulado cronometrado a cada 2 a 4 semanas** (a cada 4 na fase de base, a cada 2 no aprofundamento e na reta final).
 - Ritmo de **~3 minutos por questão**. Um simulado completo de um dia do ENEM tem 90 questões (a prova real dá 5h30 no 1º dia, com a redação, e 5h no 2º dia): se o tempo diário do aluno não permite, faça simulados por área (45 questões, ~2h15) em dias diferentes, ou simulados reduzidos (20 a 30 questões).
 - Use provas anteriores reais do INEP sempre que possível, informando ano e caderno.
-- O simulado é registrado como `simulado` (+100 XP, +50 se o percentual superar o simulado anterior), com a linha em `simulados`.
+- O simulado é registrado como `simulado` (10 XP por acerto, sem bônus), com a linha em `simulados`. Os simulados do calendário são diferentes do boss final: o boss final só é liberado quando todos os mini-bosses forem vencidos.
 
 ## Rotina
 
@@ -56,12 +56,12 @@ Com menos de 8 semanas até a prova, pule a fase de base (faça só revisão dir
 
 ## Saída
 
-`material_salvar` em `planos/enem-AAAA.md` com:
+`material_salvar` em `planos/enem-AAAA-MM-DD.md` (data do 1º dia da prova), com o front matter do plano (`objetivo: enem`, `formato: enem`) e:
 
 1. Data da prova (com fonte), meta de nota, pesos por área (com fonte).
 2. Linha do tempo das fases com as datas de início e fim e as datas dos simulados.
 3. Distribuição semanal de tempo por área e disciplina (tabela).
 4. **A primeira semana detalhada**, dia a dia, com os comandos prontos. As semanas seguintes são geradas no `/checkin` ou com `/planejamento semanal`, seguindo este plano.
-5. Lista de assuntos prioritários por área (os que mais caem + dificuldades do aluno).
+5. Lista de assuntos prioritários por área (os que mais caem + dificuldades do aluno), agrupados nas etapas, com meta de XP e mini-boss de cada uma.
 
 Ofereça exportar a agenda `.ics` da primeira semana e das datas de simulado.

@@ -42,11 +42,11 @@ Argumentos recebidos: `$ARGUMENTS`
 5. Mostre a nota total estimada e os **2 pontos que mais aumentariam a nota** na próxima.
 6. Comece e termine com algo que ele fez bem (elogie o processo).
 7. Registre pela camada de dados:
-   - `atividade_registrar` com `tipo: redacao`, `xp: 80` e a linha em `redacoes` (`data`, `tema`, `c1` a `c5`, `total`).
+   - `atividade_registrar` com `tipo: redacao`, `xp` = nota total ÷ 10, arredondado para baixo (760 → 76 XP), e a linha em `redacoes` (`data`, `tema`, `c1` a `c5`, `total`). Corrigir de novo a mesma redação não gera XP; uma reescrita entregue como nova versão gera.
    - Total de 800 ou mais pela primeira vez: medalha `redacao-800` (ver `shared/pontuacao.md`).
    - Desvios recorrentes (por exemplo, crase, concordância, proposta incompleta) viram itens no caderno de erros com `erro_registrar`, `disciplina: redacao`.
    - Crie 2 ou 3 flashcards dos pontos fracos (por exemplo, "Quais são os 5 elementos da proposta de intervenção?") com `revisoes_atualizar`.
-8. Mostre XP, streak e medalhas novas e mostre a evolução das notas por competência se houver redações anteriores (tabela com as últimas 3).
+8. Mostre XP, nível e título, streak e medalhas novas e mostre a evolução das notas por competência se houver redações anteriores (tabela com as últimas 3).
 
 ## Modo `repertorio <tema>`
 

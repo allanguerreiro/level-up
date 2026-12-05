@@ -1,6 +1,7 @@
 {
-  "versao": 1,
+  "versao": 2,
   "historico": [],
+  "dias_ativos": [],
   "medalhas": [],
   "acertos": [],
   "redacoes": [],
@@ -9,7 +10,10 @@
   "resumo": {
     "atualizado_em": null,
     "xp_total": 0,
-    "nivel": "Calouro",
+    "nivel": 1,
+    "xp_no_nivel": 0,
+    "custo_proximo": 100,
+    "titulo": null,
     "streak": 0
   }
 }

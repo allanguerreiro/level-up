@@ -1,6 +1,6 @@
 # Plano intensivo para prova
 
-Para `/planejamento intensivo <disciplina> <dias> <conteúdo>`.
+Formato de calendário para os objetivos **Prova** e **Simulado da escola** com até 15 dias, e para o atalho `/planejamento intensivo <disciplina> <dias> <conteúdo>`. Cada bloco de conteúdo vira uma **etapa** do plano, com meta de XP e mini-boss (ver a skill).
 
 Exemplo: `/planejamento intensivo quimica 5 estequiometria, balanceamento` → prova de Química daqui a 5 dias, conteúdos estequiometria e balanceamento.
 
@@ -17,7 +17,7 @@ Exemplo: `/planejamento intensivo quimica 5 estequiometria, balanceamento` → p
 
 1. Divida o conteúdo em **blocos** de estudo (um assunto grande pode virar 2 blocos: por exemplo, "estequiometria: mol e massa molar" e "estequiometria: cálculos com rendimento e pureza"). Pesquise o conteúdo típico do ano escolar se precisar.
 2. Dê um **peso** de 1 a 3 a cada bloco, somando:
-   - dificuldade do aluno (disciplina em `foco.dificuldade`, nível baixo em `nivel_por_disciplina`, erros abertos sobre o assunto no caderno de erros): +1;
+   - dificuldade do aluno (disciplina em `foco.dificuldade`, proficiência baixa em `proficiencia_por_disciplina`, erros abertos sobre o assunto no caderno de erros): +1;
    - quanto costuma cair (assunto central do bimestre ou muito cobrado): +1;
    - pré-requisito de outros blocos (por exemplo, balanceamento antes de estequiometria): +1, e estude esse bloco primeiro.
 3. Mostre a lista de blocos com o peso em uma tabela curta.
@@ -40,7 +40,7 @@ Casos de poucos dias:
 
 ## Passo 3: cabe no tempo?
 
-Estime o tempo de cada bloco (conteúdo novo ~30 a 45 min para o nível do aluno; revisão de base ~15 a 20 min). Se a soma passar do tempo disponível nos dias de conteúdo:
+Estime o tempo de cada bloco (conteúdo novo ~30 a 45 min para a proficiência do aluno; revisão de base ~15 a 20 min). Se a soma passar do tempo disponível nos dias de conteúdo:
 
 - diga isso **com clareza**: "Em 3 dias de conteúdo não dá para ver tudo com calma.";
 - **priorize o que mais cai** e o que o aluno mais erra;
@@ -69,8 +69,8 @@ Dia 5 (dom, 15/03) · 40 min · REVISÃO LEVE
 /quimica Revisão dos erros do simulado e do caderno de erros 40 min
 ```
 
-No dia do simulado, a sessão da disciplina deve funcionar como simulado: questões de todos os blocos, sem explicação antes, cronometradas, com correção no fim. Ao concluir, registrar `simulado` (+100, e +50 se superar o percentual do simulado anterior da mesma disciplina) em vez de `sessao`.
+No plano com objetivo, o dia N − 1 é o dia do **boss final** (prova simulada de todos os blocos, sem dica, ver `references/bosses.md`), e os mini-bosses entram no fim do dia de cada bloco, quando a meta da etapa for atingida. Se um mini-boss não for vencido no dia, ele fica para o dia seguinte, junto com a revisão.
 
 ## Passo 5: salvar
 
-`material_salvar` em `planos/intensivo-<disciplina>-AAAA-MM-DD.md` (data da prova), com: data da prova, blocos e pesos, tabela de dias com tempo e comando, o que ficou de fora e dicas para o dia da prova. Ofereça exportar a agenda `.ics`.
+`material_salvar` em `planos/prova-<disciplina>-AAAA-MM-DD.md` (data da prova), com o front matter do plano (`formato: intensivo`) e, no texto: data da prova, blocos e pesos, etapas com meta de XP e bosses, tabela de dias com tempo e comando, o que ficou de fora e dicas para o dia da prova. Ofereça exportar a agenda `.ics`.

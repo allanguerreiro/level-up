@@ -1,5 +1,5 @@
 ---
-versao: 1
+versao: 2
 armazenamento: local
 criado_em: AAAA-MM-DD
 atualizado_em: AAAA-MM-DD
@@ -9,8 +9,10 @@ fuso: America/Sao_Paulo
 ano: 2
 nome: ""
 apelido: ""
-nivel: intermediario          # basico | intermediario | avancado | enem
-nivel_por_disciplina: {}      # ex.: { matematica: basico, biologia: avancado }
+classe:                       # guardiao | mago | shinobi | pirata | heroi | explorador | cavaleiro | personalizada
+  id: ""                      # personalizada: acrescentar nome: "..." e titulos: [6 títulos, da faixa 1–2 à 15+]
+proficiencia: intermediario   # basico | intermediario | avancado | enem
+proficiencia_por_disciplina: {}  # ex.: { matematica: basico, biologia: avancado }
 foco:
   dificuldade: []             # ex.: [matematica, fisica]
   aprofundar: []              # ex.: [biologia]
@@ -41,7 +43,8 @@ historico:
 > Este arquivo é a fonte única de verdade do Level Up. Para mudar algo, rode `/configurar-level-up`.
 
 - **Ano:** <ano>º ano do ensino médio
-- **Nível das perguntas:** <nível>
+- **Classe:** <classe>
+- **Proficiência geral:** <proficiência>
 - **Dificuldade em:** <disciplinas>
 - **Quer aprofundar:** <disciplinas>
 - **Tempo de estudo:** <minutos> min por dia, <dias>
@@ -51,8 +54,8 @@ historico:
 - **Material da escola:** <material>
 - **Jeito preferido de aprender:** <estilo>
 
-## Nível por disciplina
+## Proficiência por disciplina
 
-| Disciplina | Nível | Origem |
+| Disciplina | Proficiência | Origem |
 | --- | --- | --- |
 | <disciplina> | <nível> | autodeclarado / mini diagnóstico (AAAA-MM-DD) / ajuste aceito (AAAA-MM-DD) |

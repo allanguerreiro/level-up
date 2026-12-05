@@ -160,7 +160,7 @@ No README, na seção de atualização: "Se o Claude mostrar erro de conexão do
 
 Os testes Vitest saem junto com `servidor-mcp/`. A referência de correção passa a ser formada pelos **cenários de conta fechada** em `shared/pontuacao.md` (§11.1), que o agente segue literalmente.
 
-**Script de conferência para mantenedores:** a pasta `manutencao/` ganha um script sem dependências, que roda com o test runner nativo do Node (`node --test manutencao/`). Ele confere:
+**Script de conferência para mantenedores:** a pasta `manutencao/` ganha um script sem dependências, que roda com o test runner nativo do Node (`node --test manutencao/*.test.mjs`). Ele confere:
 - a fórmula e a tabela da curva de níveis (§5.4);
 - a aritmética de cada cenário de conta fechada de `shared/pontuacao.md`.
 
@@ -615,7 +615,7 @@ Testar o fluxo completo num tablet (setup, uma sessão de matemática, placar) a
 - Este comando não pode devolver nada fora de `SPEC.md` e `SPEC-0.2.md`:
   `grep -rniE "cloudflare|wrangler|levelup_|servidor_url|codigo_acesso|ranking|turma|fase 2" --exclude=SPEC*.md .`
 - `claude plugin validate .` precisa passar.
-- `node --test manutencao/` precisa passar (§4.4).
+- `node --test manutencao/*.test.mjs` precisa passar (§4.4).
 
 ---
 
