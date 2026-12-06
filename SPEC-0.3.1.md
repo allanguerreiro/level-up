@@ -2,6 +2,7 @@
 
 > Estado: **implementada**. Data: 06/12/2026.
 > Revisa a [`SPEC-0.3.md`](SPEC-0.3.md) depois de uma rodada de perguntas sobre ela. Não muda XP, níveis, planos nem bosses.
+> Ajustada na [`SPEC-0.3.2.md`](SPEC-0.3.2.md): linhas antigas saem da proficiência adaptativa; empate de data na tendência.
 
 ## 1. Problema
 

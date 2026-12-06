@@ -6,7 +6,7 @@
 
 **Tudo fica no seu computador.** O Level Up não usa servidor, conta de terceiros nem telemetria, e não compara alunos. Não precisa de Python nem de nenhum outro programa: funciona num computador Windows, Mac ou Linux só com o agente de IA.
 
-> A especificação da versão atual está em [SPEC-0.2.md](SPEC-0.2.md), com os complementos [SPEC-0.2.1.md](SPEC-0.2.1.md), [SPEC-0.2.2.md](SPEC-0.2.2.md), [SPEC-0.3.md](SPEC-0.3.md) e [SPEC-0.3.1.md](SPEC-0.3.1.md) (a [SPEC.md](SPEC.md) é o histórico da 0.1). O vocabulário está em [CONTEXT.md](CONTEXT.md).
+> A especificação da versão atual está em [SPEC-0.2.md](SPEC-0.2.md), com os complementos [SPEC-0.2.1.md](SPEC-0.2.1.md), [SPEC-0.2.2.md](SPEC-0.2.2.md), [SPEC-0.3.md](SPEC-0.3.md), [SPEC-0.3.1.md](SPEC-0.3.1.md) e [SPEC-0.3.2.md](SPEC-0.3.2.md) (a [SPEC.md](SPEC.md) é o histórico da 0.1). O vocabulário está em [CONTEXT.md](CONTEXT.md).
 
 ## Plataformas e contas
 

@@ -153,7 +153,7 @@ Comandos que o aluno pode usar durante a sessão:
    - Não achei uma aula boa agora. [Pesquisa pronta no YouTube](https://www.youtube.com/results?search_query=minimo+multiplo+comum+aula)
    ```
 
-8. **Proficiência adaptativa**: olhe as últimas sessões desta disciplina em `acertos`, só as linhas com `origem: sessao`, somando as linhas de mesmo `sessao` (uma sessão com 3 conteúdos é uma sessão só). Linhas sem `origem` (anteriores à 0.3.1) valem uma sessão cada. Cartões e bosses não entram nesta conta. Acima de 80% em 3 sessões seguidas: sugira subir um grau. Abaixo de 40% em 2 sessões seguidas: sugira descer. **Sempre pergunte antes de mudar**; se o aluno aceitar, atualize `proficiencia_por_disciplina` com `perfil_salvar` e registre em `niveis_sugeridos`. As metas dos planos já criados não mudam.
+8. **Proficiência adaptativa**: olhe as últimas sessões desta disciplina em `acertos`, só as linhas com `origem: sessao`, somando as linhas de mesmo `sessao` (uma sessão com 3 conteúdos é uma sessão só). Linhas sem `origem` (anteriores à 0.3.1) **não entram**: não dá para saber se vieram de uma sessão ou de uma questão dos cartões, e adivinhar seria inventar. A contagem recomeça com as sessões novas. Cartões e bosses também não entram nesta conta. Acima de 80% em 3 sessões seguidas: sugira subir um grau. Abaixo de 40% em 2 sessões seguidas: sugira descer. **Sempre pergunte antes de mudar**; se o aluno aceitar, atualize `proficiencia_por_disciplina` com `perfil_salvar` e registre em `niveis_sugeridos`. As metas dos planos já criados não mudam.
 9. **Próximo passo** em uma frase, com o comando pronto (por exemplo, "Amanhã, 10 minutos de `/cartoes` para fixar o MMC.").
 
 ## Regras pedagógicas

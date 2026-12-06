@@ -126,7 +126,7 @@ Versão 2. As regras de cálculo estão em `pontuacao.md`; a migração da vers�
   - `sessao`: identificador do teste, comum a todas as linhas dele. Sessão de disciplina: o nome do arquivo da aula sem `.md` (`2026-12-05-matematica-funcoes`, ou `…-2` se for a segunda do dia). Cartões: `cartoes-AAAA-MM-DD`. Boss: `boss-<id do plano>-<etapa>-AAAA-MM-DD`;
   - `simulado`: uma linha sem `disciplina`, `conteudo` nem `sessao` (o simulado não é separado por disciplina). O `/relatorio` e a proficiência adaptativa não usam essa linha;
   - a questão parecida do `/erros` **não** entra em `acertos` (o aluno já viu a dica);
-  - linhas sem `origem` foram gravadas antes da 0.3.1, uma por sessão, e podem misturar assuntos: contam para o acerto da disciplina, mas não para a classificação por conteúdo do `/relatorio`. Não reescreva essas linhas.
+  - linhas sem `origem` foram gravadas antes da 0.3.1, uma por sessão, e podem misturar assuntos: contam para o acerto da disciplina, mas não para a classificação por conteúdo do `/relatorio` nem para a proficiência adaptativa (podem ser de uma questão dos cartões). Não reescreva essas linhas.
 - `resumo`: só cache para exibição. Sempre recalcular a partir do `historico` e de `dias_ativos` antes de mostrar.
 - `estudos/progresso.v1.json`: cópia do arquivo da 0.1, criada na migração. Nunca é alterada.
 

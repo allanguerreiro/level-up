@@ -33,7 +33,7 @@ Compare com inteiros, sem arredondar: forte se `certas × 100 ≥ total × 75`; 
 
 Só com **2 ou mais testes** da disciplina no período; senão, "sem tendência ainda". Um teste é o conjunto de linhas com o mesmo `sessao`; cada linha sem `origem` é um teste.
 
-1. Some as linhas de cada teste e ordene os testes por data.
+1. Some as linhas de cada teste e ordene os testes por data. **Mesma data**: na ordem em que as linhas do teste aparecem pela primeira vez em `acertos` (as linhas são sempre acrescentadas no fim, então a ordem do arquivo é a ordem em que os testes foram feitos).
 2. **Metade anterior** = os primeiros `n ÷ 2` testes (arredondado para baixo); **metade recente** = os demais.
 3. Calcule a porcentagem de cada metade.
 4. Recente − anterior ≥ 10 pontos: **subindo ↑**; ≤ −10: **caindo ↓**; entre os dois: **estável →**.
@@ -113,3 +113,18 @@ Nos cenários A e B, todas as linhas têm `origem: sessao` e uma linha por sess�
 - Cinemática: só a linha com `origem`, 5 de 6 = **83%** → **forte** (a linha antiga de 6 de 10 fica de fora).
 - Leis de Newton: 3 de 7 = **42%** → **fraco**.
 - Tendência: 4 testes (a linha antiga, a sessão de 02/12 com as duas linhas somadas, os cartões e o boss). Metade anterior 12 de 20 = **60%**; metade recente 2 de 3 = **66%**; diferença de 6 pontos → **estável →**.
+
+### Cenário D: três testes no mesmo dia
+
+`acertos` de `quimica`, na ordem do arquivo:
+
+| Data | Origem | Sessão | Certas | Total |
+| --- | --- | --- | --- | --- |
+| 2026-12-01 | sessao | 2026-12-01-quimica-mol | 2 | 10 |
+| 2026-12-06 | boss | boss-prova-quimica-2026-12-12-e1-2026-12-06 | 0 | 5 |
+| 2026-12-06 | sessao | 2026-12-06-quimica-mol | 9 | 10 |
+| 2026-12-06 | cartoes | cartoes-2026-12-06 | 1 | 1 |
+
+- 4 testes; os três de 06/12 ficam na ordem do arquivo: boss, sessão, cartões.
+- Metade anterior (sessão de 01/12 e boss) 2 de 15 = **13%**; metade recente (sessão e cartões de 06/12) 10 de 11 = **90%**; diferença de 77 pontos → **subindo ↑**.
+- Em outra ordem (sessão de 06/12 antes do boss), a metade recente seria 1 de 6 e a tendência sairia **caindo**: por isso a ordem do arquivo é a regra.
