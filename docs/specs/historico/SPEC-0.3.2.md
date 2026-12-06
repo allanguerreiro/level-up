@@ -1,5 +1,7 @@
 # Level Up 0.3.2: ajustes dos testes manuais da 0.3.1
 
+> **Histórico.** Esta spec descreve só o que mudou nesta versão e não é mais atualizada. A especificação em vigor é a [`SPEC.md`](../SPEC.md).
+
 > Estado: **implementada**. Data: 06/12/2026.
 > Ajusta a [`SPEC-0.3.1.md`](SPEC-0.3.1.md). Não muda XP, níveis, planos nem bosses.
 

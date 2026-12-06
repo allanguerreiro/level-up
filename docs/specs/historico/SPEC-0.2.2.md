@@ -1,5 +1,7 @@
 # Level Up 0.2.2: tempo diário calculado pelo conteúdo
 
+> **Histórico.** Esta spec descreve só o que mudou nesta versão e não é mais atualizada. A especificação em vigor é a [`SPEC.md`](../SPEC.md).
+
 > Estado: **implementada**. Data: 05/12/2026.
 > Complementa a [`SPEC-0.2.md`](SPEC-0.2.md) (§7, planejamento com objetivo). Não muda XP, níveis nem bosses.
 

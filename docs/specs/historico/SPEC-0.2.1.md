@@ -1,5 +1,7 @@
 # Level Up 0.2.1: aulas em vídeo no fim da sessão
 
+> **Histórico.** Esta spec descreve só o que mudou nesta versão e não é mais atualizada. A especificação em vigor é a [`SPEC.md`](../SPEC.md).
+
 > Estado: **implementada**. Data: 05/12/2026.
 > Complementa a [`SPEC-0.2.md`](SPEC-0.2.md). Não muda XP, níveis, planos nem bosses.
 

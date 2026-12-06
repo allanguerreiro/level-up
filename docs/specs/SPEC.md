@@ -1,491 +1,518 @@
-# Especificação do Plugin Level Up
+# Level Up: especificação da versão atual
 
-> **Histórico.** Na 0.2 a nuvem foi removida e a gamificação mudou; ver [`SPEC-0.2.md`](SPEC-0.2.md).
-
-Dec 4, 2026 · @Allan Guerreiro Carneiro
+> Versão: **0.3.3**. Consolidada em 06/12/2026 a partir das specs 0.1 a 0.3.2, que ficam em [`historico/`](historico/).
+> Vocabulário: os termos de domínio (Nível, Dificuldade, Proficiência, Plano, Etapa, Boss, Teste etc.) seguem o [`CONTEXT.md`](../../CONTEXT.md).
 
 ## Como usar este documento
 
-Este documento é a especificação completa do plugin **level-up**. Exporte-o em Markdown, salve como `SPEC.md` numa pasta vazia e peça ao Claude Code:
+Esta é a única especificação em vigor. Ela registra **o que o Level Up faz e as decisões por trás**. As regras operacionais, com o passo a passo que o agente segue, ficam nos arquivos do plugin citados em cada seção. Em caso de conflito, o arquivo de regra é o que o agente executa; corrija o que estiver errado e mantenha os dois iguais.
 
-> Leia o SPEC.md e monte o plugin descrito nele, seguindo a ordem de implementação da última seção. Pergunte antes de mudar qualquer decisão da tabela de decisões.
+Para mudar o plugin, peça ao agente: "Leia o `docs/specs/SPEC.md` e o `CONTEXT.md`. Pergunte antes de mudar qualquer decisão desta spec." Cada versão nova atualiza esta spec no mesmo PR e acrescenta uma linha no [histórico de versões](#18-histórico-de-versões).
 
-As decisões abaixo ainda estavam em aberto no planejamento. Assumi um padrão para cada uma; edite a coluna "Escolha" antes de entregar ao Claude Code.
+## Sumário
 
-| Decisão | Escolha (padrão) | Alternativas |
-| --- | --- | --- |
-| Onde roda | Plugin do Claude (Claude Code e app/Cowork) | Também expor o perfil para Codex e Copilot via `AGENTS.md` e `.github/copilot-instructions.md` (já previsto, custo baixo) |
-| Dependências | Nenhuma: sem Python nem outros programas no aparelho do aluno | — |
-| Armazenamento | Fase 1: arquivos locais no computador. Fase 2: servidor MCP na nuvem, que funciona no celular e no tablet | Pasta no Google Drive conectada ao Claude |
-| Alunos por instalação | Um aluno por pasta de estudos (fase 1); um código de acesso por aluno (fase 2) | Vários perfis na mesma pasta (`estudos/<apelido>/`) |
-| Ranking | Fase 1: XP local, sem ranking. Fase 2: placar por turma no servidor MCP, com página web de leitura | Planilha compartilhada |
-| Disciplinas extras | Incluir Redação, Filosofia e Sociologia; Literatura dentro de Português | Literatura como skill própria; incluir Artes |
-| Nome do plugin | `level-up` | `mentor-enem`, `boss-final` |
-| Idioma | Todo o conteúdo voltado ao aluno em português do Brasil | — |
+1. [Visão geral e princípios](#1-visão-geral-e-princípios)
+2. [Plataformas e contas](#2-plataformas-e-contas)
+3. [Comandos](#3-comandos)
+4. [Estrutura e dados](#4-estrutura-e-dados)
+5. [Setup: /configurar-level-up](#5-setup-configurar-level-up)
+6. [Motor de sessão das disciplinas](#6-motor-de-sessão-das-disciplinas)
+7. [Disciplinas e redação](#7-disciplinas-e-redação)
+8. [Pontuação](#8-pontuação)
+9. [Planejamento](#9-planejamento)
+10. [Bosses](#10-bosses)
+11. [Cartões do dia](#11-cartões-do-dia)
+12. [Check-in e placar](#12-check-in-e-placar)
+13. [Relatório e caderno de erros](#13-relatório-e-caderno-de-erros)
+14. [Comemoração](#14-comemoração)
+15. [Pedagogia, privacidade e bem-estar](#15-pedagogia-privacidade-e-bem-estar)
+16. [Verificação](#16-verificação)
+17. [Questões em aberto e pendências](#17-questões-em-aberto-e-pendências)
+18. [Histórico de versões](#18-histórico-de-versões)
 
-## Visão geral
+---
 
-O level-up é um plugin de skills que acompanha um aluno do 1º ao 3º ano do ensino médio no Brasil, preparando-o para as provas da escola e para o ENEM. Ele combina aulas sob medida por disciplina, planejamento de estudos, cartões diários de revisão e gamificação.
+## 1. Visão geral e princípios
 
-**Objetivos**
+O Level Up é um plugin de skills que acompanha alunos do 1º ao 3º ano do ensino médio no Brasil, preparando para as provas da escola e para o ENEM. Ele monta aulas do tamanho do tempo do aluno, planos de estudo com objetivo, cartões diários de revisão espaçada, relatório de pontos fortes e fracos, explicação dos erros e uma gamificação ligada ao aprendizado (XP, níveis, classes, bosses, medalhas e streak). Todo conteúdo voltado ao aluno é em português do Brasil.
 
-- Conhecer o aluno uma vez (setup) e personalizar todas as sessões a partir disso.
-- Gerar sessões de estudo que cabem exatamente no tempo que o aluno informa, com explicação, exemplos e exercícios corrigidos.
-- Planejar estudos de curto prazo (intensivo para prova) e de longo prazo (semana, mês, ano, ENEM).
-- Manter o aluno ativo todos os dias com cartões curtos e revisão espaçada.
-- Motivar com pontos, níveis, medalhas e, opcionalmente, um ranking entre alunos.
+| Princípio | Regra |
+| --- | --- |
+| **P1. Tudo local** | Sem servidor, conta de terceiros, telemetria ou comparação entre alunos. Os dados ficam em `estudos/`, na pasta que o aluno abriu. A única conexão externa é a busca na web do agente (nota de corte do SISU, repertório, questões do INEP, aulas em vídeo), que nunca leva dados do aluno. |
+| **P2. XP com propósito** | Só aprendizado demonstrado dá XP: questão acertada, erro resolvido, redação avaliada, entrega avaliada e boss vencido. Presença não dá XP. |
+| **P3. Determinístico** | A mesma atividade sempre rende o mesmo XP. Totais são recalculados do histórico, nunca somados de cabeça. Cada regra com conta tem cenários de conta fechada. |
+| **P4. Sem scripts** | O agente (Claude, Codex ou Copilot) lê as regras em Markdown e calcula. Nada exige Python ou outro programa no aparelho do aluno. O único script (`manutencao/`) é para mantenedores. |
+| **P5. O aluno contra ele mesmo** | O progresso é medido contra o próprio aluno: nível, título, metas dos planos e evolução de acertos. |
+| **P6. Nada inventado** | Números só a partir dos arquivos do aluno, com a base ao lado; nunca reconstruir enunciado, link ou fonte. É melhor dizer que falta dado do que preencher a lacuna (`shared/sem-invencao.md`). |
 
-**Comandos do aluno**
+---
+
+## 2. Plataformas e contas
+
+| Plataforma | Conta exigida | Como o Level Up entra | Estado |
+| --- | --- | --- | --- |
+| Claude Code / app Claude (Cowork) | Plano pago do Claude. A conta gratuita não instala plugins. | Marketplace de plugins | Testado |
+| Codex (OpenAI) | Plano pago do ChatGPT | `AGENTS.md` + skills | Testado |
+| VS Code + GitHub Copilot | Conta gratuita (Copilot Free) | Pasta do Level Up (ZIP) aberta no VS Code, chat em modo Agente | Testado com Copilot Free |
+| Navegador (computador, tablet, celular) | Conta gratuita do GitHub | GitHub Codespaces, modo experimental | Celular Android: funciona, mas é cansativo. Computador e tablet: em teste |
+
+- O README abre com o aviso "Sem plano pago? Use o VS Code com o GitHub Copilot gratuito", com link para `docs/instalacao-vscode-copilot.md`, e mostra a data da última checagem dos planos.
+- **Copilot Free** tem cota mensal de requisições, e cada resposta do aluno gasta uma. Por isso o motor permite **exercícios agrupados** de 3 em 3 (§6). O tutorial indica o GitHub Student Developer Pack, que dá o Copilot Pro a estudante verificado.
+- **Codespaces** (`docs/codespaces.md`): os dados ficam no repositório privado do aluno, e não no aparelho, o que é uma exceção consciente ao P1 escolhida pelo aluno. Codespaces parados são apagados, então o tutorial ensina o commit. **Nenhuma skill executa git.** No celular, serve para `/cartoes`, `/placar` e sessões curtas.
+- **Atualização sem perder o progresso** (instalação por ZIP): baixar a versão nova, copiar a pasta `estudos/` da antiga e rodar "configurar o Level Up", que faz as migrações. `estudos/` está no `.gitignore` do repositório.
+
+---
+
+## 3. Comandos
 
 | Comando | O que faz |
 | --- | --- |
-| `/configurar-level-up` | Setup inicial e atualização do perfil |
+| `/configurar-level-up [classe \| apagar]` | Setup, atualização do perfil, troca de classe, migração e exclusão dos dados |
 | `/matematica`, `/portugues`, `/fisica`, `/quimica`, `/biologia`, `/historia`, `/geografia`, `/ingles`, `/espanhol`, `/filosofia`, `/sociologia` | Sessão de estudo de uma disciplina |
-| `/redacao` | Tema, correção por competência e repertório |
-| `/planejamento` | Intensivo para prova, plano semanal/mensal/anual, plano ENEM |
-| `/cartoes` | Cartões do dia (flashcards, questão ENEM, redação) |
-| `/checkin` | Revisão semanal do plano e replanejamento |
-| `/placar` | XP, nível, medalhas, streak e ranking |
+| `/redacao tema \| corrigir \| repertorio <tema>` | Tema no formato ENEM, correção por competência e repertório |
+| `/planejamento [boss \| semanal \| mensal \| anual \| arquivar]` | Plano com objetivo, calendários, bosses |
+| `/cartoes [anki]` | Cartões do dia e exportação para o Anki |
+| `/checkin` | Revisão semanal e plano da semana seguinte |
+| `/placar` | Nível, título, XP, streak, planos, medalhas e acertos |
+| `/relatorio [disciplina] [período]` | Pontos fortes e fracos por conteúdo e o que melhorar |
+| `/erros [disciplina \| conteúdo]` | Explicação dos erros e questão parecida para resolvê-los |
 
-## Estrutura de arquivos
+Nomes de skills e pastas ficam sem acento e em minúsculas. Toda skill tem `name` e `description` com frases de disparo em português, para funcionar também quando o aluno escreve em palavras ("estudar matemática").
 
-O plugin segue o formato padrão de plugins do Claude (`.claude-plugin/plugin.json` + `skills/*/SKILL.md`). As skills de disciplina compartilham um motor comum em `shared/` para não repetir instruções.
+---
 
-**Plugin**
+## 4. Estrutura e dados
+
+### 4.1 Plugin
 
 ```
-level-up/
-├── .claude-plugin/
-│   └── plugin.json
-├── .mcp.json                  # fase 2: aponta para o servidor MCP
-├── README.md
-├── shared/
-│   ├── motor-sessao.md        # fluxo comum de toda sessão de disciplina
-│   ├── armazenamento.md       # camada de dados: modo local ou nuvem
-│   ├── fontes-confiaveis.md   # lista de fontes priorizadas
-│   ├── pontuacao.md           # regras de XP, níveis, streak e medalhas
-│   ├── formato-arquivos.md    # esquema de perfil.md, progresso.json e revisoes.json
-│   └── templates/
-│       ├── perfil.md
-│       ├── progresso.json
-│       ├── bloco-claude-md.md
-│       ├── anki.csv           # modelo de exportação de flashcards
-│       └── agenda.ics         # modelo de exportação do plano
-└── skills/
-    ├── configurar-level-up/SKILL.md
-    ├── matematica/SKILL.md
-    ├── portugues/SKILL.md
-    ├── fisica/SKILL.md
-    ├── quimica/SKILL.md
-    ├── biologia/SKILL.md
-    ├── historia/SKILL.md
-    ├── geografia/SKILL.md
-    ├── ingles/SKILL.md
-    ├── espanhol/SKILL.md
-    ├── filosofia/SKILL.md
-    ├── sociologia/SKILL.md
-    ├── redacao/SKILL.md (+ references/competencias.md)
-    ├── planejamento/SKILL.md (+ references/intensivo.md, enem.md, revisao-espacada.md)
-    ├── cartoes/SKILL.md
-    ├── checkin/SKILL.md
-    └── placar/SKILL.md
-
-servidor-mcp/                  # fase 2, projeto separado do plugin
-├── src/                       # ferramentas levelup_*, cálculo de XP e streak
-├── placar-web/                # página de leitura do ranking por turma
-└── README.md                  # como publicar e gerar códigos de turma
+.claude-plugin/plugin.json, marketplace.json
+CONTEXT.md                 # glossário do domínio
+shared/
+  motor-sessao.md          # fluxo comum das disciplinas, pedagogia, privacidade, bem-estar
+  armazenamento.md         # camada de dados: operações, modo local e avulso
+  formato-arquivos.md      # perfil, progresso, caderno, revisões, aulas, planos, relatórios
+  pontuacao.md             # XP, streak, nível, título, metas, bosses, medalhas, migração, cenários
+  fontes-confiaveis.md     # fontes priorizadas e canais de vídeo
+  sem-invencao.md          # regra "nada inventado"
+  comemoracao.md           # banners do fim do teste
+  templates/               # perfil, progresso, revisões, caderno, bloco do CLAUDE.md, anki.csv, agenda.ics
+skills/<comando>/SKILL.md (+ references/)
+docs/                      # tutoriais e especificação
+manutencao/regras.test.mjs # conferência das regras, só para mantenedores
 ```
 
-Nomes de skills e pastas ficam sem acento e em minúsculas, para os comandos funcionarem (`/matematica`, não `/Matemática`).
-
-**Dados do aluno (criados pelo `/configurar-level-up` na pasta de estudos)**
+### 4.2 Dados do aluno
 
 ```
 <pasta-de-estudos>/
-├── CLAUDE.md                        # bloco curto: "leia estudos/perfil.md antes de cada sessão"
-├── AGENTS.md                        # mesmo bloco (Codex e Copilot)
-├── .github/copilot-instructions.md  # mesmo bloco (Copilot)
+├── CLAUDE.md, AGENTS.md, .github/copilot-instructions.md   # bloco do Level Up
 └── estudos/
-    ├── perfil.md                    # fonte única de verdade do perfil
-    ├── progresso.json               # XP, nível, streak, medalhas, histórico
-    ├── caderno-de-erros.md          # questões erradas, com assunto e data
-    ├── revisoes.json                # fila de revisão espaçada (assunto → próximas datas)
-    ├── aulas/AAAA-MM-DD-disciplina-assunto.md
-    ├── planos/                      # planos gerados (intensivo, semanal, ENEM)
-    └── cartoes/AAAA-MM-DD.md
+    ├── perfil.md               # fonte única de verdade sobre o aluno
+    ├── progresso.json          # versão 2: histórico de XP, acertos, dias ativos, medalhas
+    ├── caderno-de-erros.md
+    ├── revisoes.json           # fila de revisão espaçada
+    ├── aulas/AAAA-MM-DD-<disciplina>-<assunto>.md
+    ├── planos/                 # planos com front matter e calendários
+    ├── cartoes/AAAA-MM-DD.md
+    └── relatorios/relatorio-AAAA-MM-DD.md
 ```
 
 Regras:
 
-- `perfil.md` é a única fonte de verdade. Os três arquivos de instruções só apontam para ele, nunca duplicam dados.
-- Ao escrever em `CLAUDE.md` ou `AGENTS.md` existentes, acrescentar o bloco entre marcadores `<!-- level-up:inicio -->` e `<!-- level-up:fim -->`, sem apagar o resto.
-- Nenhuma skill lê ou grava arquivos diretamente: todas passam pela camada de dados de `shared/armazenamento.md`.
-- XP, streak e nível são recalculados a partir do histórico de `progresso.json` (fase 1) ou devolvidos pelo servidor (fase 2), seguindo `shared/pontuacao.md`.
-- Toda skill de disciplina verifica se existe perfil; se não existir, orienta o aluno a rodar `/configurar-level-up` primeiro.
+- **`perfil.md` é a única fonte de verdade.** Os três arquivos de instrução só apontam para ele. O bloco vai entre `<!-- level-up:inicio -->` e `<!-- level-up:fim -->`, sem apagar o resto do arquivo. Quando o trecho difere do modelo atual (`templates/bloco-claude-md.md`), o setup substitui só esse trecho. O bloco lista todos os comandos do plugin.
+- **Camada de dados.** Nenhuma skill lê ou grava fora das operações de `shared/armazenamento.md` (`perfil_ler`, `atividade_registrar`, `erro_registrar`, `erro_resolver`, `planos_ler`, `plano_atualizar`, `dados_apagar` etc.). Antes de gravar, ler de novo; depois de gravar um JSON, ler para conferir. JSON ou front matter corrompido não é sobrescrito sem o aluno confirmar.
+- **Modos.** Com pasta de trabalho: **local**. Sem pasta (app de celular): **avulso**, sem gravar nada, só com os `/cartoes`.
+- **Identificador de conteúdo** (`conteudo`): `disciplina/assunto-em-slug` (minúsculas, sem acento, hífens). Liga as questões do histórico às etapas dos planos e é a unidade do relatório. Reaproveitar o identificador de um plano ativo ou do histórico antes de criar outro.
+- **Histórico nunca é apagado.** Correções viram linhas ou campos novos.
+- Toda skill que precisa do perfil e não o encontra orienta a rodar `/configurar-level-up`.
 
-## Armazenamento e uso no celular
+### 4.3 `progresso.json` (versão 2)
 
-O plugin não depende de Python nem de nenhum programa instalado no aparelho do aluno. Todo cálculo (XP, streak, datas de revisão) é feito pelo Claude seguindo as regras escritas em Markdown, e os dados ficam numa camada de armazenamento com dois modos.
+Formato completo em `shared/formato-arquivos.md`. Os pontos de decisão:
 
-| Modo | Onde ficam os dados | Aparelhos | Quando usar |
-| --- | --- | --- | --- |
-| Local (fase 1) | Arquivos em `estudos/` na pasta do aluno | Computador (Claude Code ou app desktop com pasta conectada) | MVP e uso individual |
-| Nuvem (fase 2) | Servidor MCP do Level Up, com banco de dados | Computador, celular e tablet | Uso no celular e ranking entre alunos |
+- **`historico`** traz só o que dá XP. Cada linha tem `tipo` (`questao`, `erro_resolvido`, `redacao`, `simulado`, `boss`, `entrega`), `data`, `xp` e, nas questões, `disciplina`, `conteudo`, `dificuldade`, `tentativa` e `quantidade` (discursiva: `tentativa: 1` e `nota`). Boss: `plano`, `etapa`, `resultado: vitoria`, só a primeira vitória. Entrega: `plano`, `etapa`, `pontos`, com `xp` igual à diferença sobre a melhor avaliação anterior.
+- O campo se chama **`dificuldade`**, e não `nivel`, porque "nível" é só o nível de XP.
+- **`acertos`** tem **uma linha por conteúdo de cada teste**, com `certas`, `total`, `origem` (`sessao`, `cartoes`, `boss`, `simulado`) e `sessao`, o identificador do teste: nome da aula sem `.md`, `cartoes-AAAA-MM-DD` ou `boss-<plano>-<etapa>-AAAA-MM-DD`. Simulado não leva `sessao`. Linhas sem `origem` são anteriores à 0.3.1 e não são reescritas, porque dividir as questões por conteúdo seria inventar.
+- **`dias_ativos`**: datas com qualquer atividade de estudo, mesmo sem XP. É a base do streak.
+- **`resumo`** é só cache para exibição (`xp_total`, `nivel`, `xp_no_nivel`, `custo_proximo`, `titulo`, `streak`); sempre recalculado antes de mostrar.
 
-**Camada de dados**
+### 4.4 Compatibilidade
 
-`shared/armazenamento.md` define as operações que todas as skills usam, sem saber onde os dados estão: ler e salvar perfil, registrar atividade (XP), ler progresso, ler e atualizar a fila de revisão, registrar e ler o caderno de erros, salvar material (aula, plano, cartão) e consultar o placar.
+- **Perfil com `armazenamento: nuvem`** (0.1): a nuvem foi descontinuada na 0.2. O setup avisa, converte para `local` e segue; os dados do servidor não são recuperados. Erro de conexão do servidor `level-up` (`levelup.invalid`, `INVALID_CONFIG`): remover o servidor MCP da configuração e atualizar o plugin.
+- **Migração da 0.1** (`pontuacao.md`, §7): cópia em `estudos/progresso.v1.json`, XP recalculado pelas regras novas (exercícios pela proficiência do perfil; sessão, setup, cartões e check-in viram 0), `dias_ativos` montado, `versao: 2`. No perfil, `nivel` e `nivel_por_disciplina` passam a `proficiencia` e `proficiencia_por_disciplina`; as skills aceitam os dois nomes até a migração. A classe é perguntada com a opção "escolher depois".
 
-- Se as ferramentas do servidor (`levelup_*`) estiverem disponíveis na sessão, usar o modo nuvem.
-- Se não, usar os arquivos locais.
-- O modo escolhido fica gravado no perfil. Nunca gravar metade dos dados em cada lugar.
-- Sem pasta e sem servidor (por exemplo, no celular antes da fase 2): avisar que o progresso não será salvo e oferecer só os `/cartoes` em modo avulso.
+---
 
-**XP sem script**
+## 5. Setup: /configurar-level-up
 
-Cada atividade vira uma linha no histórico de `progresso.json` com data, tipo e XP. O total, o streak e o nível são recalculados a partir do histórico sempre que exibidos, em vez de somados de cabeça em cima do valor anterior. Isso reduz erros de conta.
+Regra em `skills/configurar-level-up/SKILL.md`.
 
-**Exportações sem script**
+1. Boas-vindas em duas frases.
+2. Modo local ou avulso. Se a pasta parecer um projeto que não é de estudos, perguntar se é essa mesma (a pasta do Level Up baixada pelo ZIP é válida).
+3. Entrevista em blocos de no máximo 3 perguntas, com opções clicáveis quando houver:
 
-CSV do Anki e agenda `.ics` são arquivos de texto. O Claude escreve os dois diretamente, seguindo os modelos em `shared/templates/`.
-
-**Servidor MCP (fase 2)**
-
-- Servidor remoto (HTTP) registrado no `.mcp.json` do plugin e que também pode ser adicionado como conector personalizado no app do Claude, o que leva o Level Up ao celular e ao tablet.
-- Pilha sugerida: TypeScript com o SDK oficial de MCP, hospedado num serviço com plano gratuito e banco de dados (por exemplo, Cloudflare Workers com D1, ou Supabase). Escolher na implementação.
-- Identificação sem dados pessoais: no cadastro, o aluno recebe um código de acesso e entra numa turma por um código de turma. Nada de e-mail ou nome completo.
-- O servidor calcula XP, streak e o limite diário de XP. Isso tira o cálculo do modelo e dificulta trapaça no ranking.
-- Uma página web só de leitura mostra o placar de cada turma.
-- `/configurar-level-up nuvem` migra os arquivos locais para o servidor. `/configurar-level-up apagar` exclui todos os dados do aluno no servidor.
-
-| Ferramenta do servidor | Função |
-| --- | --- |
-| `levelup_perfil_ler` / `levelup_perfil_salvar` | Perfil do aluno |
-| `levelup_atividade_registrar` | Registra uma atividade e devolve XP ganho, streak e medalhas novas |
-| `levelup_progresso_ler` | XP, nível, streak, medalhas e acertos por disciplina |
-| `levelup_revisoes_ler` / `levelup_revisoes_atualizar` | Fila de revisão espaçada |
-| `levelup_erro_registrar` / `levelup_erros_ler` | Caderno de erros |
-| `levelup_material_salvar` / `levelup_material_ler` | Aulas, planos e cartões |
-| `levelup_placar` | Ranking da turma (liga semanal e evolução) |
-| `levelup_dados_apagar` | Exclusão de todos os dados do aluno |
-
-## Skill /configurar-level-up (setup)
-
-O `/configurar-level-up` faz uma entrevista curta, grava `estudos/perfil.md` e prepara os arquivos de dados. Pode ser rodado de novo a qualquer momento: nesse caso mostra o perfil atual e pergunta só o que o aluno quer mudar.
-
-**Comportamento**
-
-1. Cumprimentar e explicar em duas frases o que o Level Up faz.
-2. Definir o modo de armazenamento: nuvem se as ferramentas `levelup_*` estiverem disponíveis (pedir o código de acesso e o código de turma), senão local.
-3. Fazer as perguntas em blocos de no máximo 3, com opções clicáveis quando a ferramenta de perguntas estiver disponível (senão, em texto).
-4. Oferecer o mini diagnóstico (opcional).
-5. Mostrar um resumo do perfil e pedir confirmação antes de gravar.
-6. Gravar pela camada de dados: perfil, progresso (XP 0, nível 1), caderno de erros e fila de revisão. No modo local, criar também o bloco nos arquivos de instrução.
-7. Dar +100 XP de boas-vindas e sugerir o primeiro passo (por exemplo, `/planejamento semanal`).
-
-**Perguntas obrigatórias**
-
-| # | Pergunta | Formato da resposta | Campo no perfil |
-| --- | --- | --- | --- |
-| 1 | Ano escolar | 1º, 2º ou 3º ano | `ano` |
-| 2 | Como quer ser chamado | Texto livre | `nome` |
-| 3 | Apelido para o ranking | Texto livre, sem nome completo | `apelido` |
-| 4 | Nível das perguntas | Básico / Intermediário / Avançado / Estilo ENEM | `nivel` |
-| 5 | Disciplinas com dificuldade | Seleção múltipla | `foco.dificuldade` |
-| 6 | Disciplinas para aprofundar | Seleção múltipla | `foco.aprofundar` |
-| 7 | Tempo diário de estudo | Minutos | `tempo.diario_min` |
-| 8 | Dias da semana disponíveis | Seleção múltipla | `tempo.dias` |
-
-**Perguntas complementares (recomendadas, todas puláveis)**
-
-| # | Pergunta | Por que importa | Campo no perfil |
-| --- | --- | --- | --- |
-| 9 | Curso e universidade desejados | Define uma meta de nota (nota de corte do SISU, pesquisada na hora) | `objetivo` |
-| 10 | Língua estrangeira do ENEM: inglês ou espanhol | O aluno faz só uma no ENEM; o plano foca nela | `enem.lingua` |
-| 11 | Datas das provas da escola (bimestre/trimestre) | Equilibra escola e ENEM no planejamento | `escola.provas` |
-| 12 | Material da escola (livro, apostila, sistema de ensino) | Alinha a ordem dos conteúdos | `escola.material` |
-| 13 | Escola pública ou privada | Ajusta ritmo e referências | `escola.tipo` |
-| 14 | Jeito preferido de aprender | Texto, resumos, mapas mentais, analogias, mais exercícios | `estilo` |
-| 15 | Já fez ENEM ou simulado? Nota? | Ponto de partida para medir evolução | `historico.notas` |
-
-**Mini diagnóstico (opcional)**
-
-- 10 a 15 questões rápidas, distribuídas entre as disciplinas de foco, no nível do ano escolar.
-- Corrigir e registrar o nível real por disciplina em `nivel_por_disciplina`.
-- Se o nível real divergir muito do autodeclarado, sugerir o ajuste, sem impor.
-
-**Nível adaptativo**
-
-- O `nivel` do perfil é o ponto de partida. Cada disciplina tem seu próprio nível em `nivel_por_disciplina`.
-- Acima de 80% de acerto em 3 sessões seguidas: sugerir subir um nível. Abaixo de 40% em 2 sessões: sugerir descer.
-- Sempre perguntar antes de mudar o nível.
-
-## Motor comum das skills de disciplina
-
-Toda skill de disciplina segue o mesmo fluxo, descrito uma vez em `shared/motor-sessao.md`. O `SKILL.md` de cada disciplina só manda ler esse arquivo e acrescenta as particularidades da matéria.
-
-**Sintaxe**
-
-```
-/<disciplina> <assunto 1>, <assunto 2>, ... <duração>
-/matematica Adição, Subtração, Números Naturais, Mínimo Múltiplo Comum 1 hora
-```
-
-**1. Ler os argumentos**
-
-- Assuntos: separados por vírgula.
-- Duração: o trecho final que indica tempo. Aceitar "1 hora", "1h", "90 min", "1h30", "1 hora e meia", "meia hora".
-- Faltou o assunto: perguntar quais assuntos, sugerindo os próximos da fila de revisão ou do plano em andamento.
-- Faltou a duração: perguntar, oferecendo o tempo diário do perfil como padrão.
-- Duração abaixo de 15 min ou acima de 3 h: avisar e propor dividir em sessões.
-
-**2. Calibrar pelo perfil**
-
-- Ler `estudos/perfil.md`, o nível da disciplina e as entradas do caderno de erros sobre os assuntos pedidos.
-- Assunto fora do ano escolar (por exemplo, números naturais no ensino médio): tratar como revisão de base, mais curta, e dizer isso ao aluno.
-- Assunto de ano posterior: avisar que é conteúdo adiantado e ajustar a explicação.
-- Muitos assuntos para o tempo disponível: propor priorização e deixar o restante para outra sessão.
-
-**3. Pesquisar o conteúdo**
-
-- Usar a busca na web para encontrar explicações simples, exemplos e questões reais sobre cada assunto.
-- Priorizar as fontes de `shared/fontes-confiaveis.md`: BNCC, matriz de referência do ENEM e provas anteriores (INEP), Khan Academy em português, portais de universidades públicas e materiais oficiais.
-- Reescrever o conteúdo com palavras próprias, nunca copiar textos longos. Listar as fontes no fim da aula.
-- Sem acesso à web: gerar o conteúdo a partir do conhecimento do modelo e avisar o aluno.
-
-**4. Montar a sessão no tempo pedido**
-
-| Etapa | Proporção | Em 1 hora |
+| Bloco | Pergunta | Campo |
 | --- | --- | --- |
-| Aquecimento: 2 ou 3 perguntas sobre o que o aluno já sabe | \~8% | 5 min |
-| Explicação simples, com analogias do dia a dia | \~33% | 20 min |
-| Exemplos resolvidos passo a passo | \~17% | 10 min |
-| Exercícios de fixação, corrigidos um por vez | \~34% | 20 min |
-| Resumo + cartões para revisão | \~8% | 5 min |
+| A | Ano escolar | `ano` |
+| A | Como quer ser chamado (só primeiro nome ou apelido) | `nome` |
+| A | Apelido | `apelido` |
+| A4 | "Que tipo de herói você quer ser na sua jornada?" | `classe` (§8.5) |
+| B | Proficiência geral: básico, intermediário, avançado, ENEM | `proficiencia` |
+| B | Disciplinas com dificuldade / para aprofundar | `foco.dificuldade`, `foco.aprofundar` |
+| C | Tempo diário (máximo gravado: 240 min) e dias da semana | `tempo.diario_min`, `tempo.dias` |
+| D/E (puláveis) | Curso e universidade (nota de corte do SISU pesquisada, com fonte), língua do ENEM, datas das provas da escola, material da escola, escola pública ou privada, jeito de aprender, notas anteriores | `objetivo`, `enem.lingua`, `escola.*`, `estilo`, `historico.notas` |
 
-- Número de exercícios: cerca de 3 minutos por questão no estilo ENEM e 2 minutos por questão curta.
-- Mais de um assunto: distribuir o tempo pelo peso de cada um e indicar o tempo de cada bloco.
-- Mostrar o roteiro com os tempos antes de começar.
+4. **Mini diagnóstico** opcional: 10 a 15 questões, mínimo 2 por disciplina de foco. Proficiência por acerto: até 40% básico, 41–70% intermediário, 71–90% avançado, acima de 90% ENEM. Diferença de dois graus ou mais em relação ao autodeclarado: sugerir, nunca impor. Não dá XP.
+5. Resumo e confirmação antes de gravar qualquer coisa.
+6. Gravar perfil (`versao: 2`), criar progresso, revisões e caderno **só se não existirem**, e os três arquivos de instrução.
+7. **Setup não dá XP.** Mostrar o ponto de partida (Nível 1 e o primeiro título) e um primeiro passo com comando pronto.
 
-**5. Correção interativa**
+- **Rodar de novo** mostra o perfil e pergunta só o que mudar. Nunca zera progresso, fila, caderno ou o conteúdo dos arquivos de instrução. Mudar a proficiência não altera metas de planos já criados.
+- **`classe`**: troca livre, sem perder nada.
+- **`apagar`**: explica o que some (a pasta `estudos/` inteira, sem volta), sugere uma cópia e só apaga depois de o aluno escrever `APAGAR`. Os arquivos de instrução ficam, sem o bloco.
+- Privacidade: não perguntar escola, cidade, e-mail, telefone nem idade exata; se o aluno informar, não gravar.
 
-- Apresentar um exercício por vez e esperar a resposta.
-- Errou: dar uma dica e uma segunda tentativa. Errou de novo: mostrar a resolução comentada e registrar no caderno de erros.
-- Graduação: começar fácil e subir a dificuldade; terminar com pelo menos uma questão no estilo ENEM a partir do 2º ano ou se o nível for "Estilo ENEM".
-- Comandos durante a sessão: "explica de outro jeito", "mais um exemplo", "pular", "pausar".
+---
 
-**6. Encerrar e registrar**
+## 6. Motor de sessão das disciplinas
 
-- Salvar a aula pela camada de dados como `aulas/AAAA-MM-DD-<disciplina>-<assunto>.md` (explicação, exemplos, exercícios, gabarito, fontes).
-- Criar 3 a 5 flashcards do assunto e incluir na fila de revisão com datas em +1, +7 e +30 dias.
-- Registrar a atividade (sessão + exercícios) e mostrar o XP ganho, o streak e medalhas novas, calculados conforme `shared/pontuacao.md`.
-- Sugerir o próximo passo em uma frase.
+Regra em `shared/motor-sessao.md`; cada `SKILL.md` de disciplina só acrescenta as particularidades.
 
-## Especificidades por disciplina
+**Sintaxe:** `/<disciplina> <assunto 1>, <assunto 2>, ... <duração>`, por exemplo `/matematica Adição, Subtração, Números Naturais, Mínimo Múltiplo Comum 1 hora`. A duração aceita "1h", "90 min", "1h30", "meia hora" etc. Sem assunto: sugerir revisões vencidas, a etapa atual dos planos e os erros abertos. Sem duração: oferecer o `tempo.diario_min`. Abaixo de 15 min ou acima de 3 h: propor dividir.
 
-Cada `SKILL.md` de disciplina tem: descrição com frases de disparo ("estudar matemática", "aula de funções", "exercícios de trigonometria"), instrução para seguir `shared/motor-sessao.md` e as particularidades abaixo. A área do ENEM indica a que prova o conteúdo se liga.
+**Calibrar:** proficiência da disciplina, erros abertos sobre os assuntos, ano escolar (assunto do fundamental vira **revisão de base**, mais curta; assunto de ano posterior é avisado como adiantado), estilo escola ou ENEM (prova da escola nos próximos 15 dias ou plano de prova ativo puxa o estilo escola, com discursivas). Muitos assuntos para o tempo: priorizar.
+
+**Pesquisar:** busca na web priorizando `shared/fontes-confiaveis.md` (BNCC, INEP, Khan Academy, universidades públicas), reescrita com palavras próprias e fontes no fim. Sem web: avisar. Na mesma etapa, buscar **até 2 aulas em vídeo por assunto** no YouTube, reaproveitando links salvos numa aula do mesmo `conteudo`. Só entram links que vieram da busca; sem vídeo adequado, um link de pesquisa do YouTube (`https://www.youtube.com/results?search_query=<assunto>+aula`), apresentado como pesquisa. A busca leva só o nome do assunto e "aula".
+
+**Montar no tempo pedido**, mostrando o roteiro antes de começar:
+
+| Etapa | Proporção |
+| --- | --- |
+| Aquecimento | ~8% |
+| Explicação com analogias | ~33% |
+| Exemplos resolvidos | ~17% |
+| Exercícios, corrigidos um por vez | ~34% |
+| Resumo e cartões | ~8% |
+
+Cerca de 3 min por questão estilo ENEM e 2 min por questão curta. Mais de 50 min: pausas (pomodoro 25/5 até 2 h, 50/10 acima), dentro do tempo total.
+
+**Corrigir:**
+
+- Um exercício por vez, com a **dificuldade rotulada** (`[Básico]`, `[Intermediário]`, `[Avançado]`, `[ENEM]`), que define o XP.
+- **Exercícios agrupados** de 3 em 3 se o aluno pedir ou usar o Copilot Free.
+- Errou: causa provável, dica e 2ª tentativa. Errou de novo: resolução comentada e `erro_registrar` com o enunciado completo (com texto-base), alternativas, dificuldade, conteúdo, resposta do aluno, resposta certa, causa provável, resolução e fonte. É o que permite ao `/erros` explicar depois sem inventar.
+- Discursiva: sem dica nem 2ª tentativa; nota de 0 a 100%.
+- Começar fácil e subir; terminar com pelo menos uma questão estilo ENEM a partir do 2º ano ou com proficiência ENEM.
+- Durante a sessão: "explica de outro jeito", "mais um exemplo", "pular", "manda de uma vez", "pausar" (salva a aula parcial).
+
+**Encerrar:** resumo; aula salva (com fontes e vídeos); 3 a 5 flashcards na fila (`[1, 7, 30]`, ou `[1, 3, 7, 30]` se errou algo); `atividade_registrar` com as questões por conteúdo, dificuldade e tentativa e uma linha de `acertos` por conteúdo (`origem: sessao`); banner (§14); resultado com XP, nível, título, streak, medalhas e avanço nos planos; subida de título no tema da classe; aviso de boss liberado; vídeos; próximo passo com comando pronto.
+
+**Proficiência adaptativa:** conta só linhas de `acertos` com `origem: sessao`, somando as de mesmo `sessao`. Linhas sem `origem`, cartões e bosses não entram. Acima de 80% em 3 sessões seguidas, sugerir subir um grau; abaixo de 40% em 2, sugerir descer. Sempre perguntar antes de mudar.
+
+---
+
+## 7. Disciplinas e redação
 
 | Skill | Área do ENEM | Particularidades |
 | --- | --- | --- |
-| `/matematica` | Matemática e suas Tecnologias | Resolução passo a passo, um passo por linha; fórmulas em destaque; conferir contas com código quando possível; problemas contextualizados (porcentagem, escala, estatística, geometria do cotidiano) |
-| `/portugues` | Linguagens | Gramática sempre aplicada a textos; interpretação de texto e gêneros textuais; inclui Literatura (escolas literárias, autores e obras, com trechos curtos de domínio público) |
-| `/fisica` | Ciências da Natureza | Grandezas e unidades sempre explícitas; desenho em texto ou diagrama quando ajudar; problemas do cotidiano; checar ordem de grandeza do resultado |
-| `/quimica` | Ciências da Natureza | Tabela periódica e nomenclatura; balanceamento passo a passo; estequiometria com regra de três; química ambiental e do cotidiano |
-| `/biologia` | Ciências da Natureza | Esquemas de processos (ciclos, divisão celular); vocabulário com etimologia; ecologia, genética e saúde pública com contexto brasileiro |
-| `/historia` | Ciências Humanas | Linha do tempo em toda aula; causa e consequência; História do Brasil em destaque; leitura de documentos e charges (descritos em texto) |
-| `/geografia` | Ciências Humanas | Mapas descritos ou desenhados; leitura de gráficos; atualidades buscadas na web com data; questões socioambientais |
-| `/filosofia` | Ciências Humanas | Pensadores e conceitos ligados a situações atuais; questões de interpretação de trechos; repertório para redação |
-| `/sociologia` | Ciências Humanas | Conceitos clássicos aplicados ao Brasil; dados sociais buscados com fonte e data; repertório para redação |
-| `/ingles` | Linguagens (língua estrangeira) | Foco em interpretação de texto, como no ENEM; vocabulário em contexto e falsos cognatos; gramática só quando necessária para entender o texto |
-| `/espanhol` | Linguagens (língua estrangeira) | Mesmo formato de `/ingles`; atenção especial aos falsos amigos do português |
+| `/matematica` | Matemática | Passo a passo, um passo por linha; fórmulas em destaque; conferir contas com execução de código quando o agente tiver essa ferramenta (senão, por outro caminho); problemas do cotidiano |
+| `/portugues` | Linguagens | Gramática sempre aplicada a textos; interpretação e gêneros; inclui Literatura |
+| `/fisica` | Natureza | Grandezas e unidades explícitas; diagramas em texto; problemas do cotidiano; ordem de grandeza |
+| `/quimica` | Natureza | Leitura da tabela periódica; balanceamento passo a passo; estequiometria com regra de três; química do cotidiano |
+| `/biologia` | Natureza | Esquemas de processos; etimologia; contexto brasileiro com dados atuais e fonte |
+| `/historia` | Humanas | Linha do tempo em toda aula; causa e consequência; Brasil em destaque |
+| `/geografia` | Humanas | Mapas descritos; leitura de gráficos; atualidades buscadas com data |
+| `/filosofia` | Humanas | Pensadores ligados a situações atuais; interpretação de trechos; repertório para redação |
+| `/sociologia` | Humanas | Conceitos aplicados ao Brasil; dados com fonte e ano; repertório para redação |
+| `/ingles`, `/espanhol` | Linguagens (estrangeira) | Interpretação de texto como no ENEM; vocabulário em contexto; falsos cognatos / falsos amigos |
 
-**Skill /redacao**
+**`/redacao`** (critérios em `skills/redacao/references/competencias.md`, a partir da cartilha do INEP): texto dissertativo-argumentativo, até 1000 pontos em 5 competências de 200.
 
-A redação do ENEM é dissertativo-argumentativa e vale até 1000 pontos, em 5 competências de até 200 pontos cada. A skill tem três modos:
+- `tema`: proposta no formato ENEM com 3 ou 4 textos motivadores escritos pela skill; orienta tese, argumentos e proposta de intervenção com perguntas, sem escrever pelo aluno.
+- `corrigir`: nota estimada por competência (0 a 200, de 40 em 40), trechos citados e reescritas pontuais. **Nunca reescreve a redação nem um parágrafo inteiro.** XP = nota ÷ 10; desvios recorrentes vão ao caderno de erros.
+- `repertorio <tema>`: 5 a 8 repertórios legítimos com fonte e como usar; alerta contra o "repertório de bolso". Não dá XP.
 
-- `/redacao tema`: propõe um tema no formato do ENEM, com textos motivadores curtos escritos pela própria skill, e orienta o planejamento do texto (tese, dois argumentos, proposta de intervenção).
-- `/redacao corrigir`: o aluno cola o texto; a skill dá nota estimada por competência, aponta trechos específicos e sugere reescritas. Nunca reescreve a redação inteira pelo aluno.
-- `/redacao repertorio <tema>`: lista repertórios socioculturais legítimos (dados, leis, pensadores, obras) com a fonte de cada um.
+---
 
-Os critérios das competências ficam em `skills/redacao/references/competencias.md`, montado a partir da cartilha oficial do participante do INEP (pesquisar a versão mais recente durante a implementação). O histórico de notas por competência vai para `progresso.json`.
+## 8. Pontuação
 
-## Skill /planejamento
+Regra completa e cenários de conta fechada (A a I) em `shared/pontuacao.md`.
 
-O `/planejamento` gera planos em Markdown dentro de `estudos/planos/`, sempre respeitando os dias e o tempo diário do perfil. Sem argumento, pergunta qual tipo de plano o aluno quer.
+### 8.1 XP por questão
 
-**Modos**
+Vale a **dificuldade da questão**, e não a proficiência do aluno.
 
-| Modo | Sintaxe | Entradas obrigatórias |
-| --- | --- | --- |
-| Intensivo para prova | `/planejamento intensivo <disciplina> <dias> <conteúdo>` | Disciplina, dias até a prova, conteúdos da prova |
-| Semanal | `/planejamento semanal` | Nenhuma além do perfil |
-| Mensal | `/planejamento mensal` | Nenhuma além do perfil |
-| Anual | `/planejamento anual` | Datas das provas da escola (pergunta se faltar) |
-| ENEM | `/planejamento enem` | Data da prova (a skill busca a data oficial no site do INEP e confirma com o aluno) |
+| Dificuldade | 1ª tentativa | 2ª tentativa | Errou nas duas |
+| --- | --- | --- | --- |
+| Básico | 4 | 2 | 0 (vai ao caderno) |
+| Intermediário | 6 | 3 | 0 |
+| Avançado | 8 | 4 | 0 |
+| ENEM | 10 | 5 | 0 |
 
-**Intensivo para prova**
+- **Discursiva:** nota ≥ 70% vale o XP de 1ª tentativa; 40–69%, o de 2ª; abaixo de 40%, 0 e caderno de erros.
+- **Erro resolvido:** acertar depois um item do caderno dá o XP de 1ª tentativa da dificuldade original, uma vez por item.
+- **Questão revisada** (já acertada antes): 0 XP.
 
-1. Dividir o conteúdo em blocos e estimar o peso de cada um (dificuldade do aluno + quanto costuma cair).
-2. Distribuir os blocos pelos dias, intercalando assunto novo e revisão.
-3. Penúltimo dia: simulado com questões de todos os blocos. Último dia: revisão leve dos erros do simulado e do caderno de erros, sem conteúdo novo.
-4. Cada dia do plano vira um comando pronto para copiar, por exemplo `/quimica Estequiometria, Balanceamento 1 hora`.
-5. Se os dias forem poucos para o conteúdo, dizer isso com clareza e priorizar o que mais cai.
+### 8.2 Outras fontes de XP
 
-**Semanal, mensal e anual**
-
-- Intercalar disciplinas (nunca mais de 2 sessões seguidas da mesma) e dar mais tempo às de dificuldade.
-- Reservar \~20% do tempo para revisões da fila de revisão espaçada.
-- Anual: organizar por bimestre ou trimestre, com picos de revisão antes de cada semana de provas.
-- 3º ano: o plano anual é o plano ENEM, conciliado com as provas da escola.
-
-**Plano ENEM**
-
-- Cobrir as 4 áreas (Linguagens, Humanas, Natureza, Matemática) e a redação, com peso maior nas áreas de dificuldade e nas que mais pesam no curso desejado.
-- Estudar só a língua estrangeira escolhida no perfil.
-- Uma redação por semana (tema + correção pelo `/redacao`).
-- Simulado cronometrado a cada 2 ou 4 semanas, no ritmo de cerca de 3 minutos por questão.
-- Fases: base (conteúdo), aprofundamento (questões), reta final (simulados e revisão). A duração de cada fase depende da data da prova.
-- Ativar os cartões diários (`/cartoes`).
-
-**Recursos transversais**
-
-- **Revisão espaçada**: todo assunto estudado volta em +1, +7 e +30 dias (fila de revisão). Assuntos com erro voltam mais cedo.
-- **Caderno de erros**: os assuntos com mais erros ganham mais espaço no próximo plano.
-- **Replanejamento**: se o aluno perdeu dias, redistribuir o que ficou para trás sem acumular tudo num dia só.
-- **Exportar agenda**: o Claude escreve um arquivo `.ics` a partir de `shared/templates/agenda.ics`, para importar no Google Agenda ou no celular.
-- **Pausas**: sessões acima de 50 min incluem pausas (pomodoro 25/5 ou 50/10).
-
-**Skill /checkin (semanal)**
-
-Pergunta o que foi feito, o que faltou e como o aluno está se sentindo (cansado, tranquilo, ansioso). Compara com o plano, mostra a evolução por disciplina e propõe o plano da semana seguinte. Vale +30 XP.
-
-## Skill /cartoes (cartões diários)
-
-O `/cartoes` entrega um bloco de cerca de 10 minutos por dia para o aluno manter o ritmo, mesmo em dias sem sessão completa.
-
-**Conteúdo do cartão do dia**
-
-- 5 flashcards (frente e verso), tirados primeiro da fila de revisão vencida em `revisoes.json`, depois do caderno de erros, depois de assuntos novos do plano.
-- 1 questão no estilo ENEM, de preferência de uma prova anterior real (com ano e fonte), corrigida na hora.
-- Redação: na segunda-feira, o tema da semana; nos outros dias, um repertório ou uma dica de competência ligada a esse tema.
-- Uma frase de incentivo personalizada pelo nome e pelo streak atual.
-
-**Funcionamento**
-
-- Mostrar um flashcard por vez: frente, o aluno responde ou pensa, depois o verso. O aluno marca "acertei", "quase" ou "errei".
-- "Errei" traz o cartão de volta no dia seguinte; "quase" em 3 dias; "acertei" segue para o próximo intervalo (+7, +30).
-- Salvar o cartão do dia pela camada de dados como `cartoes/AAAA-MM-DD.md`.
-- Registrar a atividade (+20 XP) e atualizar o streak.
-- Rodar de novo no mesmo dia mostra o cartão já feito, sem gerar XP extra.
-- É a skill pensada para o celular: no modo nuvem funciona completa; sem pasta e sem servidor, funciona em modo avulso, sem salvar progresso.
-
-**Extras**
-
-- `/cartoes anki`: o Claude escreve um CSV a partir de `shared/templates/anki.csv` para importar no Anki e revisar no celular.
-- **Entrega automática (opcional)**: no app do Claude, uma tarefa agendada diária pode rodar `/cartoes` no horário escolhido. O README deve explicar como criar. Sem isso, o aluno roda o comando por conta própria e o streak serve de incentivo.
-
-## Gamificação e ranking
-
-A pontuação premia esforço e constância mais do que acerto bruto, para o aluno com mais dificuldade não desanimar. As regras ficam em `shared/pontuacao.md`. No modo local, o Claude aplica as regras recalculando a partir do histórico; no modo nuvem, o servidor faz o cálculo.
-
-**Tabela de XP**
-
-| Ação | XP |
+| Atividade | XP |
 | --- | --- |
-| Setup concluído | +100 (uma vez) |
-| Sessão de disciplina concluída | +50 |
-| Exercício certo na 1ª tentativa | +10 |
-| Exercício certo na 2ª tentativa | +5 |
-| Exercício errado, mas resolução revisada | +2 |
-| Cartões do dia | +20 |
-| Redação entregue para correção | +80 |
-| Simulado concluído | +100, +50 se superar o anterior |
-| Check-in semanal | +30 |
-| Item do caderno de erros resolvido depois | +15 |
+| Redação corrigida | nota (0 a 1000) ÷ 10, arredondado para baixo |
+| Simulado | 10 por acerto, sem bônus |
+| Questão do dia dos cartões | pela tabela da §8.1 (dificuldade ENEM) |
+| Entrega de apresentação | 5 por ponto da rubrica, só a melhora sobre a melhor avaliação |
+| Boss vencido | §10 |
 
-**Streak**: dias seguidos com pelo menos uma atividade. Multiplicador de XP de 1,1 aos 7 dias, 1,2 aos 14 e 1,3 aos 30. Um "dia de descanso" por semana não quebra o streak.
+**Não dão XP:** setup, mini diagnóstico, presença em sessão, check-in, flashcards, montar plano, relatório, explicação de erro, boss refeito ou de plano expirado. **Não existe multiplicador de streak.**
 
-**Níveis**: Calouro (0), Estudante (500), Dedicado (1.500), Veterano (4.000), Mestre (8.000), Lenda do ENEM (15.000).
+### 8.3 Streak
 
-**Medalhas (exemplos)**: Primeira sessão; 7 dias seguidos; 30 dias seguidos; Caderno de erros zerado; Primeira redação 800+; 100 exercícios; Todas as disciplinas estudadas na semana; Simulado completo.
+Dias seguidos em `dias_ativos`, na data local do aluno (`America/Sao_Paulo` por padrão), com semana de segunda a domingo. Um dia sem atividade por semana é **dia de descanso** e não quebra o streak. Se hoje ainda não é dia ativo, conta a partir de ontem. Sessão, questões, cartões, redação, simulado, check-in, boss, entrega e a questão parecida do `/erros` marcam o dia; placar, relatório e só ler explicações de erros não marcam.
 
-**Skill /placar**: mostra XP, nível, barra até o próximo nível, streak, medalhas e evolução de acertos por disciplina. Na fase 2, mostra também o ranking.
+### 8.4 Níveis
 
-**Ranking entre alunos**
+Começa no nível 1, com 0 XP, sem máximo. Custo para subir de *n* para *n+1*: **100 · n** se *n* < 10; **1000 · (n − 9)** se *n* ≥ 10. Nível 10 em 4.500 XP, nível 15 em 19.500. Barra de 10 blocos: `floor(restante × 100 ÷ custo)` %. A inclinação é intencional: num ritmo de ~120 XP/dia, o último título chega num semestre; o que vem depois é para quem continua.
 
-Fase 1 (MVP): só XP local, sem ranking.
+### 8.5 Classes e títulos
 
-Fase 2: o ranking fica no servidor MCP (ver Armazenamento e uso no celular). Cada aluno pertence a uma turma, identificada por um código. O `/placar` consulta o ranking da turma pela ferramenta `levelup_placar`, e uma página web só de leitura mostra o mesmo placar para quem não estiver no Claude.
+Arquétipos originais, sem nome ou termo de franquia registrada (repositório público, MIT). A classe é cosmética e pode ser trocada a qualquer momento.
 
-Dados exibidos no placar (nada além disso): apelido, XP da semana, XP total, nível, streak, medalhas e data da última atividade.
+| Nível | 1–2 | 3–4 | 5–6 | 7–9 | 10–14 | 15+ |
+| --- | --- | --- | --- | --- | --- | --- |
+| Guardião da Força | Iniciado | Aprendiz | Cavaleiro | Guardião | Mestre | Grão-Mestre |
+| Mago | Aprendiz | Iniciado | Feiticeiro | Mago | Mago Superior | Arquimago |
+| Shinobi | Aluno da Academia | Ninja Iniciante | Ninja de Elite | Capitão Shinobi | Líder da Vila | Lenda Shinobi |
+| Pirata | Grumete | Marujo | Imediato | Capitão | Almirante dos Mares | Rei dos Mares |
+| Herói | Aspirante | Herói Classe C | Herói Classe B | Herói Classe A | Herói Classe S | Símbolo da Paz |
+| Explorador Estelar | Cadete | Piloto | Navegador | Comandante | Almirante | Lenda da Galáxia |
+| Cavaleiro | Escudeiro | Cavaleiro | Paladino | Campeão | Lorde | Lenda do Reino |
 
-Regras do ranking:
+- **Personalizada:** o aluno dá o nome e os seis títulos; título em branco usa o do Mago.
+- O tema aparece só em transições (abertura do placar, subida de título, nome do boss), **nunca dentro da explicação do conteúdo**.
 
-- **Liga semanal**: o ranking principal usa o XP da semana e zera toda segunda-feira. O XP total aparece em segundo plano.
-- **Ranking de evolução**: um segundo ranking pela melhora percentual de acertos em relação às 4 semanas anteriores.
-- **Limite diário**: no máximo 400 XP por dia contam para o ranking, para não premiar maratonas.
-- **Trapaça**: como cada aluno corrige com o próprio Claude, o ranking é amigável e não deve valer prêmios. O README deve dizer isso.
+### 8.6 Medalhas
 
-Alternativa, se o grupo preferir não manter um servidor: uma planilha compartilhada no Google Drive, atualizada pelo conector do Drive. Ela não funciona como armazenamento completo e o cálculo fica de novo com o modelo.
+Ganhas uma vez, com data, sem XP: `primeira-sessao`, `streak-7`, `streak-30`, `caderno-zerado` (com pelo menos 5 resolvidos), `redacao-800`, `exercicios-100`, `semana-completa`, `simulado-completo`, `primeiro-boss`, `primeiro-preparado`, `erros-resolvidos-10`, `primeiro-titulo`. Condições em `pontuacao.md`, §8.
 
-## Regras pedagógicas, privacidade e bem-estar
+---
 
-Estas regras valem para todas as skills e devem estar em `shared/motor-sessao.md` e no bloco do `CLAUDE.md`.
+## 9. Planejamento
+
+Regra em `skills/planejamento/SKILL.md` e `references/` (`intensivo`, `enem`, `revisao-espacada`, `bosses`, `apresentacao`, `tempo-necessario`).
+
+### 9.1 Plano com objetivo
+
+Sem argumento, o `/planejamento` pergunta **"Para que é esse planejamento?"**. Os formatos de calendário (intensivo até 15 dias, semanal até 6 semanas, mensal até 6 meses, anual acima disso, ENEM) são escolhidos pelo prazo; o objetivo define conteúdo e metas.
+
+| Objetivo | Estilo das questões | Boss final |
+| --- | --- | --- |
+| Prova | Proficiência do aluno, estilo escola (com discursivas) | Prova simulada |
+| Simulado da escola | Objetivas, na proficiência | Mini-simulado misturando disciplinas |
+| ENEM | Estilo ENEM a partir de intermediário | Mini-simulado ENEM por área |
+| Simulado ENEM | Estilo ENEM | Mini-simulado ENEM cronometrado |
+| Apresentação de trabalho | Sem objetivas | Banca |
+| Outro (ex.: "cobrir funções até dia 30") | Combinado; padrão como Prova | Combinado; padrão como Prova |
+
+### 9.2 Etapas e meta de XP
+
+- Uma **etapa** por bloco de conteúdo, com conteúdos, sessões no calendário (cada uma um comando pronto), questões previstas e um mini-boss.
+- **Meta da etapa** = questões previstas × XP de 1ª tentativa da proficiência × 0,7, para baixo. O 0,7 é fixo e combina com o limiar de vitória dos bosses. **A meta fica congelada** na criação, mesmo que a proficiência mude.
+- **Meta do plano** = soma das etapas.
+- **XP do plano** = XP de `questao` e `erro_resolvido` com `conteudo` do plano, entre a criação e a data alvo, mais os bosses do plano. É uma visão do mesmo XP do nível: **o mesmo XP conta para todos os planos ativos** com aquele conteúdo. Nunca fica gravado no plano; é recalculado do `progresso.json`.
+
+### 9.3 Prontidão e estados
+
+- **Preparado** = 100% da meta **e** boss final vencido.
+- Estados: `ativo` → `preparado`, ou `expirado` se a data alvo passar sem prontidão. Não existe "concluído".
+- **Arquivar** é ação do aluno (`arquivado: true`), não estado: o plano some do placar e do check-in, e o XP continua.
+- Plano expirado: o check-in mostra o que faltou, sem tom de culpa, e oferece refazer. Os bosses viram treino.
+
+### 9.4 Tempo por dia
+
+Para Prova, Simulado da escola e Outro, a skill pergunta: "Você me diz quanto tempo tem por dia, ou eu calculo quanto precisa?"
+
+- **Informado:** usa o `tempo.diario_min`; se não couber, prioriza o que mais cai e o que o aluno mais erra, e diz o que ficou de fora.
+- **Calculado** (`references/tempo-necessario.md`, com cenários): assunto pequeno 60 min, médio 120, grande 240, revisão de base 30; ajuste × 3 ÷ 2 para dificuldade ou proficiência básica e × 3 ÷ 4 para avançado ou ENEM; revisão = conteúdo ÷ 5; fechamento 100 min; dividido pelos dias de estudo até a véspera, arredondado para cima em múltiplos de 15, **mínimo 60 min**. **Teto de 240 min por dia somando os outros planos ativos.** Passou do teto: oferecer mais dias (mantendo um livre), priorizar ou mudar a data, se a data for do aluno.
+- Gravado no front matter: `tempo_modo` e `minutos_por_dia`.
+
+### 9.5 Formatos
+
+- **Intensivo:** blocos com peso de 1 a 3 (dificuldade, quanto cai, pré-requisito); cada dia começa revisando o anterior; **penúltimo dia simulado, último dia revisão leve sem conteúdo novo**.
+- **ENEM:** data oficial buscada no INEP e confirmada; só a língua escolhida; pesos por área pelo curso desejado; fases base (~50%), aprofundamento (~30%) e reta final (~20%, mínimo 3 semanas); simulado a cada 2 a 4 semanas; redação semanal; cartões diários. Com menos de 8 semanas, pula a base. No 3º ano, o plano anual é o plano ENEM.
+- **Semanal, mensal, anual** (sem objetivo, sem meta nem boss): semanal com tabela por dia; mensal com um foco por semana; anual por bimestre ou trimestre, com picos de revisão antes das provas da escola.
+
+### 9.6 Regras de todos os planos
+
+- Só os dias de `tempo.dias`; **no máximo 4 h por dia e sempre um dia livre**.
+- Nunca mais de 2 sessões seguidas da mesma disciplina; mais tempo para as dificuldades.
+- **~20% do tempo para revisão** (fila e caderno de erros).
+- **Revisão espaçada:** todo assunto volta em +1, +7 e +30 dias; com erro, +1, +3, +7, +30.
+- **Replanejamento:** o que ficou para trás é redistribuído sem acumular num dia, sem usar dia livre e sem passar de 4 h; a versão nova ganha sufixo `-v2` e a anterior fica.
+- Exportação `.ics` a partir de `shared/templates/agenda.ics`. Montar plano não dá XP.
+
+### 9.7 Apresentação de trabalho
+
+Etapas Roteiro, Material de apoio e Ensaio cronometrado são **entregas**, sem mini-boss, avaliadas por rubrica de 4 critérios de 0 a 2 pontos (5 XP por ponto). Meta de cada entrega: 6 de 8 pontos (30 XP). Refazer vale a melhor avaliação e rende só a diferença. Com as três na meta, libera a **Banca** (boss final): 5 a 8 perguntas de 0 a 2, vitória com 70% dos pontos, XP = pontos × 10. Meta do plano: 90 XP.
+
+### 9.8 Formato do plano
+
+Arquivo `planos/<objetivo>-<descricao>-AAAA-MM-DD.md` (data alvo), com front matter YAML e o plano legível abaixo: `id`, `objetivo`, `descricao`, `formato`, `criado_em`, `data_alvo`, `meta_xp`, `tempo_modo`, `minutos_por_dia`, `etapas` (conteúdos, questões previstas, proficiência, meta, boss com `estado`, `nome` e `tentativas`), `estado` e `arquivado`. Formato exato em `shared/formato-arquivos.md`. Calendários sem objetivo não têm front matter.
+
+---
+
+## 10. Bosses
+
+Regra em `shared/pontuacao.md`, §6.4, e `skills/planejamento/references/bosses.md`. Comando: `/planejamento boss`.
+
+| | Mini-boss | Boss final |
+| --- | --- | --- |
+| Liberação | Meta de XP da etapa | Todos os mini-bosses vencidos |
+| Questões | 5, **um grau acima da proficiência no dia do boss** (teto ENEM) | 10, todas as etapas, no estilo do objetivo |
+| Ajuda | Sem dica, sem 2ª tentativa, correção só no fim | Idem |
+| Vitória | ≥ 70% (4 de 5) | ≥ 70% (7 de 10) |
+| XP | **2 × XP de 1ª tentativa** de cada acerto, só na primeira vitória | Idem |
+
+- Derrota: 0 XP, erros no caderno, revisão com intervalos `[1, 3, 7, 30]` e nova tentativa **só a partir do dia seguinte**.
+- Depois de vencido, ou com o plano expirado, o boss é treino, sem XP.
+- Questões de boss não contam também pela tabela da §8.1. Discursiva no boss é acerto só com nota ≥ 70%.
+- Em qualquer resultado, o boss grava `acertos` por conteúdo (`origem: boss`).
+- O nome, no tema da classe, é criado na primeira liberação e salvo no plano. Trocar de classe renomeia só os bosses ainda não vencidos.
+
+---
+
+## 11. Cartões do dia
+
+Regra em `skills/cartoes/SKILL.md`. Cerca de 10 minutos por dia, pensado também para o celular.
+
+- **5 flashcards**, nesta prioridade: revisões vencidas, erros abertos, conteúdos da etapa atual dos planos (ou das dificuldades). Um por vez; o aluno marca **acertei** (próximo intervalo; depois do último, `dominado`), **quase** (volta em 3 dias) ou **errei** (volta amanhã). Flashcard de erro marcado "acertei" puxa uma questão parecida; acertou, `erro_resolver`.
+- **1 questão estilo ENEM**, de preferência real, com ano, dia, número e fonte; senão, rotulada "no estilo ENEM". XP pela tabela.
+- **Redação:** na segunda, o tema da semana; nos outros dias, repertório ou dica ligada a ele.
+- Frase de incentivo pelo nome e pelo streak.
+- Flashcards não dão XP, mas marcam o dia ativo. A questão grava uma linha em `acertos` (`origem: cartoes`); os flashcards não.
+- Banner único **"DIA FEITO!"** com o streak, acertando ou não a questão.
+- Rodar de novo no mesmo dia mostra o cartão feito, sem XP.
+- `/cartoes anki` escreve um CSV a partir de `shared/templates/anki.csv`. Exportar não dá XP, e revisar no Anki não conta para o streak.
+- Modo avulso: sem gravar nada e sem XP. O README ensina a criar uma tarefa agendada diária no app do Claude.
+
+---
+
+## 12. Check-in e placar
+
+**`/checkin`** (semanal, segunda a domingo): mostra o que foi registrado e pergunta o que foi feito, o que faltou e como o aluno está. Mostra plano × feito, evolução de acertos por disciplina, redações, streak, XP da semana, prontidão de cada plano e os expirados (sem culpa). Cansaço ou ansiedade reduzem a carga da semana seguinte em 20% a 30%. Propõe o plano da semana seguinte, redistribuindo o que ficou para trás. Atividade feita fora do Level Up entra na conversa, mas não vira XP. Sem XP; marca o dia ativo; nenhuma operação git.
+
+**`/placar`**: recalcula tudo do histórico (e atualiza o `resumo` se divergir). Mostra nível com barra, título e próximo título, XP total, streak e uso do descanso da semana, planos com % da meta, etapas e bosses, medalhas (as que faltam com progresso) e acertos por disciplina (2 semanas recentes × 2 anteriores). Pedido de comparação com colegas: o Level Up é pessoal; mostra a semana atual × a anterior. Sem XP e sem marcar dia ativo.
+
+---
+
+## 13. Relatório e caderno de erros
+
+### 13.1 `/relatorio`
+
+Regra em `skills/relatorio/SKILL.md` e `references/classificacao.md` (cenários A a D). Diagnóstico por disciplina, salvo em `estudos/relatorios/`. Não dá XP nem marca dia ativo.
+
+- **Acerto da disciplina:** linhas de `acertos` com `origem` `sessao`, `cartoes` ou `boss`, mais as linhas sem `origem`.
+- **Por conteúdo:** só linhas com `origem` `sessao`, `cartoes` ou `boss`. Linhas sem `origem` ficam de fora porque podem misturar assuntos.
+- Simulado (sem disciplina) aparece à parte; a questão parecida do `/erros` não entra (o aluno já viu a dica).
+- **Amostra mínima de 6 questões** por conteúdo. **Forte ≥ 75%, fraco < 50%**, comparados com inteiros, sem arredondar.
+- **Tendência** por teste (linhas de mesmo `sessao` somadas), com pelo menos 2 testes: metades por data; empate de data pela ordem em que o teste aparece em `acertos`; diferença de 10 pontos ou mais é subindo ou caindo.
+- **Até 3 ações por disciplina**, cada uma com o dado que a motivou e um comando pronto: conteúdo fraco, causa predominante (2 ou mais itens e sem empate), 1ª tentativa abaixo de 60%, erros abertos, tendência caindo. Sem condição, nenhuma ação inventada.
+- A causa é sempre "causa provável registrada", nunca fato.
+- Ponto forte e fraco é **por conteúdo**; proficiência é **por disciplina**, com regra própria (80% / 40%). Uma não muda a outra.
+
+### 13.2 `/erros`
+
+Regra em `skills/erros/SKILL.md`.
+
+- Lista os itens abertos (filtro por disciplina ou conteúdo) e explica os escolhidos: **por que a resposta está errada** (a partir da causa provável registrada) e **uma dica**. Resolução completa só se o aluno pedir.
+- Dados: o próprio item; se faltar algo, a aula do mesmo dia e conteúdo, só se for claramente a mesma questão. Se ainda faltar, **não reconstrói**: diz que não tem o texto e oferece uma questão nova.
+- Se a resolução não bate com a resposta gravada, mostra as duas e pede para conferir no material de origem. Nunca altera o caderno.
+- **Questão parecida**, nova e rotulada, uma tentativa sem dica. Acertou: `erro_resolver` (XP de 1ª tentativa da dificuldade original, uma vez) e banner de erro resolvido. Errou: o item segue aberto, sem erro novo.
+- Marca o dia ativo **só se o aluno tentou ao menos uma questão parecida**.
+
+### 13.3 Caderno de erros
+
+Cada item (`E-AAAA-MM-DD-NN`) grava disciplina, data, conteúdo, dificuldade, questão completa, alternativas, resposta do aluno, resposta certa, causa provável, resolução, fonte e status. Itens anteriores à 0.3 sem esses campos continuam válidos. Os assuntos com mais erros abertos ganham mais espaço no plano seguinte.
+
+---
+
+## 14. Comemoração
+
+Regra em `shared/comemoracao.md`. O chat é de texto, então a "animação" é um **banner fixo de texto e emoji**, copiado exatamente do arquivo, com no máximo **6 linhas e 36 colunas**.
+
+- Banner por faixa de acerto (100%, 70–99%, 40–69%, abaixo de 40%) no fim dos exercícios da sessão, do boss e do erro resolvido.
+- Banner único "DIA FEITO!" nos cartões.
+- Extras abaixo do banner: boss derrotado, título novo, medalha, erro resolvido.
+- Só números já calculados. **Não aparece** se o aluno disse estar cansado, ansioso ou triste.
+
+---
+
+## 15. Pedagogia, privacidade e bem-estar
+
+Valem para todas as skills e estão em `shared/motor-sessao.md` e no bloco do `CLAUDE.md`.
 
 **Pedagogia**
 
-- Ensinar, não fazer a lição pelo aluno. Exercício da escola colado no chat: guiar com perguntas e dicas, mostrar um exemplo parecido resolvido, nunca entregar a resposta pronta do exercício dele.
-- Linguagem simples, frases curtas, tom encorajador. Elogiar o processo ("boa estratégia"), não só o acerto.
-- Erro é informação: explicar a causa provável do erro (conta, conceito, interpretação) antes da resolução.
-- Diferenciar prova da escola (conteúdo do bimestre, questões diretas) de ENEM (interpretação, contexto, interdisciplinaridade) e ajustar o estilo das questões ao objetivo.
-- Nunca inventar questão "do ENEM": questão atribuída a uma prova real precisa de ano e fonte; as demais são rotuladas "no estilo ENEM".
+- Ensinar, não fazer a lição: exercício da escola colado no chat é guiado com perguntas, dicas e um exemplo parecido, nunca com a resposta pronta.
+- Linguagem simples, tom encorajador, elogio ao processo. Erro é informação: causa provável antes da resolução.
+- Diferenciar prova da escola de ENEM.
+- Questão "do ENEM" só com ano e fonte; as outras são "no estilo ENEM". Link de vídeo só de busca feita na hora.
+- Nada inventado (P6).
 
-**Privacidade (LGPD)**
-
-Os usuários são em geral menores de idade.
-
-- No ranking, só apelido. Nunca nome completo, escola, cidade, e-mail ou foto.
-- Modo local: os dados ficam só no computador do aluno.
-- Modo nuvem: o servidor guarda só o necessário (perfil de estudo, progresso, materiais), identificado por código de acesso, sem dados pessoais. O aluno pode apagar tudo com `/configurar-level-up apagar`.
-- O README deve recomendar autorização dos responsáveis quando o plugin for usado em grupo ou turma, e explicar quais dados o servidor guarda.
+**Privacidade (LGPD).** Os alunos são, em geral, menores de idade. Não pedir nem guardar nome completo, escola, cidade, e-mail, telefone ou foto. Os dados ficam no computador do aluno, e ele pode apagar tudo com `/configurar-level-up apagar`.
 
 **Bem-estar**
 
-- Não montar planos acima de 4 horas de estudo extra por dia, nem sem nenhum dia livre na semana.
-- Incluir pausas nas sessões longas.
-- No `/checkin`, se o aluno relatar cansaço ou ansiedade, reduzir a carga da semana seguinte e dizer que descanso faz parte do plano.
-- Sinais de sofrimento intenso: acolher, sugerir conversar com um adulto de confiança e indicar o CVV (188), sem continuar a cobrar metas naquele momento.
+- Nenhum plano acima de 4 h de estudo extra por dia nem sem dia livre; pausas nas sessões longas.
+- Cansaço ou ansiedade: acolher, reduzir a carga e dizer que descanso faz parte do plano.
+- **Sinais de sofrimento intenso:** parar, acolher, sugerir conversar com um adulto de confiança e indicar o **CVV (188, 24 h, ou cvv.org.br)**, sem cobrar metas.
 
-## Ordem de implementação e critérios de aceite
+---
 
-Implementar em quatro etapas, testando cada uma antes da seguinte.
+## 16. Verificação
 
-1. **Base**
-   - `plugin.json` (nome `level-up`, versão `0.1.0`), README, `shared/` completo (incluindo `armazenamento.md` no modo local), templates.
-   - `/configurar-level-up`.
-2. **Disciplinas**
-   - `/matematica` primeiro, como referência. Testar o fluxo inteiro antes de replicar.
-   - Depois as demais disciplinas e `/redacao` (com `references/competencias.md`).
-3. **Planejamento e rotina**
-   - `/planejamento` (5 modos), `/cartoes`, `/checkin`, exportações Anki e `.ics` por template.
-   - `/placar` local.
-4. **Nuvem (fase 2)**
-   - `servidor-mcp/` com as ferramentas `levelup_*`, cálculo de XP e streak, turmas e página de placar.
-   - Modo nuvem em `armazenamento.md`, `.mcp.json`, `/configurar-level-up nuvem` e `/configurar-level-up apagar`.
-   - Teste no app do Claude pelo celular.
+**Automáticas**, antes de cada release:
 
-**Critérios de aceite**
+- `claude plugin validate .`
+- `node --test manutencao/*.test.mjs`: curva de níveis, cenários de `pontuacao.md`, de `tempo-necessario.md` e de `classificacao.md`, exemplos de `formato-arquivos.md`, tamanho dos banners e lista de comandos do bloco do `CLAUDE.md`.
+- Nenhum resto da nuvem fora das specs: `grep -rniE "cloudflare|wrangler|levelup_|servidor_url|codigo_acesso|ranking|turma|fase 2" --exclude='SPEC*.md' --exclude-dir=.git .` não devolve nada. No zsh, o padrão do `--exclude` precisa de aspas.
 
-- [ ] O plugin passa em `claude plugin validate`, e todo `SKILL.md` tem `name` e `description` com frases de disparo em português.
-- [ ] Nada no plugin exige Python ou outro programa instalado; tudo funciona num computador Windows sem Python.
-- [ ] `/configurar-level-up` numa pasta vazia cria `perfil.md`, `progresso.json`, `caderno-de-erros.md`, `revisoes.json` e os blocos em `CLAUDE.md`, `AGENTS.md` e `.github/copilot-instructions.md`.
-- [ ] Rodar `/configurar-level-up` de novo não apaga o progresso nem o conteúdo existente nos arquivos de instrução.
-- [ ] `/matematica Adição, Subtração, Números Naturais, Mínimo Múltiplo Comum 1 hora` mostra um roteiro de cerca de 60 minutos, trata os assuntos como revisão de base, corrige exercícios um por vez, salva a aula e soma XP.
-- [ ] `/matematica` sem argumentos pergunta assuntos e duração.
-- [ ] Qualquer skill de disciplina sem perfil orienta a rodar `/configurar-level-up`.
-- [ ] `/planejamento intensivo quimica 5 estequiometria, balanceamento` gera 5 dias com simulado no penúltimo e revisão leve no último.
-- [ ] `/cartoes` usa a fila de revisão vencida e não dá XP duas vezes no mesmo dia.
-- [ ] XP, streak (com o dia de descanso), multiplicador e limite diário do ranking batem com `pontuacao.md` em 3 cenários de exemplo escritos no próprio arquivo.
-- [ ] Fase 2: perfil e progresso criados no computador aparecem no celular pelo mesmo código de acesso.
-- [ ] Fase 2: o placar não expõe nenhum dado além dos listados na seção de ranking, e `/configurar-level-up apagar` remove tudo do aluno.
-- [ ] O README explica instalação, os comandos, a tarefa agendada dos cartões, como conectar o servidor no celular e a nota sobre privacidade.
+**Manual**, por plataforma (pendentes marcados com ☐):
+
+- ☐ Claude Code: setup com classe, sessão, placar, plano de prova e um mini-boss vencido.
+- ☐ VS Code + Copilot Free, só pelo tutorial, anotando as requisições gastas.
+- ☐ Migração de uma pasta `estudos/` da 0.1.2.
+- ☐ Tablet (Codespaces): setup, sessão e placar.
+- ☑ Celular Android (Codespaces): funciona, mas é cansativo.
+- ☐ Vídeos: links reais no Claude Code; anotar se o Copilot buscou ou caiu no link de pesquisa; reaproveitamento na segunda sessão do mesmo conteúdo.
+- ☐ Tempo calculado: conta mostrada, mínimo de 1 h, aviso de teto, soma com outro plano ativo.
+- ☐ Relatório, `/erros` e banners (verificação da 0.3).
+- ☑ `acertos` por conteúdo, boss no relatório, banner dos cartões, streak do `/erros` e proficiência adaptativa (os 6 itens da 0.3.1, numa pasta de teste).
+- ☐ Linhas antigas fora da proficiência adaptativa e tendência com três testes no mesmo dia (verificação da 0.3.2).
+
+---
+
+## 17. Questões em aberto e pendências
+
+1. **Espelhar as skills em `.github/skills/`** para o Copilot. Ainda não se sabe como o Copilot achou as skills na raiz (`skills/`) antes do setup gerar `AGENTS.md`. Só um teste manual responde. Se for preciso espelhar, tem de ser cópia gerada por script de manutenção, porque symlinks se perdem no ZIP do Windows.
+2. **Cota do Copilot Free:** medir as requisições de uma sessão de 30 min e publicar no tutorial uma estimativa de sessões por mês; confirmar no site oficial a cota e as regras do Student Pack.
+3. **Data da checagem dos planos** no README, ainda "a confirmar antes do release".
+4. **Atualizar no Codespaces:** o repositório criado pelo template não recebe atualizações; a seção do tutorial ainda não foi testada, nem a recuperação do progresso depois de recriar o Codespace.
+5. **Separar a pasta de dados da pasta do plugin**, para a atualização por ZIP não exigir copiar `estudos/`.
+
+---
+
+## 18. Histórico de versões
+
+| Versão | Data | O que mudou | Spec original |
+| --- | --- | --- | --- |
+| 0.1 | 04/12/2026 | Plugin inicial: setup, disciplinas, redação, planejamento, cartões, check-in, placar; nuvem (servidor MCP) como fase 2 | [SPEC-0.1](historico/SPEC-0.1.md) |
+| 0.2 | 05/12/2026 | 100% local (nuvem removida); XP por dificuldade; curva de níveis; classes; planos com objetivo, metas e bosses; tutorial VS Code + Copilot; Codespaces | [SPEC-0.2](historico/SPEC-0.2.md) |
+| 0.2.1 | 05/12/2026 | Aulas em vídeo no fim da sessão | [SPEC-0.2.1](historico/SPEC-0.2.1.md) |
+| 0.2.2 | 05/12/2026 | Tempo diário calculado pelo conteúdo | [SPEC-0.2.2](historico/SPEC-0.2.2.md) |
+| 0.3.0 | 06/12/2026 | `/relatorio`, `/erros`, regra "nada inventado", banners de comemoração | [SPEC-0.3](historico/SPEC-0.3.md) |
+| 0.3.1 | 06/12/2026 | `acertos` por conteúdo com `origem` e `sessao`; boss grava acertos; banner dos cartões; streak do `/erros` | [SPEC-0.3.1](historico/SPEC-0.3.1.md) |
+| 0.3.2 | 06/12/2026 | Linhas sem `origem` fora da proficiência adaptativa; empate de data na tendência | [SPEC-0.3.2](historico/SPEC-0.3.2.md) |
+| 0.3.3 | 06/12/2026 | Bloco do `CLAUDE.md` lista `/relatorio` e `/erros` e é atualizado quando difere do modelo | — (só commit) |
+
+As specs do histórico descrevem o que mudou em cada versão e não são atualizadas. Para saber como o Level Up funciona hoje, vale esta spec.
