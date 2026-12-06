@@ -22,16 +22,16 @@ Seus dados ficam na pasta `estudos/`, dentro da pasta do Level Up, só no seu co
 
 ## A cota do Copilot Free
 
-O Copilot Free tem um **limite mensal** de mensagens de chat e de agente. Numa sessão de estudo, cada resposta sua ao exercício gasta uma mensagem.
+O Copilot Free tem uma **cota mensal de créditos de IA**, que volta no dia 1º de cada mês. Cada mensagem de chat ou de agente gasta créditos, então numa sessão de estudo cada resposta sua ao exercício gasta um pouco da cota. No Copilot Free o modelo é escolhido automaticamente e o modo Agente tem limites.
 
 - **Para economizar:** durante a sessão, diga "manda as questões de uma vez". O Level Up passa a mandar 3 questões por mensagem e corrige as três juntas.
-- **Estimativa:** uma sessão típica de 30 minutos consome cerca de **(a medir)** mensagens, o que dá para cerca de **(a medir)** sessões por mês.
+- **Quanto rende a cota:** o GitHub não publica o tamanho da cota do Copilot Free, e ainda não medimos quanto uma sessão gasta. Acompanhe o seu uso em **github.com → Settings → Copilot** (ou no ícone do Copilot no VS Code) depois das primeiras sessões.
 - Os `/cartoes` (cartões do dia) gastam poucas mensagens e mantêm o seu streak.
 - Confira a cota atual na [página de planos do Copilot](https://github.com/features/copilot/plans).
 
-### Estudante? Use o Student Pack
+### Estudante? Use o Copilot Student
 
-Estudantes verificados pelo **GitHub Education** (Student Developer Pack) recebem o **Copilot Pro sem custo**, com uma cota bem maior. Alunos do ensino médio podem pedir com um comprovante escolar em [education.github.com](https://education.github.com/). Confira as regras atuais no site.
+Estudantes verificados pelo **GitHub Education** recebem o plano **Copilot Student**, sem custo, com uma cota de créditos própria (o modelo também é escolhido automaticamente). Vale para alunos do **ensino médio com 13 anos ou mais**: peça em [education.github.com](https://education.github.com/) com o e-mail da escola ou um comprovante de matrícula com data. A aprovação pode levar alguns dias e é revista todo mês. Se, depois de aprovado, aparecerem só opções pagas, **não compre nada**: espere a liberação ou peça ajuda ao suporte do GitHub. Regras conferidas em 06/12/2026.
 
 ## Atualizar para uma versão nova
 
@@ -49,11 +49,11 @@ Depois de conferir que está tudo certo (`meu placar`), você pode apagar a past
 **O Copilot não acha as skills** (ele responde de forma genérica, sem entrevista nem roteiro):
 - Confira se o chat está no modo **Agente**, e não em "Ask" ou "Edit".
 - Confira se a pasta aberta é a do Level Up (passo 5).
-- Peça de forma explícita: "leia o arquivo `skills/configurar-level-up/SKILL.md` e siga as instruções". Depois do setup, os arquivos `AGENTS.md` e `.github/copilot-instructions.md` passam a apontar o caminho para o agente.
+- Peça de forma explícita: "leia o arquivo `skills/configurar-level-up/SKILL.md` e siga as instruções". Os arquivos `AGENTS.md` e `.github/copilot-instructions.md` da pasta do Level Up já dizem ao agente onde ficam as skills; o Copilot Free não carrega skills sozinho, então é por esses arquivos que ele as encontra.
 
 **Acabou a cota do Copilot Free:**
 - A cota volta no mês seguinte. Até lá, os seus dados continuam salvos na pasta `estudos/`.
-- Veja o Student Pack (acima).
+- Veja o Copilot Student (acima).
 
 **Abri a pasta errada** (por exemplo, a pasta acima da descompactada, ou a pasta `Downloads`):
 - Feche a pasta (**Arquivo → Fechar pasta**) e abra a pasta que tem o `README.md` do Level Up dentro.

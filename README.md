@@ -12,12 +12,12 @@
 
 | Plataforma | Conta exigida | Como o Level Up entra | Testado |
 | --- | --- | --- | --- |
-| Claude Code (terminal) / app Claude (Cowork) | **Plano pago do Claude** (Pro, Max, Team ou Enterprise). A conta gratuita não permite instalar plugins. | Marketplace de plugins | Sim |
-| Codex (OpenAI) | **Plano pago do ChatGPT.** A conta gratuita não permitiu a instalação. | `AGENTS.md` + skills | Sim |
-| VS Code + GitHub Copilot | **Conta gratuita** (Copilot Free) | Abrir a pasta do Level Up no VS Code e usar o chat em modo Agente ([tutorial](docs/instalacao-vscode-copilot.md)) | Sim, com Copilot Free |
+| Claude Code (terminal) / app Claude (Cowork) | **Plano pago do Claude** (Pro, Max, Ultra, Team ou Enterprise). A conta gratuita não inclui o Claude Code nem o Cowork. | Marketplace de plugins | Sim |
+| Codex (OpenAI) | Testado com **plano pago do ChatGPT**; no teste, a conta gratuita não permitiu a instalação. Hoje a OpenAI diz que o Codex local (app, CLI e extensão) vem também no plano gratuito, com limites menores | `AGENTS.md` + skills | Sim, com plano pago. Plano gratuito: não testado de novo |
+| VS Code + GitHub Copilot | **Conta gratuita** (Copilot Free: cota mensal de créditos, modo Agente limitado, só seleção automática de modelo) | Abrir a pasta do Level Up no VS Code e usar o chat em modo Agente ([tutorial](docs/instalacao-vscode-copilot.md)) | Sim, com Copilot Free |
 | Navegador: computador, tablet ou celular | **Conta gratuita** do GitHub (Copilot Free e cota de Codespaces) | GitHub Codespaces, sem instalar nada ([tutorial](docs/codespaces.md)) | Celular Android: funciona, mas é cansativo. Computador e tablet: **em teste** |
 
-Planos verificados em: **(a confirmar antes do release)**. As ofertas mudam; confira no site de cada empresa.
+Planos verificados em: **06/12/2026**, nos sites da Anthropic, da OpenAI e do GitHub. As ofertas mudam; confira no site de cada empresa.
 
 **Sem instalar nada:** o GitHub Codespaces abre o VS Code no navegador, com a conta gratuita. Serve para o computador da escola, um Chromebook, um tablet ou o celular (neste, a sessão completa é cansativa: use para os cartões do dia, o placar e sessões curtas). Os dados ficam no seu repositório privado do GitHub, e não no aparelho, e é preciso fazer commit para salvar. Se você pode instalar o VS Code, prefira a instalação: os dados ficam no seu computador. Veja [docs/codespaces.md](docs/codespaces.md).
 
@@ -53,7 +53,7 @@ Os comandos podem aparecer com o prefixo do plugin, como `/level-up:matematica`.
 
 ## Instalação no Codex
 
-Exige plano pago do ChatGPT: a conta gratuita não permitiu a instalação. Baixe o Level Up (**Code → Download ZIP** no GitHub), descompacte, abra a pasta no Codex e peça "configurar o Level Up". O `AGENTS.md` criado no setup aponta para o perfil e para as skills.
+Testado com plano pago do ChatGPT. Segundo a OpenAI, o Codex local também vem no plano gratuito, com limites menores, mas isso ainda não foi testado com o Level Up. Baixe o Level Up (**Code → Download ZIP** no GitHub), descompacte, abra a pasta no Codex e peça "configurar o Level Up". O `AGENTS.md` da pasta diz ao agente onde ficam as skills; depois do setup, ele também aponta para o perfil.
 
 ## Atualizar
 
@@ -253,6 +253,7 @@ O Level Up não monta planos com mais de 4 horas de estudo extra por dia nem sem
 .claude-plugin/plugin.json   # manifesto (nome level-up)
 .claude-plugin/marketplace.json
 CONTEXT.md                   # glossário do domínio
+AGENTS.md                    # mapa das skills para Codex e Copilot (igual a .github/copilot-instructions.md)
 shared/                      # motor comum, camada de dados, pontuação, fontes, formatos e templates
 skills/<comando>/SKILL.md    # uma skill por comando
 docs/                        # tutoriais (VS Code + Copilot, Codespaces no navegador)

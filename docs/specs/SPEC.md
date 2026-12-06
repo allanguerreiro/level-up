@@ -1,6 +1,6 @@
 # Level Up: especificação da versão atual
 
-> Versão: **0.3.3**. Consolidada em 06/12/2026 a partir das specs 0.1 a 0.3.2, que ficam em [`historico/`](historico/).
+> Versão: **0.3.4**. Consolidada em 06/12/2026 a partir das specs 0.1 a 0.3.2, que ficam em [`historico/`](historico/).
 > Vocabulário: os termos de domínio (Nível, Dificuldade, Proficiência, Plano, Etapa, Boss, Teste etc.) seguem o [`CONTEXT.md`](../../CONTEXT.md).
 
 ## Como usar este documento
@@ -52,12 +52,13 @@ O Level Up é um plugin de skills que acompanha alunos do 1º ao 3º ano do ensi
 | Plataforma | Conta exigida | Como o Level Up entra | Estado |
 | --- | --- | --- | --- |
 | Claude Code / app Claude (Cowork) | Plano pago do Claude. A conta gratuita não instala plugins. | Marketplace de plugins | Testado |
-| Codex (OpenAI) | Plano pago do ChatGPT | `AGENTS.md` + skills | Testado |
-| VS Code + GitHub Copilot | Conta gratuita (Copilot Free) | Pasta do Level Up (ZIP) aberta no VS Code, chat em modo Agente | Testado com Copilot Free |
+| Codex (OpenAI) | Testado com plano pago. Segundo a OpenAI, o Codex local vem também no plano gratuito, com limites menores | `AGENTS.md` + skills | Testado com plano pago; Free não testado de novo |
+| VS Code + GitHub Copilot | Conta gratuita (Copilot Free: cota mensal de créditos, agente limitado, modelo automático) | Pasta do Level Up (ZIP) aberta no VS Code, chat em modo Agente | Testado com Copilot Free |
 | Navegador (computador, tablet, celular) | Conta gratuita do GitHub | GitHub Codespaces, modo experimental | Celular Android: funciona, mas é cansativo. Computador e tablet: em teste |
 
-- O README abre com o aviso "Sem plano pago? Use o VS Code com o GitHub Copilot gratuito", com link para `docs/instalacao-vscode-copilot.md`, e mostra a data da última checagem dos planos.
-- **Copilot Free** tem cota mensal de requisições, e cada resposta do aluno gasta uma. Por isso o motor permite **exercícios agrupados** de 3 em 3 (§6). O tutorial indica o GitHub Student Developer Pack, que dá o Copilot Pro a estudante verificado.
+- O README abre com o aviso "Sem plano pago? Use o VS Code com o GitHub Copilot gratuito", com link para `docs/instalacao-vscode-copilot.md`, e mostra a data da última checagem dos planos (06/12/2026).
+- **Copilot Free** tem uma cota mensal de créditos de IA (o GitHub não publica o tamanho), e cada resposta do aluno gasta parte dela. Por isso o motor permite **exercícios agrupados** de 3 em 3 (§6). O tutorial indica o plano **Copilot Student**, gratuito para estudante verificado pelo GitHub Education, inclusive do ensino médio a partir de 13 anos.
+- **Como o Copilot e o Codex acham as skills.** O VS Code só carrega skills de pastas como `.github/skills/`, e o Copilot Free nem carrega skills no IDE. Por isso a pasta do plugin traz um `AGENTS.md` (igual ao `.github/copilot-instructions.md`) que mapeia cada pedido para o `skills/<nome>/SKILL.md`. O agente lê esse arquivo e abre a skill. Não há espelho das skills em `.github/skills/`: ele não ajudaria no Copilot Free e criaria uma segunda cópia para manter.
 - **Codespaces** (`docs/codespaces.md`): os dados ficam no repositório privado do aluno, e não no aparelho, o que é uma exceção consciente ao P1 escolhida pelo aluno. Codespaces parados são apagados, então o tutorial ensina o commit. **Nenhuma skill executa git.** No celular, serve para `/cartoes`, `/placar` e sessões curtas.
 - **Atualização sem perder o progresso** (instalação por ZIP): baixar a versão nova, copiar a pasta `estudos/` da antiga e rodar "configurar o Level Up", que faz as migrações. `estudos/` está no `.gitignore` do repositório.
 
@@ -88,6 +89,8 @@ Nomes de skills e pastas ficam sem acento e em minúsculas. Toda skill tem `name
 ```
 .claude-plugin/plugin.json, marketplace.json
 CONTEXT.md                 # glossário do domínio
+AGENTS.md                  # mapa das skills para Codex e Copilot
+.github/copilot-instructions.md  # cópia do AGENTS.md
 shared/
   motor-sessao.md          # fluxo comum das disciplinas, pedagogia, privacidade, bem-estar
   armazenamento.md         # camada de dados: operações, modo local e avulso
@@ -474,13 +477,14 @@ Valem para todas as skills e estão em `shared/motor-sessao.md` e no bloco do `C
 **Automáticas**, antes de cada release:
 
 - `claude plugin validate .`
-- `node --test manutencao/*.test.mjs`: curva de níveis, cenários de `pontuacao.md`, de `tempo-necessario.md` e de `classificacao.md`, exemplos de `formato-arquivos.md`, tamanho dos banners e lista de comandos do bloco do `CLAUDE.md`.
+- `node --test manutencao/*.test.mjs`: curva de níveis, cenários de `pontuacao.md`, de `tempo-necessario.md` e de `classificacao.md`, exemplos de `formato-arquivos.md`, tamanho dos banners, lista de comandos do bloco do `CLAUDE.md` e o `AGENTS.md` (todas as skills, igual ao `copilot-instructions.md`).
 - Nenhum resto da nuvem fora das specs: `grep -rniE "cloudflare|wrangler|levelup_|servidor_url|codigo_acesso|ranking|turma|fase 2" --exclude='SPEC*.md' --exclude-dir=.git .` não devolve nada. No zsh, o padrão do `--exclude` precisa de aspas.
 
 **Manual**, por plataforma (pendentes marcados com ☐):
 
 - ☐ Claude Code: setup com classe, sessão, placar, plano de prova e um mini-boss vencido.
-- ☐ VS Code + Copilot Free, só pelo tutorial, anotando as requisições gastas.
+- ☐ VS Code + Copilot Free, só pelo tutorial, anotando os créditos gastos numa sessão de 30 min (para o tutorial dizer quanto a cota rende).
+- ☐ Codex no plano gratuito do ChatGPT: instalar pelo ZIP e rodar o setup.
 - ☐ Migração de uma pasta `estudos/` da 0.1.2.
 - ☐ Tablet (Codespaces): setup, sessão e placar.
 - ☑ Celular Android (Codespaces): funciona, mas é cansativo.
@@ -494,11 +498,15 @@ Valem para todas as skills e estão em `shared/motor-sessao.md` e no bloco do `C
 
 ## 17. Questões em aberto e pendências
 
-1. **Espelhar as skills em `.github/skills/`** para o Copilot. Ainda não se sabe como o Copilot achou as skills na raiz (`skills/`) antes do setup gerar `AGENTS.md`. Só um teste manual responde. Se for preciso espelhar, tem de ser cópia gerada por script de manutenção, porque symlinks se perdem no ZIP do Windows.
-2. **Cota do Copilot Free:** medir as requisições de uma sessão de 30 min e publicar no tutorial uma estimativa de sessões por mês; confirmar no site oficial a cota e as regras do Student Pack.
-3. **Data da checagem dos planos** no README, ainda "a confirmar antes do release".
-4. **Atualizar no Codespaces:** o repositório criado pelo template não recebe atualizações; a seção do tutorial ainda não foi testada, nem a recuperação do progresso depois de recriar o Codespace.
-5. **Separar a pasta de dados da pasta do plugin**, para a atualização por ZIP não exigir copiar `estudos/`.
+1. **Separar a pasta de dados da pasta do plugin**, para a atualização por ZIP não exigir copiar `estudos/`. É mudança de desenho e pede uma spec própria.
+2. **Atualizar no Codespaces:** o passo a passo de `docs/codespaces.md` ainda não foi testado, nem a recuperação do progresso depois de recriar o Codespace.
+3. Os testes manuais pendentes da §16.
+
+Resolvidas na 0.3.4 (06/12/2026):
+
+- **Espelhar as skills em `.github/skills/`:** não espelhar. O VS Code não lê `skills/` na raiz, e o Copilot Free não carrega skills no IDE; o `AGENTS.md` da pasta do plugin passa a mapear os pedidos para as skills (§2).
+- **Cota do Copilot Free e Student Pack:** conferidas nos sites oficiais. A cota virou créditos de IA, sem tamanho publicado; o estudante recebe o plano Copilot Student. Só falta medir o gasto de uma sessão (§16).
+- **Data da checagem dos planos** no README: 06/12/2026.
 
 ---
 
@@ -514,5 +522,6 @@ Valem para todas as skills e estão em `shared/motor-sessao.md` e no bloco do `C
 | 0.3.1 | 06/12/2026 | `acertos` por conteúdo com `origem` e `sessao`; boss grava acertos; banner dos cartões; streak do `/erros` | [SPEC-0.3.1](historico/SPEC-0.3.1.md) |
 | 0.3.2 | 06/12/2026 | Linhas sem `origem` fora da proficiência adaptativa; empate de data na tendência | [SPEC-0.3.2](historico/SPEC-0.3.2.md) |
 | 0.3.3 | 06/12/2026 | Bloco do `CLAUDE.md` lista `/relatorio` e `/erros` e é atualizado quando difere do modelo | — (só commit) |
+| 0.3.4 | 06/12/2026 | `AGENTS.md` e `.github/copilot-instructions.md` na pasta do plugin mapeiam os pedidos para as skills; planos das plataformas conferidos; Copilot Free em créditos e Copilot Student nos tutoriais | Esta spec |
 
 As specs do histórico descrevem o que mudou em cada versão e não são atualizadas. Para saber como o Level Up funciona hoje, vale esta spec.

@@ -14,8 +14,8 @@ O **GitHub Codespaces** é o VS Code rodando num computador do GitHub e aberto n
 
 - **Os seus dados não ficam no aparelho.** Ficam no Codespace, que é um computador do GitHub. O Level Up em si continua sem enviar nada para fora: é você quem escolhe guardar os dados no seu próprio GitHub.
 - **Codespaces parados são apagados** depois de um tempo sem uso. Para não perder o progresso, você precisa **salvar (fazer commit)** da pasta `estudos/` no seu repositório privado, como explicado abaixo. O Level Up não faz isso sozinho.
-- **Custo:** a conta gratuita do GitHub tem uma cota mensal gratuita de Codespaces, contada em horas de uso (confira o valor atual na [página de cobrança do Codespaces](https://docs.github.com/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces)). Para quem estuda cerca de 1 hora por dia, costuma bastar. O Student Pack aumenta a cota.
-- **Agente:** é o mesmo Copilot Free do [tutorial do VS Code](instalacao-vscode-copilot.md), com o mesmo limite de mensagens.
+- **Custo:** a conta gratuita do GitHub tem uma cota mensal gratuita de Codespaces, contada em horas de uso (confira o valor atual na [página de cobrança do Codespaces](https://docs.github.com/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces)). Em 06/12/2026 eram 120 horas-núcleo por mês (cerca de 60 horas numa máquina de 2 núcleos) e 15 GB de armazenamento. Para quem estuda cerca de 1 hora por dia, costuma bastar.
+- **Agente:** é o mesmo Copilot Free do [tutorial do VS Code](instalacao-vscode-copilot.md), com a mesma cota mensal de créditos.
 - **Precisa de internet** o tempo todo.
 
 ## Passo a passo
