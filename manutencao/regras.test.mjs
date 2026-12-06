@@ -430,3 +430,16 @@ test('banners de comemoração cabem em 6 linhas e 36 colunas', () => {
     for (const l of linhas) assert.ok(largura(l) <= 36, `linha larga demais (${largura(l)}): ${l}`);
   }
 });
+
+// ---- Bloco do CLAUDE.md (shared/templates/bloco-claude-md.md, 0.3.3) ----
+
+test('bloco do CLAUDE.md lista todos os comandos do plugin', async () => {
+  const { readdirSync } = await import('node:fs');
+  const bloco = readFileSync(fileURLToPath(new URL('shared/templates/bloco-claude-md.md', raiz)), 'utf8');
+  const linha = bloco.split('\n').find((l) => l.startsWith('- Comandos:'));
+  assert.ok(linha, 'linha de comandos não encontrada');
+  const skills = readdirSync(fileURLToPath(new URL('skills/', raiz)), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name);
+  for (const nome of skills) contem(linha, `\`/${nome}\``);
+});

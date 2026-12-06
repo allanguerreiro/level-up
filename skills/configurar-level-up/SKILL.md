@@ -49,7 +49,7 @@ Se o Claude mostrar erro de conexão do servidor `level-up` (`levelup.invalid` o
 3. Pergunte só o que ele escolheu, mostre o antes e depois e peça confirmação.
 4. Grave com `perfil_salvar`, preservando todos os outros campos. **Nunca recrie `progresso.json`, `revisoes.json` nem `caderno-de-erros.md`** se já existirem: o progresso não pode ser apagado.
 5. Mudança de proficiência não altera as metas dos planos já criados (elas ficam congeladas).
-6. Confira os blocos dos arquivos de instrução (passo 6.6 do setup) e corrija só se estiverem faltando.
+6. Confira os blocos dos arquivos de instrução (passo 6.6 do setup): se faltarem, acrescente; se o trecho entre os marcadores for diferente do `templates/bloco-claude-md.md` atual (por exemplo, de uma versão anterior, sem os comandos novos), substitua só esse trecho.
 
 ## Trocar a classe
 
@@ -176,7 +176,7 @@ Pela camada de dados (`armazenamento.md`):
 
 ## /configurar-level-up apagar
 
-1. Explique **exatamente** o que será apagado: a pasta `estudos/` inteira (perfil, progresso e XP, medalhas, fila de revisão, caderno de erros, aulas, planos e cartões). Não tem volta. Os arquivos `CLAUDE.md`, `AGENTS.md` e `.github/copilot-instructions.md` ficam, mas perdem o bloco do Level Up.
+1. Explique **exatamente** o que será apagado: a pasta `estudos/` inteira (perfil, progresso e XP, medalhas, fila de revisão, caderno de erros, aulas, planos, cartões e relatórios). Não tem volta. Os arquivos `CLAUDE.md`, `AGENTS.md` e `.github/copilot-instructions.md` ficam, mas perdem o bloco do Level Up.
 2. Sugira, antes, fazer uma cópia da pasta `estudos/` se ele quiser guardar algo.
 3. Peça uma confirmação explícita: o aluno precisa escrever **APAGAR**. Se ele for menor de idade e estiver em dúvida, sugira conversar com um responsável antes.
 4. Só depois disso faça `dados_apagar` (`armazenamento.md`) e confirme o que foi apagado.
