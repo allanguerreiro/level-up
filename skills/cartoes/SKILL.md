@@ -18,6 +18,7 @@ Arquivos de apoio (a pasta `shared/` fica na raiz do plugin, dois níveis acima 
 - `${CLAUDE_PLUGIN_ROOT}/shared/formato-arquivos.md`: formato de `revisoes.json` e do cartão do dia.
 - `${CLAUDE_PLUGIN_ROOT}/shared/pontuacao.md`: XP por questão, erro resolvido e streak.
 - `${CLAUDE_PLUGIN_ROOT}/shared/templates/anki.csv`: modelo da exportação.
+- `${CLAUDE_PLUGIN_ROOT}/shared/comemoracao.md`: banner do fim da questão do dia.
 
 ## 1. Modo e perfil
 
@@ -66,14 +67,14 @@ Se houver mais de 5 vencidos, use os 5 mais atrasados e diga quantos ficaram par
 
 ## 5. Questão e redação
 
-- Mostre a questão com o rótulo `[ENEM]` e espere a resposta. Corrija como no motor de sessão: certo na 1ª → explique em uma frase por quê; errado → causa provável e uma dica para a 2ª tentativa; errado de novo → resolução curta e `erro_registrar` (com dificuldade e conteúdo).
+- Mostre a questão com o rótulo `[ENEM]` e espere a resposta. Corrija como no motor de sessão: certo na 1ª → explique em uma frase por quê; errado → causa provável e uma dica para a 2ª tentativa; errado de novo → resolução curta e `erro_registrar` com os mesmos campos do motor de sessão (enunciado completo, alternativas, dificuldade, conteúdo, resposta do aluno, resposta certa, causa provável, resolução e fonte).
 - Mostre o item de redação (tema da semana, repertório ou dica). Não precisa de resposta.
 
 ## 6. Encerrar e registrar
 
 1. Salve o cartão com `material_salvar` em `cartoes/AAAA-MM-DD.md`: flashcards com o resultado, questão com resposta e correção, item de redação e frase de incentivo.
 2. `atividade_registrar`: a data de hoje entra em `dias_ativos` (os flashcards contam para o streak, sem XP). Se a questão foi acertada, registre uma linha `questao` com `dificuldade: enem`, a `tentativa` e o `conteudo`; errada nas duas, só a linha em `acertos`.
-3. Mostre XP ganho (se houver), streak atualizado, nível e título, avanço nos planos e medalhas novas (`pontuacao.md`), e quantos cartões vencem amanhã.
+3. Mostre o banner de `comemoracao.md` pela questão do dia (1 de 1 ou 0 de 1; flashcards não entram na conta) e, abaixo, o XP ganho (se houver), streak atualizado, nível e título, avanço nos planos e medalhas novas (`pontuacao.md`), e quantos cartões vencem amanhã.
 
 Rodar de novo no mesmo dia mostra o cartão já feito, sem XP extra (passo 2).
 

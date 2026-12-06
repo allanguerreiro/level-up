@@ -24,7 +24,8 @@ Regras gerais:
     ├── revisoes.json
     ├── aulas/AAAA-MM-DD-disciplina-assunto.md
     ├── planos/
-    └── cartoes/AAAA-MM-DD.md
+    ├── cartoes/AAAA-MM-DD.md
+    └── relatorios/relatorio-AAAA-MM-DD.md
 ```
 
 ## `estudos/perfil.md`
@@ -132,14 +133,22 @@ Markdown, um item por questão errada (errou duas vezes na sessão, ou errou no 
 - Conteúdo: matematica/minimo-multiplo-comum
 - Dificuldade: basico
 - Questão: Qual é o MMC de 12 e 18?
+- Alternativas: a) 6 · b) 36 · c) 72 · d) 216
 - Resposta do aluno: 6
 - Resposta certa: 36
 - Causa provável: conceito (confundiu MMC com MDC)
+- Resolução: 12 = 2² × 3 e 18 = 2 × 3². O MMC usa cada fator com o maior expoente: 2² × 3² = 36.
+- Fonte: criada na sessão
 - Status: aberto
 ```
 
 - Identificador: `E-<data>-<número de 2 dígitos do dia>`.
+- `Questão`: o enunciado **completo**, como foi mostrado ao aluno, incluindo o texto-base, a tabela ou a descrição da figura. Várias linhas: recue as linhas seguintes com dois espaços.
+- `Alternativas`: só em múltipla escolha, todas, na ordem mostrada. Sem a linha: questão aberta.
 - `Causa provável`: `conta`, `conceito`, `interpretação` ou `atenção`, com uma frase.
+- `Resolução`: a resolução comentada que o aluno viu na hora (resumida, mas com os passos).
+- `Fonte`: `ENEM <ano>, dia <n>, questão <n>` (ou outra prova real, com ano), `no estilo ENEM` ou `criada na sessão`.
+- `Alternativas`, `Resolução` e `Fonte` entram a partir da 0.3. Itens antigos sem elas continuam válidos; o `/erros` busca o que faltar na aula do dia e, se não achar, avisa que não tem o dado (`sem-invencao.md`).
 - `Conteúdo` e `Dificuldade`: os da questão original. Itens da 0.1 sem essas linhas: usar o slug do assunto e a proficiência do aluno na disciplina.
 - `Status`: `aberto` ou `resolvido em AAAA-MM-DD`. Ao resolver, mudar só essa linha e registrar `erro_resolvido` com o XP de 1ª tentativa da dificuldade (`pontuacao.md`, §1).
 
@@ -233,6 +242,10 @@ arquivado: false
 - **Apresentação de trabalho:** as etapas são `roteiro`, `material` e `ensaio`, com `tipo: entrega`, `meta_pontos: 6`, `meta_xp: 30` e `avaliacoes: [{ data, pontos, criterios: {…} }]`, sem `boss`. A etapa `final` é a Banca, com `perguntas` (5 a 8). `meta_xp` do plano: 90.
 - **Objetivo `outro`:** as etapas e o boss final são combinados na conversa, mas seguem o mesmo formato.
 - Estados e liberação dos bosses: `pontuacao.md`, §6.3 e §6.4.
+
+## `estudos/relatorios/relatorio-AAAA-MM-DD.md`
+
+Relatório gerado pelo `/relatorio`. Com filtro de disciplina: `relatorio-AAAA-MM-DD-<disciplina>.md`. Markdown, com: período, data de geração, e por disciplina o acerto com a base, a tendência, o acerto na 1ª tentativa, os conteúdos classificados (forte, em desenvolvimento, fraco, dados insuficientes), as causas dos erros e as ações. Nunca é alterado depois de salvo; um relatório novo é um arquivo novo.
 
 ## `estudos/cartoes/AAAA-MM-DD.md`
 

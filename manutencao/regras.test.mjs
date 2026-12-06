@@ -270,3 +270,96 @@ test('Tempo necessário, cenário C: acima do teto', () => {
   contem(texto, `**${m} minutos**`);
   assert.ok(m > 240);
 });
+
+// ---- Relatório (skills/relatorio/references/classificacao.md, 0.3) ----
+
+const classDoc = readFileSync(fileURLToPath(new URL('skills/relatorio/references/classificacao.md', raiz)), 'utf8');
+
+const pct = (certas, total) => Math.floor((certas * 100) / total);
+
+function classifica(certas, total) {
+  if (total < 6) return 'dados insuficientes';
+  if (certas * 100 >= total * 75) return 'forte';
+  if (certas * 100 < total * 50) return 'fraco';
+  return 'em desenvolvimento';
+}
+
+// linhas: [data, certas, total]
+function tendencia(linhas) {
+  const ordenadas = [...linhas].sort((a, b) => a[0].localeCompare(b[0]));
+  const meio = Math.floor(ordenadas.length / 2);
+  const soma = (ls) => ls.reduce(([c, t], [, lc, lt]) => [c + lc, t + lt], [0, 0]);
+  const [ca, ta] = soma(ordenadas.slice(0, meio));
+  const [cr, tr] = soma(ordenadas.slice(meio));
+  const diff = pct(cr, tr) - pct(ca, ta);
+  return { anterior: pct(ca, ta), recente: pct(cr, tr), diff, rotulo: diff >= 10 ? 'subindo ↑' : diff <= -10 ? 'caindo ↓' : 'estável →' };
+}
+
+function cenarioClass(letra) {
+  const inicio = classDoc.indexOf(`### Cenário ${letra}:`);
+  assert.notEqual(inicio, -1, `Cenário ${letra} não encontrado em classificacao.md`);
+  const fim = classDoc.indexOf('\n### ', inicio + 1);
+  return classDoc.slice(inicio, fim === -1 ? undefined : fim);
+}
+
+test('Relatório, cenário A: Química no mês', () => {
+  const texto = cenarioClass('A');
+  const linhas = [
+    ['2026-11-02', 'mol', 2, 6], ['2026-11-03', 'solucoes', 7, 8], ['2026-11-09', 'mol', 2, 4],
+    ['2026-11-16', 'solucoes', 5, 6], ['2026-11-20', 'estequiometria', 3, 5], ['2026-11-23', 'ligacoes', 5, 8],
+  ];
+  for (const [data, conteudo, c, t] of linhas) contem(texto, `| ${data} | quimica/${conteudo} | ${c} | ${t} |`);
+  const por = {};
+  for (const [, conteudo, c, t] of linhas) {
+    por[conteudo] = por[conteudo] || [0, 0];
+    por[conteudo][0] += c;
+    por[conteudo][1] += t;
+  }
+  const nomes = { mol: 'Mol', solucoes: 'Soluções', ligacoes: 'Ligações' };
+  for (const [conteudo, nome] of Object.entries(nomes)) {
+    const [c, t] = por[conteudo];
+    contem(texto, `${nome}: ${c} de ${t} = **${pct(c, t)}%** → **${classifica(c, t)}**`);
+  }
+  assert.equal(classifica(...por.estequiometria), 'dados insuficientes');
+  contem(texto, `Estequiometria: 3 de 5 → **dados insuficientes** (falta ${6 - 5} questão)`);
+  const c = linhas.reduce((s, l) => s + l[2], 0);
+  const t = linhas.reduce((s, l) => s + l[3], 0);
+  contem(texto, `Disciplina: ${c} de ${t} = **${pct(c, t)}%**`);
+  const tend = tendencia(linhas.map(([d, , lc, lt]) => [d, lc, lt]));
+  contem(texto, `11 de 18 = **${tend.anterior}%**`);
+  contem(texto, `13 de 19 = **${tend.recente}%**`);
+  contem(texto, `diferença de ${tend.diff} pontos → **${tend.rotulo}**`);
+  assert.equal(17 + 7, c, 'acertadas no histórico batem com certas em acertos');
+  contem(texto, `**${pct(17, 24)}%** na 1ª`);
+  assert.ok(pct(17, 24) >= 60);
+});
+
+test('Relatório, cenário B: tendência subindo e empate de causas', () => {
+  const texto = cenarioClass('B');
+  const linhas = [['2026-11-04', 3, 10], ['2026-11-11', 4, 10], ['2026-11-18', 8, 10], ['2026-11-25', 9, 10]];
+  const tend = tendencia(linhas);
+  contem(texto, `7 de 20 = **${tend.anterior}%**`);
+  contem(texto, `17 de 20 = **${tend.recente}%**`);
+  contem(texto, `diferença de ${tend.diff} pontos → **${tend.rotulo}**`);
+  assert.equal(13 + 11, linhas.reduce((s, l) => s + l[1], 0), 'acertadas no histórico batem com certas em acertos');
+  contem(texto, `**${pct(13, 24)}%** na 1ª`);
+  assert.ok(pct(13, 24) < 60);
+});
+
+// ---- Banners (shared/comemoracao.md, 0.3) ----
+
+test('banners de comemoração cabem em 6 linhas e 36 colunas', () => {
+  const doc = readFileSync(fileURLToPath(new URL('shared/comemoracao.md', raiz)), 'utf8');
+  const secao = doc.slice(doc.indexOf('## 2.'), doc.indexOf('## 3.'));
+  const blocos = [...secao.matchAll(/```\n([\s\S]*?)\n```/g)].map((m) => m[1]);
+  assert.equal(blocos.length, 4, 'esperava 4 banners de faixa');
+  // Valores longos de exemplo: apelido de 12 letras, 10 de 10 questões, 120 XP.
+  const exemplo = { nome: 'AnaFogueteXY', certas: '10', total: '10', xp: '120' };
+  // Emoji e símbolos fora do BMP ocupam 2 colunas no terminal.
+  const largura = (linha) => [...linha].reduce((s, ch) => s + (ch.codePointAt(0) > 0xffff ? 2 : 1), 0);
+  for (const bloco of blocos) {
+    const linhas = bloco.replace(/\{(\w+)\}/g, (_, k) => exemplo[k] ?? k).split('\n');
+    assert.ok(linhas.length <= 6, `banner com ${linhas.length} linhas`);
+    for (const l of linhas) assert.ok(largura(l) <= 36, `linha larga demais (${largura(l)}): ${l}`);
+  }
+});

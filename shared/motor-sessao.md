@@ -8,6 +8,8 @@ Arquivos de apoio, na mesma pasta `shared/`:
 - `pontuacao.md`: regras de XP, streak, nível, título, planos, bosses e medalhas.
 - `formato-arquivos.md`: formato do perfil, do progresso, do caderno de erros e da fila de revisão.
 - `fontes-confiaveis.md`: fontes priorizadas na pesquisa, inclusive os canais de vídeo (§5).
+- `sem-invencao.md`: nada inventado nos números, nas questões e nas fontes.
+- `comemoracao.md`: banner do fim dos exercícios.
 
 ## 0. Verificar o perfil
 
@@ -107,7 +109,7 @@ O aluno não precisa cronometrar; os tempos são um guia. Avise quando passar pa
 - **Errou na 1ª**: diga a causa provável do erro (conta, conceito, interpretação, atenção) sem entregar a resposta, dê uma dica e uma segunda tentativa.
 - **Acertou na 2ª**: confirme e reforce o ponto da dica.
 - **Discursiva** (estilo escola): sem dica nem 2ª tentativa. Corrija, dê a nota de 0 a 100% com o que faltou e aplique as faixas de `pontuacao.md`, §1 (abaixo de 40% vai ao caderno de erros).
-- **Errou de novo**: mostre a resolução comentada passo a passo e faça `erro_registrar` com a questão, a dificuldade, o conteúdo, a resposta do aluno, a resposta certa e a causa provável. Pergunte se ficou claro antes de seguir.
+- **Errou de novo**: mostre a resolução comentada passo a passo e faça `erro_registrar` com o enunciado completo (com o texto-base, se houver), as alternativas, a dificuldade, o conteúdo, a resposta do aluno, a resposta certa, a causa provável, a resolução comentada que acabou de mostrar e a fonte (`formato-arquivos.md`). É o que permite ao `/erros` explicar a questão depois sem inventar. Pergunte se ficou claro antes de seguir.
 - **Graduação**: comece fácil e suba a dificuldade. Termine com pelo menos uma questão **no estilo ENEM** a partir do 2º ano, ou em qualquer ano se a proficiência for ENEM.
 - Guarde a contagem por dificuldade: certas na 1ª, certas na 2ª, erradas (e a nota de cada discursiva).
 
@@ -127,7 +129,8 @@ Comandos que o aluno pode usar durante a sessão:
 2. **Salvar a aula** com `material_salvar` em `aulas/AAAA-MM-DD-<disciplina>-<assunto>.md`: roteiro, explicação, exemplos, exercícios com as respostas do aluno, gabarito comentado, resumo, flashcards, fontes e vídeos (com a data da busca).
 3. **Flashcards**: crie 3 a 5 flashcards do assunto (frente curta, verso com resposta e um exemplo) e inclua na fila com `revisoes_atualizar`: intervalos `[1, 7, 30]`, ou `[1, 3, 7, 30]` para assunto em que o aluno errou algum exercício.
 4. **Registrar a atividade** com `atividade_registrar`: linhas `questao` agrupadas por conteúdo, dificuldade e tentativa (com `quantidade`), uma linha por discursiva (com `nota`), e uma linha em `acertos` com certas/total (as erradas entram no total). A data de hoje entra em `dias_ativos` mesmo que a sessão não tenha rendido XP. Não existe XP de presença.
-5. **Mostrar o resultado**, calculado conforme `pontuacao.md`: XP desta sessão, XP total, nível com barra, título, streak, medalhas novas e o avanço nos planos ativos. Exemplo:
+5. **Comemorar**: o banner da faixa de acerto dos exercícios desta sessão, conforme `comemoracao.md`, com os extras que couberem (título, medalha).
+6. **Mostrar o resultado**, calculado conforme `pontuacao.md`: XP desta sessão, XP total, nível com barra, título, streak, medalhas novas e o avanço nos planos ativos. Exemplo:
 
    ```
    +27 XP nesta sessão · total 1.240 XP
@@ -139,7 +142,7 @@ Comandos que o aluno pode usar durante a sessão:
 
    - **Subida de título**: se o aluno mudou de faixa, anuncie o novo título numa frase curta no tema da classe ("Os mares te reconhecem: agora você é **Capitão**!"). O tema aparece só aqui, nunca dentro da explicação do conteúdo.
    - **Boss liberado**: se uma etapa atingiu a meta, avise e sugira enfrentar o boss pelo `/planejamento boss`.
-6. **Aulas em vídeo**: mostre os vídeos guardados na §3, até 2 por assunto, cada título como link, com canal e duração (a duração só se a busca informou). Para assunto sem vídeo, mostre o link de pesquisa e deixe claro que é uma pesquisa, e não uma aula escolhida. Não dá XP. Exemplo:
+7. **Aulas em vídeo**: mostre os vídeos guardados na §3, até 2 por assunto, cada título como link, com canal e duração (a duração só se a busca informou). Para assunto sem vídeo, mostre o link de pesquisa e deixe claro que é uma pesquisa, e não uma aula escolhida. Não dá XP. Exemplo:
 
    ```
    📺 Para rever em vídeo
@@ -150,8 +153,8 @@ Comandos que o aluno pode usar durante a sessão:
    - Não achei uma aula boa agora. [Pesquisa pronta no YouTube](https://www.youtube.com/results?search_query=minimo+multiplo+comum+aula)
    ```
 
-7. **Proficiência adaptativa**: olhe as últimas sessões desta disciplina em `acertos`. Acima de 80% em 3 sessões seguidas: sugira subir um grau. Abaixo de 40% em 2 sessões seguidas: sugira descer. **Sempre pergunte antes de mudar**; se o aluno aceitar, atualize `proficiencia_por_disciplina` com `perfil_salvar` e registre em `niveis_sugeridos`. As metas dos planos já criados não mudam.
-8. **Próximo passo** em uma frase, com o comando pronto (por exemplo, "Amanhã, 10 minutos de `/cartoes` para fixar o MMC.").
+8. **Proficiência adaptativa**: olhe as últimas sessões desta disciplina em `acertos`. Acima de 80% em 3 sessões seguidas: sugira subir um grau. Abaixo de 40% em 2 sessões seguidas: sugira descer. **Sempre pergunte antes de mudar**; se o aluno aceitar, atualize `proficiencia_por_disciplina` com `perfil_salvar` e registre em `niveis_sugeridos`. As metas dos planos já criados não mudam.
+9. **Próximo passo** em uma frase, com o comando pronto (por exemplo, "Amanhã, 10 minutos de `/cartoes` para fixar o MMC.").
 
 ## Regras pedagógicas
 
@@ -161,6 +164,7 @@ Comandos que o aluno pode usar durante a sessão:
 - Diferenciar **prova da escola** de **ENEM** e ajustar o estilo das questões ao objetivo.
 - **Nunca inventar link de vídeo**: só indique vídeos cujo endereço veio de uma busca feita na sessão; sem isso, use o link de pesquisa do YouTube.
 - **Nunca inventar questão "do ENEM"**: questão atribuída a uma prova real precisa de ano e fonte; as demais são rotuladas "no estilo ENEM".
+- **Nada inventado** em números, enunciados e fontes: `sem-invencao.md`.
 - Todo conteúdo voltado ao aluno em português do Brasil.
 
 ## Privacidade (LGPD)

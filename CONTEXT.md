@@ -30,6 +30,14 @@ _Evitar_: patente, cargo
 Questão errada nas duas tentativas que o aluno depois acerta numa revisão; rende XP uma única vez.
 _Evitar_: erro corrigido, revisão
 
+**Ponto forte**:
+Conteúdo com acerto de 75% ou mais em pelo menos 6 questões; **ponto fraco**, abaixo de 50%. Abaixo de 6 questões não há classificação.
+_Evitar_: matéria boa, matéria ruim, dificuldade (dificuldade é da questão)
+
+**Relatório**:
+Diagnóstico por disciplina, gerado pelo `/relatorio` só com os dados gravados do aluno, que fica salvo na pasta de estudos.
+_Evitar_: boletim, avaliação, placar (placar é a visão de XP e nível)
+
 **Medalha**:
 Conquista registrada uma única vez, com data, que não rende XP.
 _Evitar_: troféu, badge, conquista
