@@ -1,7 +1,7 @@
 # Level Up 0.2: especificação
 
 > Estado: **implementada** (PR #4); resta só a §12. Refinada no grill-with-docs em 05/12/2026; decisões de implementação incorporadas no mesmo dia.
-> Vocabulário: os termos de domínio (Nível, Dificuldade, Proficiência, Plano, Etapa, Boss etc.) seguem o [`CONTEXT.md`](CONTEXT.md).
+> Vocabulário: os termos de domínio (Nível, Dificuldade, Proficiência, Plano, Etapa, Boss etc.) seguem o [`CONTEXT.md`](../../CONTEXT.md).
 > Substitui partes do [`SPEC.md`](SPEC.md) (0.1), que fica como histórico. Onde esta especificação não fala de um tema, vale o `SPEC.md`.
 
 ## Sumário
