@@ -1,5 +1,7 @@
 # Level Up 0.3.1: dados por conteúdo para o relatório
 
+> **Histórico.** Esta spec descreve só o que mudou nesta versão e não é mais atualizada. A especificação em vigor é a [`SPEC.md`](../SPEC.md).
+
 > Estado: **implementada**. Data: 06/12/2026.
 > Revisa a [`SPEC-0.3.md`](SPEC-0.3.md) depois de uma rodada de perguntas sobre ela. Não muda XP, níveis, planos nem bosses.
 > Ajustada na [`SPEC-0.3.2.md`](SPEC-0.3.2.md): linhas antigas saem da proficiência adaptativa; empate de data na tendência.

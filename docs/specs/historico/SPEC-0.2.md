@@ -1,8 +1,10 @@
 # Level Up 0.2: especificação
 
+> **Histórico.** Esta spec descreve só o que mudou nesta versão e não é mais atualizada. A especificação em vigor é a [`SPEC.md`](../SPEC.md).
+
 > Estado: **implementada** (PR #4); resta só a §12. Refinada no grill-with-docs em 05/12/2026; decisões de implementação incorporadas no mesmo dia.
-> Vocabulário: os termos de domínio (Nível, Dificuldade, Proficiência, Plano, Etapa, Boss etc.) seguem o [`CONTEXT.md`](../../CONTEXT.md).
-> Substitui partes do [`SPEC.md`](SPEC.md) (0.1), que fica como histórico. Onde esta especificação não fala de um tema, vale o `SPEC.md`.
+> Vocabulário: os termos de domínio (Nível, Dificuldade, Proficiência, Plano, Etapa, Boss etc.) seguem o [`CONTEXT.md`](../../../CONTEXT.md).
+> Substitui partes do [`SPEC-0.1.md`](SPEC-0.1.md) (0.1), que fica como histórico. Onde esta especificação não fala de um tema, vale o `SPEC-0.1.md`.
 
 ## Sumário
 
