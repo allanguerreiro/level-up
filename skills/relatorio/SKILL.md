@@ -27,7 +27,7 @@ Arquivos de apoio (a pasta `shared/` fica na raiz do plugin, dois níveis acima 
 ## 2. Ler os dados
 
 1. `perfil_ler`. Sem perfil: oriente a rodar `/configurar-level-up`.
-2. `progresso_ler`: `acertos`, `historico`, `redacoes`. Um `progresso.json` da 0.1 é migrado antes (`pontuacao.md`, §7).
+2. `progresso_ler`: `acertos`, `historico`, `redacoes`. Em `acertos`, respeite `origem` conforme `references/classificacao.md`, §1: linhas antigas (sem `origem`) só no acerto da disciplina; simulado à parte. Um `progresso.json` da 0.1 é migrado antes (`pontuacao.md`, §7).
 3. `erros_ler`: todos os itens (abertos e resolvidos).
 4. Filtre pelo período e pela disciplina.
 
@@ -46,7 +46,9 @@ Para cada disciplina com dados, siga `references/classificacao.md`:
 
 **Redação**, se houver linhas em `redacoes` no período: última nota, melhor nota, média de cada competência (C1 a C5, arredondada para baixo) e a competência de menor média. Ação: `/redacao tema` focando nessa competência.
 
-**Simulados**: não têm disciplina; se houver no período, mostre à parte a lista com data e `certas de total`.
+**Simulados**: não têm disciplina; se houver no período (`simulados`, ou linhas `origem: simulado`), mostre à parte a lista com data e `certas de total`.
+
+**Linhas antigas**: se a disciplina tem linhas sem `origem`, diga numa linha que as sessões anteriores à 0.3.1 entram no acerto geral, mas não nos pontos fortes e fracos, porque não separavam os assuntos.
 
 ## 4. Mostrar
 
@@ -61,10 +63,10 @@ Uma disciplina por bloco, na ordem: as de `foco.dificuldade` primeiro, depois as
    ◐ Em desenvolvimento: Ligações 62% (5 de 8)
    ✖ Fraco: Mol 40% (4 de 10)
    … Dados insuficientes: Estequiometria (3 de 5 · falta 1 questão)
-   Erros: 4 no período · 3 de conceito, 1 de conta · 2 abertos
+   Erros: 4 no período · causa provável registrada: 3 de conceito, 1 de conta · 2 abertos
    O que melhorar
    1. Mol está em 40% → /quimica Mol 40 min
-   2. 3 dos 4 erros são de conceito → rever a explicação de Mol antes dos exercícios
+   2. 3 dos 4 erros têm causa provável de conceito → rever a explicação de Mol antes dos exercícios
    3. 2 erros abertos → /erros quimica
 ```
 

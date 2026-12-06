@@ -128,7 +128,7 @@ Comandos que o aluno pode usar durante a sessão:
 1. **Resumo**: 3 a 6 tópicos com o essencial do que foi visto.
 2. **Salvar a aula** com `material_salvar` em `aulas/AAAA-MM-DD-<disciplina>-<assunto>.md`: roteiro, explicação, exemplos, exercícios com as respostas do aluno, gabarito comentado, resumo, flashcards, fontes e vídeos (com a data da busca).
 3. **Flashcards**: crie 3 a 5 flashcards do assunto (frente curta, verso com resposta e um exemplo) e inclua na fila com `revisoes_atualizar`: intervalos `[1, 7, 30]`, ou `[1, 3, 7, 30]` para assunto em que o aluno errou algum exercício.
-4. **Registrar a atividade** com `atividade_registrar`: linhas `questao` agrupadas por conteúdo, dificuldade e tentativa (com `quantidade`), uma linha por discursiva (com `nota`), e uma linha em `acertos` com certas/total (as erradas entram no total). A data de hoje entra em `dias_ativos` mesmo que a sessão não tenha rendido XP. Não existe XP de presença.
+4. **Registrar a atividade** com `atividade_registrar`: linhas `questao` agrupadas por conteúdo, dificuldade e tentativa (com `quantidade`), uma linha por discursiva (com `nota`), e, em `acertos`, **uma linha por conteúdo** com certas/total (as erradas entram no total), `origem: sessao` e `sessao` = nome do arquivo da aula salva no passo 2, sem `.md` (`formato-arquivos.md`). A data de hoje entra em `dias_ativos` mesmo que a sessão não tenha rendido XP. Não existe XP de presença.
 5. **Comemorar**: o banner da faixa de acerto dos exercícios desta sessão, conforme `comemoracao.md`, com os extras que couberem (título, medalha).
 6. **Mostrar o resultado**, calculado conforme `pontuacao.md`: XP desta sessão, XP total, nível com barra, título, streak, medalhas novas e o avanço nos planos ativos. Exemplo:
 
@@ -153,7 +153,7 @@ Comandos que o aluno pode usar durante a sessão:
    - Não achei uma aula boa agora. [Pesquisa pronta no YouTube](https://www.youtube.com/results?search_query=minimo+multiplo+comum+aula)
    ```
 
-8. **Proficiência adaptativa**: olhe as últimas sessões desta disciplina em `acertos`. Acima de 80% em 3 sessões seguidas: sugira subir um grau. Abaixo de 40% em 2 sessões seguidas: sugira descer. **Sempre pergunte antes de mudar**; se o aluno aceitar, atualize `proficiencia_por_disciplina` com `perfil_salvar` e registre em `niveis_sugeridos`. As metas dos planos já criados não mudam.
+8. **Proficiência adaptativa**: olhe as últimas sessões desta disciplina em `acertos`, só as linhas com `origem: sessao`, somando as linhas de mesmo `sessao` (uma sessão com 3 conteúdos é uma sessão só). Linhas sem `origem` (anteriores à 0.3.1) valem uma sessão cada. Cartões e bosses não entram nesta conta. Acima de 80% em 3 sessões seguidas: sugira subir um grau. Abaixo de 40% em 2 sessões seguidas: sugira descer. **Sempre pergunte antes de mudar**; se o aluno aceitar, atualize `proficiencia_por_disciplina` com `perfil_salvar` e registre em `niveis_sugeridos`. As metas dos planos já criados não mudam.
 9. **Próximo passo** em uma frase, com o comando pronto (por exemplo, "Amanhã, 10 minutos de `/cartoes` para fixar o MMC.").
 
 ## Regras pedagógicas

@@ -31,8 +31,12 @@ Questão errada nas duas tentativas que o aluno depois acerta numa revisão; ren
 _Evitar_: erro corrigido, revisão
 
 **Ponto forte**:
-Conteúdo com acerto de 75% ou mais em pelo menos 6 questões; **ponto fraco**, abaixo de 50%. Abaixo de 6 questões não há classificação.
+Conteúdo com acerto de 75% ou mais em pelo menos 6 questões; **ponto fraco**, abaixo de 50%. Abaixo de 6 questões não há classificação. É uma medida **por conteúdo**, no relatório; não muda a proficiência, que é **por disciplina** e tem regra própria (sugestão de subir ou descer de grau).
 _Evitar_: matéria boa, matéria ruim, dificuldade (dificuldade é da questão)
+
+**Teste**:
+Conjunto de questões feitas de uma vez e registradas juntas em `acertos` com o mesmo identificador `sessao`: os exercícios de uma sessão de disciplina, a questão do dia dos cartões ou um boss.
+_Evitar_: prova (prova é da escola), avaliação
 
 **Relatório**:
 Diagnóstico por disciplina, gerado pelo `/relatorio` só com os dados gravados do aluno, que fica salvo na pasta de estudos.

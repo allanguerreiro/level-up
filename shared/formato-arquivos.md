@@ -88,7 +88,10 @@ Versão 2. As regras de cálculo estão em `pontuacao.md`; a migração da vers�
     { "id": "primeira-sessao", "data": "2026-12-05" }
   ],
   "acertos": [
-    { "data": "2026-12-05", "disciplina": "matematica", "assunto": "funções", "conteudo": "matematica/funcoes", "certas": 4, "total": 6 }
+    { "data": "2026-12-05", "origem": "sessao", "sessao": "2026-12-05-matematica-funcoes", "disciplina": "matematica",
+      "assunto": "funções", "conteudo": "matematica/funcoes", "certas": 4, "total": 6 },
+    { "data": "2026-12-11", "origem": "boss", "sessao": "boss-prova-quimica-2026-12-12-e1-2026-12-11", "disciplina": "quimica",
+      "assunto": "mol", "conteudo": "quimica/mol", "certas": 4, "total": 5 }
   ],
   "redacoes": [
     { "data": "2026-12-09", "tema": "…", "c1": 160, "c2": 160, "c3": 160, "c4": 160, "c5": 120, "total": 760 }
@@ -117,7 +120,13 @@ Versão 2. As regras de cálculo estão em `pontuacao.md`; a migração da vers�
   - `boss`: `plano`, `etapa` (`final` para o boss final), `resultado: vitoria`, `quantidade` (acertos). Só a primeira vitória entra aqui; as tentativas ficam no plano.
   - `entrega`: `plano`, `etapa`, `pontos` (0 a 8); `xp` é só a diferença em relação à melhor avaliação anterior.
 - `dias_ativos`: datas distintas, em ordem, com qualquer atividade de estudo, mesmo sem XP (cartões, check-in, boss perdido). É a base do streak.
-- `acertos`: uma linha por sessão, cartão ou simulado, com certas e total (inclui as erradas). Base da proficiência adaptativa e da evolução por disciplina.
+- `acertos`: certas e total (inclui as erradas) de cada teste. Base do `/relatorio`, da proficiência adaptativa e da evolução por disciplina. Desde a 0.3.1:
+  - **uma linha por conteúdo** de cada teste: uma sessão com 3 assuntos grava 3 linhas, uma para cada `conteudo`;
+  - `origem`: `sessao` (sessão de disciplina), `cartoes` (questão do dia), `boss` (vitória, derrota ou treino) ou `simulado`;
+  - `sessao`: identificador do teste, comum a todas as linhas dele. Sessão de disciplina: o nome do arquivo da aula sem `.md` (`2026-12-05-matematica-funcoes`, ou `…-2` se for a segunda do dia). Cartões: `cartoes-AAAA-MM-DD`. Boss: `boss-<id do plano>-<etapa>-AAAA-MM-DD`;
+  - `simulado`: uma linha sem `disciplina`, `conteudo` nem `sessao` (o simulado não é separado por disciplina). O `/relatorio` e a proficiência adaptativa não usam essa linha;
+  - a questão parecida do `/erros` **não** entra em `acertos` (o aluno já viu a dica);
+  - linhas sem `origem` foram gravadas antes da 0.3.1, uma por sessão, e podem misturar assuntos: contam para o acerto da disciplina, mas não para a classificação por conteúdo do `/relatorio`. Não reescreva essas linhas.
 - `resumo`: só cache para exibição. Sempre recalcular a partir do `historico` e de `dias_ativos` antes de mostrar.
 - `estudos/progresso.v1.json`: cópia do arquivo da 0.1, criada na migração. Nunca é alterada.
 

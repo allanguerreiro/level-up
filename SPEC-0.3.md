@@ -2,6 +2,7 @@
 
 > Estado: **implementada**. Data: 06/12/2026.
 > Complementa a [`SPEC-0.2.md`](SPEC-0.2.md). Não muda XP, níveis, planos nem bosses.
+> Revista na [`SPEC-0.3.1.md`](SPEC-0.3.1.md): `acertos` por conteúdo, banner dos cartões e streak do `/erros`.
 
 ## 1. Pedido
 
