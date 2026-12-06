@@ -443,3 +443,18 @@ test('bloco do CLAUDE.md lista todos os comandos do plugin', async () => {
     .map((d) => d.name);
   for (const nome of skills) contem(linha, `\`/${nome}\``);
 });
+
+// ---- Instruções da pasta do plugin (AGENTS.md e .github/copilot-instructions.md) ----
+
+test('AGENTS.md aponta para todas as skills e o copilot-instructions.md é igual a ele', async () => {
+  const { readdirSync } = await import('node:fs');
+  const agents = readFileSync(fileURLToPath(new URL('AGENTS.md', raiz)), 'utf8');
+  const copilot = readFileSync(fileURLToPath(new URL('.github/copilot-instructions.md', raiz)), 'utf8');
+  assert.equal(copilot, agents);
+  const skills = readdirSync(fileURLToPath(new URL('skills/', raiz)), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name);
+  for (const nome of skills) {
+    assert.ok(agents.includes(`skills/${nome}/SKILL.md`) || agents.includes(`\`${nome}\``), `skill ${nome} fora do AGENTS.md`);
+  }
+});
