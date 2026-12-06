@@ -381,6 +381,25 @@ test('Relatório, cenário C: linhas antigas e sessão com dois conteúdos', () 
   contem(texto, `diferença de ${tend.diff} pontos → **${tend.rotulo}**`);
 });
 
+test('Relatório, cenário D: três testes no mesmo dia, na ordem do arquivo', () => {
+  const texto = cenarioClass('D');
+  const linhas = [
+    ['2026-12-01', 'sessao', '2026-12-01-quimica-mol', 2, 10],
+    ['2026-12-06', 'boss', 'boss-prova-quimica-2026-12-12-e1-2026-12-06', 0, 5],
+    ['2026-12-06', 'sessao', '2026-12-06-quimica-mol', 9, 10],
+    ['2026-12-06', 'cartoes', 'cartoes-2026-12-06', 1, 1],
+  ];
+  for (const [data, origem, sessao, c, t] of linhas) contem(texto, `| ${data} | ${origem} | ${sessao} | ${c} | ${t} |`);
+  // sort estável: empates de data ficam na ordem do arquivo
+  const tend = tendencia(linhas.map(([d, , , c, t]) => [d, c, t]));
+  contem(texto, `2 de 15 = **${tend.anterior}%**`);
+  contem(texto, `10 de 11 = **${tend.recente}%**`);
+  contem(texto, `diferença de ${tend.diff} pontos → **${tend.rotulo}**`);
+  const outraOrdem = tendencia([linhas[0], linhas[2], linhas[1], linhas[3]].map(([d, , , c, t]) => [d, c, t]));
+  assert.equal(outraOrdem.rotulo, 'caindo ↓');
+  contem(texto, 'a metade recente seria 1 de 6 e a tendência sairia **caindo**');
+});
+
 test('exemplo de acertos em formato-arquivos.md segue o formato da 0.3.1', () => {
   const formato = readFileSync(fileURLToPath(new URL('shared/formato-arquivos.md', raiz)), 'utf8');
   const json = formato.match(/```json\n(\{\n  "versao": 2[\s\S]*?)\n```/);
