@@ -44,13 +44,13 @@ Para `/planejamento boss`. As regras de liberação, vitória e XP estão em `sh
    - XP = soma, nas acertadas, de 2 × XP de 1ª tentativa da dificuldade da questão.
    - `atividade_registrar` com `tipo: boss`, `plano`, `etapa`, `resultado: vitoria`, `quantidade` (acertos) e `xp`.
    - `plano_atualizar`: `estado: vencido` e a tentativa em `tentativas`.
-   - Mostre o XP, o novo % da meta e o que destravou (próximo mini-boss, boss final).
+   - Mostre o banner da faixa de acerto (`shared/comemoracao.md`) com a linha extra de boss derrotado, depois o XP, o novo % da meta e o que destravou (próximo mini-boss, boss final).
    - Boss final vencido com 100% da meta: plano `preparado` ("✅ Você está **Preparado** para a Prova de Química!") e confira a medalha `primeiro-preparado`. Boss final vencido sem a meta completa: diga quanto falta para ficar Preparado.
 4. **Derrota:**
    - 0 XP (não tira XP). A tentativa entra em `tentativas` com `resultado: derrota`, e a data de hoje em `dias_ativos`.
-   - Mostre os conteúdos em que o aluno errou, registre os erros no caderno (`erro_registrar`) e crie itens de revisão (`revisoes_atualizar`, intervalos `[1, 3, 7, 30]`).
+   - Mostre o banner da faixa de acerto (`shared/comemoracao.md`), sem extra. Mostre os conteúdos em que o aluno errou, registre os erros no caderno (`erro_registrar`, com os campos completos de `formato-arquivos.md`) e crie itens de revisão (`revisoes_atualizar`, intervalos `[1, 3, 7, 30]`).
    - Diga, sem tom de derrota: "Faltou pouco. Amanhã o boss estará de volta; até lá, revise X e Y." com os comandos prontos.
-5. **Treino** (boss vencido ou plano expirado): corrija e mostre o resultado, registre a tentativa como `treino`, sem XP.
+5. **Treino** (boss vencido ou plano expirado): corrija e mostre o resultado com o banner da faixa, registre a tentativa como `treino`, sem XP.
 6. As questões do boss não contam também como questões normais (sem contagem dupla). Erros do boss, se resolvidos depois, rendem XP como qualquer erro resolvido.
 
 ## 6. Banca (apresentação de trabalho)

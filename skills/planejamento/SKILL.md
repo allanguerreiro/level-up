@@ -118,7 +118,7 @@ Siga `references/bosses.md`. Resumo:
 1. `planos_ler`. Liste os bosses `liberado` (e, à parte, os já vencidos ou de planos expirados, que só podem ser refeitos como treino). Sem boss liberado: mostre o que falta para liberar o mais próximo (XP da etapa × meta).
 2. Confira se o aluno já tentou esse boss hoje (derrota): nova tentativa só a partir de amanhã.
 3. Se o boss não tem nome, crie um no tema da classe e grave no plano.
-4. Conduza a batalha sem dica e sem 2ª tentativa, registre o resultado e mostre o que mudou no plano.
+4. Conduza a batalha sem dica e sem 2ª tentativa, registre o resultado, mostre o banner de `shared/comemoracao.md` e o que mudou no plano.
 
 ## Calendários sem objetivo
 

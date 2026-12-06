@@ -6,7 +6,7 @@
 
 **Tudo fica no seu computador.** O Level Up não usa servidor, conta de terceiros nem telemetria, e não compara alunos. Não precisa de Python nem de nenhum outro programa: funciona num computador Windows, Mac ou Linux só com o agente de IA.
 
-> A especificação da versão atual está em [SPEC-0.2.md](SPEC-0.2.md), com os complementos [SPEC-0.2.1.md](SPEC-0.2.1.md) e [SPEC-0.2.2.md](SPEC-0.2.2.md) (a [SPEC.md](SPEC.md) é o histórico da 0.1). O vocabulário está em [CONTEXT.md](CONTEXT.md).
+> A especificação da versão atual está em [SPEC-0.2.md](SPEC-0.2.md), com os complementos [SPEC-0.2.1.md](SPEC-0.2.1.md), [SPEC-0.2.2.md](SPEC-0.2.2.md) e [SPEC-0.3.md](SPEC-0.3.md) (a [SPEC.md](SPEC.md) é o histórico da 0.1). O vocabulário está em [CONTEXT.md](CONTEXT.md).
 
 ## Plataformas e contas
 
@@ -86,6 +86,8 @@ Depois, reinicie o Claude Code. Para atualizar automaticamente, abra `/plugin` �
 | `/cartoes` | Cartões do dia (flashcards, questão no estilo ENEM, redação) |
 | `/checkin` | Revisão semanal dos planos e replanejamento |
 | `/placar` | Nível, título, XP, streak, planos, medalhas e evolução |
+| `/relatorio` | Relatório por disciplina: pontos fortes e fracos por conteúdo, causas dos erros e o que melhorar, com cada número mostrando a sua base; fica salvo |
+| `/erros` | Revisa o caderno de erros: por que a resposta está errada e uma dica para chegar à certa; depois, uma questão parecida para resolver o erro |
 
 ### Casos de uso
 
@@ -154,6 +156,23 @@ Escreva os assuntos separados por vírgula e a duração no fim (`30 min`, `1 ho
 | --- | --- | --- |
 | Ver XP, nível, streak e medalhas | `/placar` | "como estou indo" |
 
+**`/relatorio`: pontos fortes e fracos**
+
+| Situação | Comando | Ou peça assim |
+| --- | --- | --- |
+| Quer saber onde está bem e onde precisa melhorar | `/relatorio` | "quais são meus pontos fracos" |
+| Só uma disciplina | `/relatorio quimica` | "como estou em química?" |
+| Só o período recente | `/relatorio matematica últimas 4 semanas` | "relatório de matemática do último mês" |
+
+**`/erros`: entender o que errou**
+
+| Situação | Comando | Ou peça assim |
+| --- | --- | --- |
+| Quer entender por que errou | `/erros` | "por que errei essa?" |
+| Só os erros de uma disciplina | `/erros fisica` | "explica meus erros de física" |
+
+Nada é inventado: o relatório só usa o que está gravado na sua pasta e avisa quando ainda não há dados suficientes; o `/erros` não reconstrói enunciado que não foi salvo. Ao fim de cada sessão, dos cartões e dos bosses aparece um banner de comemoração conforme o seu acerto.
+
 Uma sessão de disciplina sempre mostra o roteiro com os tempos antes de começar, corrige os exercícios um por vez (com dica e segunda tentativa), salva a aula e soma o XP das questões acertadas. Quem usa o Copilot Free pode pedir "manda as questões de uma vez" para economizar a cota.
 
 ## Onde ficam os dados
@@ -170,7 +189,8 @@ Tudo fica **só no seu computador**, na pasta de estudos:
     ├── revisoes.json        # fila de revisão espaçada
     ├── aulas/               # aulas salvas
     ├── planos/              # planos (com etapas, metas e bosses) e agendas .ics
-    └── cartoes/             # cartões do dia
+    ├── cartoes/             # cartões do dia
+    └── relatorios/          # relatórios do /relatorio
 ```
 
 Os arquivos `AGENTS.md` e `.github/copilot-instructions.md` deixam o perfil visível também para o Codex e o GitHub Copilot, se você usar essas ferramentas na mesma pasta. Rodar `/configurar-level-up` de novo nunca apaga o seu progresso nem o que já existia nesses arquivos.
