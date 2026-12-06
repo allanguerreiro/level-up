@@ -346,15 +346,63 @@ test('Relatório, cenário B: tendência subindo e empate de causas', () => {
   assert.ok(pct(13, 24) < 60);
 });
 
+test('Relatório, cenário C: linhas antigas e sessão com dois conteúdos', () => {
+  const texto = cenarioClass('C');
+  // [data, origem, sessao, conteudo, certas, total]; origem/sessao nulos = linha anterior à 0.3.1
+  const linhas = [
+    ['2026-11-05', null, null, 'cinematica', 6, 10],
+    ['2026-12-02', 'sessao', '2026-12-02-fisica-cinematica-e-mais-1', 'cinematica', 5, 6],
+    ['2026-12-02', 'sessao', '2026-12-02-fisica-cinematica-e-mais-1', 'leis-de-newton', 1, 4],
+    ['2026-12-03', 'cartoes', 'cartoes-2026-12-03', 'leis-de-newton', 1, 1],
+    ['2026-12-04', 'boss', 'boss-prova-fisica-2026-12-10-e1-2026-12-04', 'leis-de-newton', 1, 2],
+  ];
+  for (const [data, origem, sessao, conteudo, c, t] of linhas) {
+    contem(texto, `| ${data} | ${origem ?? '(sem)'} | ${sessao ?? '(sem)'} | fisica/${conteudo} | ${c} | ${t} |`);
+  }
+  const c = linhas.reduce((s, l) => s + l[4], 0);
+  const t = linhas.reduce((s, l) => s + l[5], 0);
+  contem(texto, `Disciplina (todas as linhas): ${c} de ${t} = **${pct(c, t)}%**`);
+  const porConteudo = (nome) => linhas.filter((l) => l[1] && l[3] === nome).reduce(([sc, st], l) => [sc + l[4], st + l[5]], [0, 0]);
+  const [cc, ct] = porConteudo('cinematica');
+  contem(texto, `${cc} de ${ct} = **${pct(cc, ct)}%** → **${classifica(cc, ct)}**`);
+  const [nc, nt] = porConteudo('leis-de-newton');
+  contem(texto, `Leis de Newton: ${nc} de ${nt} = **${pct(nc, nt)}%** → **${classifica(nc, nt)}**`);
+  // Tendência por teste: linhas com o mesmo sessao somadas; cada linha antiga é um teste.
+  const testes = new Map();
+  linhas.forEach((l, i) => {
+    const chave = l[2] ?? `antiga-${i}`;
+    const atual = testes.get(chave) ?? [l[0], 0, 0];
+    testes.set(chave, [atual[0], atual[1] + l[4], atual[2] + l[5]]);
+  });
+  assert.equal(testes.size, 4);
+  const tend = tendencia([...testes.values()]);
+  contem(texto, `Metade anterior 12 de 20 = **${tend.anterior}%**`);
+  contem(texto, `metade recente 2 de 3 = **${tend.recente}%**`);
+  contem(texto, `diferença de ${tend.diff} pontos → **${tend.rotulo}**`);
+});
+
+test('exemplo de acertos em formato-arquivos.md segue o formato da 0.3.1', () => {
+  const formato = readFileSync(fileURLToPath(new URL('shared/formato-arquivos.md', raiz)), 'utf8');
+  const json = formato.match(/```json\n(\{\n  "versao": 2[\s\S]*?)\n```/);
+  const dados = JSON.parse(json[1].replace('"…"', '"tema"'));
+  for (const linha of dados.acertos) {
+    assert.ok(['sessao', 'cartoes', 'boss'].includes(linha.origem), `origem inválida: ${linha.origem}`);
+    assert.ok(linha.sessao && linha.conteudo.startsWith(`${linha.disciplina}/`));
+  }
+});
+
 // ---- Banners (shared/comemoracao.md, 0.3) ----
 
 test('banners de comemoração cabem em 6 linhas e 36 colunas', () => {
   const doc = readFileSync(fileURLToPath(new URL('shared/comemoracao.md', raiz)), 'utf8');
-  const secao = doc.slice(doc.indexOf('## 2.'), doc.indexOf('## 3.'));
-  const blocos = [...secao.matchAll(/```\n([\s\S]*?)\n```/g)].map((m) => m[1]);
-  assert.equal(blocos.length, 4, 'esperava 4 banners de faixa');
-  // Valores longos de exemplo: apelido de 12 letras, 10 de 10 questões, 120 XP.
-  const exemplo = { nome: 'AnaFogueteXY', certas: '10', total: '10', xp: '120' };
+  const faixas = doc.slice(doc.indexOf('## 2.'), doc.indexOf('## 3.'));
+  const cartoes = doc.slice(doc.indexOf('## 3.'), doc.indexOf('## 4.'));
+  const banners = (secao) => [...secao.matchAll(/```\n([\s\S]*?)\n```/g)].map((m) => m[1]);
+  assert.equal(banners(faixas).length, 4, 'esperava 4 banners de faixa');
+  assert.equal(banners(cartoes).length, 1, 'esperava 1 banner dos cartões');
+  const blocos = [...banners(faixas), ...banners(cartoes)];
+  // Valores longos de exemplo: apelido de 12 letras, 10 de 10 questões, 120 XP, streak de 365 dias.
+  const exemplo = { nome: 'AnaFogueteXY', certas: '10', total: '10', xp: '120', streak: '365' };
   // Emoji e símbolos fora do BMP ocupam 2 colunas no terminal.
   const largura = (linha) => [...linha].reduce((s, ch) => s + (ch.codePointAt(0) > 0xffff ? 2 : 1), 0);
   for (const bloco of blocos) {

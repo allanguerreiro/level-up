@@ -8,7 +8,7 @@ argument-hint: "[disciplina | conteúdo]"
 
 > **Caminhos:** se algum caminho ainda mostrar a variável CLAUDE_PLUGIN_ROOT sem substituição (acontece fora do Claude), ela é a raiz do plugin: a pasta dois níveis acima da pasta desta skill. Caminhos que começam com `shared/` também partem dessa raiz.
 
-Volta às questões erradas com calma: **por que errou** e **uma dica** para chegar à resposta certa. A explicação em si não dá XP; resolver o erro com uma questão parecida dá (uma vez por erro).
+Volta às questões erradas com calma: **por que errou** e **uma dica** para chegar à resposta certa. A explicação em si não dá XP nem conta para o streak; tentar uma questão parecida conta para o streak, e acertá-la resolve o erro e dá XP (uma vez por erro).
 
 Argumentos recebidos: `$ARGUMENTS`
 
@@ -52,7 +52,7 @@ Sua resposta: 6 · Resposta certa: 36
 Liste os múltiplos de 18 (18, 36, 54…) e pare no primeiro que também é múltiplo de 12.
 ```
 
-- **Por que está errada**: parta da `Causa provável` gravada (conta, conceito, interpretação, atenção) e mostre onde, na resposta do aluno, o raciocínio desviou. Se a causa não foi gravada, diga isso e explique só o que dá para ver comparando as duas respostas.
+- **Por que está errada**: parta da `Causa provável` gravada (conta, conceito, interpretação, atenção), apresentada como "causa provável registrada", nunca como certeza, e mostre onde, na resposta do aluno, o raciocínio desviou. Se a causa não foi gravada, diga isso e explique só o que dá para ver comparando as duas respostas.
 - **Dica**: um passo ou uma pergunta que leva à resposta certa, sem fazer a conta inteira. Quando não houver uma dica possível sem dar a resposta (por exemplo, uma data histórica para memorizar), diga isso e mostre de onde vem a resposta.
 - **Resolução completa** só se o aluno pedir ("mostra a resolução"). Use a `Resolução` gravada; sem ela, resolva passo a passo a partir do enunciado gravado.
 - **Divergência**: se a sua resolução não chega à `Resposta certa` gravada, siga `sem-invencao.md`, §3: mostre as duas, diga onde diverge e peça para conferir no material de origem. Não troque a resposta do caderno.
@@ -69,7 +69,7 @@ Depois da explicação, ofereça: "Quer tentar uma questão parecida? Se acertar
 
 ## 5. Encerrar
 
-1. `atividade_registrar` só com a data de hoje em `dias_ativos` (revisar erros é atividade de estudo; sem XP de presença). Os XP de erro resolvido já foram registrados pelo `erro_resolver`.
+1. **Streak**: só se o aluno tentou **pelo menos uma questão parecida** (§4), acertando ou não, faça `atividade_registrar` com a data de hoje em `dias_ativos` (sem XP de presença). Só ler explicações não conta como dia ativo; se o streak estiver em risco, sugira os `/cartoes`. Os XP de erro resolvido já foram registrados pelo `erro_resolver`. A questão parecida **não** entra em `acertos`.
 2. Mostre quantos itens foram vistos, quantos foram resolvidos e quantos seguem abertos.
 3. Próximo passo em uma frase, com o comando pronto: o conteúdo com mais erros abertos (`/<disciplina> <assunto> 30 min`) ou `/relatorio <disciplina>`.
 

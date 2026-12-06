@@ -51,7 +51,8 @@ Para `/planejamento boss`. As regras de liberação, vitória e XP estão em `sh
    - Mostre o banner da faixa de acerto (`shared/comemoracao.md`), sem extra. Mostre os conteúdos em que o aluno errou, registre os erros no caderno (`erro_registrar`, com os campos completos de `formato-arquivos.md`) e crie itens de revisão (`revisoes_atualizar`, intervalos `[1, 3, 7, 30]`).
    - Diga, sem tom de derrota: "Faltou pouco. Amanhã o boss estará de volta; até lá, revise X e Y." com os comandos prontos.
 5. **Treino** (boss vencido ou plano expirado): corrija e mostre o resultado com o banner da faixa, registre a tentativa como `treino`, sem XP.
-6. As questões do boss não contam também como questões normais (sem contagem dupla). Erros do boss, se resolvidos depois, rendem XP como qualquer erro resolvido.
+6. **Em qualquer resultado** (vitória, derrota ou treino), registre em `acertos` uma linha por conteúdo das questões do boss, com `origem: boss`, `sessao: boss-<id do plano>-<etapa>-AAAA-MM-DD` e certas/total daquele conteúdo (`formato-arquivos.md`). Discursiva conta como certa com nota de 70% ou mais. Guarde o `conteudo` de cada questão ao montá-las (§3) para isso.
+7. As questões do boss não contam também como questões normais no `historico` (sem contagem dupla de XP). Erros do boss, se resolvidos depois, rendem XP como qualquer erro resolvido.
 
 ## 6. Banca (apresentação de trabalho)
 

@@ -6,7 +6,7 @@
 
 **Tudo fica no seu computador.** O Level Up não usa servidor, conta de terceiros nem telemetria, e não compara alunos. Não precisa de Python nem de nenhum outro programa: funciona num computador Windows, Mac ou Linux só com o agente de IA.
 
-> A especificação da versão atual está em [SPEC-0.2.md](SPEC-0.2.md), com os complementos [SPEC-0.2.1.md](SPEC-0.2.1.md), [SPEC-0.2.2.md](SPEC-0.2.2.md) e [SPEC-0.3.md](SPEC-0.3.md) (a [SPEC.md](SPEC.md) é o histórico da 0.1). O vocabulário está em [CONTEXT.md](CONTEXT.md).
+> A especificação da versão atual está em [SPEC-0.2.md](SPEC-0.2.md), com os complementos [SPEC-0.2.1.md](SPEC-0.2.1.md), [SPEC-0.2.2.md](SPEC-0.2.2.md), [SPEC-0.3.md](SPEC-0.3.md) e [SPEC-0.3.1.md](SPEC-0.3.1.md) (a [SPEC.md](SPEC.md) é o histórico da 0.1). O vocabulário está em [CONTEXT.md](CONTEXT.md).
 
 ## Plataformas e contas
 
@@ -171,7 +171,7 @@ Escreva os assuntos separados por vírgula e a duração no fim (`30 min`, `1 ho
 | Quer entender por que errou | `/erros` | "por que errei essa?" |
 | Só os erros de uma disciplina | `/erros fisica` | "explica meus erros de física" |
 
-Nada é inventado: o relatório só usa o que está gravado na sua pasta e avisa quando ainda não há dados suficientes; o `/erros` não reconstrói enunciado que não foi salvo. Ao fim de cada sessão, dos cartões e dos bosses aparece um banner de comemoração conforme o seu acerto.
+Nada é inventado: o relatório só usa o que está gravado na sua pasta e avisa quando ainda não há dados suficientes; o `/erros` não reconstrói enunciado que não foi salvo. Ao fim de cada sessão e de cada boss aparece um banner de comemoração conforme o seu acerto; nos cartões, um banner de dia feito com o seu streak.
 
 Uma sessão de disciplina sempre mostra o roteiro com os tempos antes de começar, corrige os exercícios um por vez (com dica e segunda tentativa), salva a aula e soma o XP das questões acertadas. Quem usa o Copilot Free pode pedir "manda as questões de uma vez" para economizar a cota.
 

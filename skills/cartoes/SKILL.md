@@ -73,8 +73,8 @@ Se houver mais de 5 vencidos, use os 5 mais atrasados e diga quantos ficaram par
 ## 6. Encerrar e registrar
 
 1. Salve o cartão com `material_salvar` em `cartoes/AAAA-MM-DD.md`: flashcards com o resultado, questão com resposta e correção, item de redação e frase de incentivo.
-2. `atividade_registrar`: a data de hoje entra em `dias_ativos` (os flashcards contam para o streak, sem XP). Se a questão foi acertada, registre uma linha `questao` com `dificuldade: enem`, a `tentativa` e o `conteudo`; errada nas duas, só a linha em `acertos`.
-3. Mostre o banner de `comemoracao.md` pela questão do dia (1 de 1 ou 0 de 1; flashcards não entram na conta) e, abaixo, o XP ganho (se houver), streak atualizado, nível e título, avanço nos planos e medalhas novas (`pontuacao.md`), e quantos cartões vencem amanhã.
+2. `atividade_registrar`: a data de hoje entra em `dias_ativos` (os flashcards contam para o streak, sem XP). Se a questão foi acertada, registre uma linha `questao` com `dificuldade: enem`, a `tentativa` e o `conteudo`; errada nas duas, sem linha no `historico`. Em qualquer caso, uma linha em `acertos` com `origem: cartoes`, `sessao: cartoes-AAAA-MM-DD`, o `conteudo` e certas/total da questão (1 de 1 ou 0 de 1). Os flashcards não entram em `acertos`.
+3. Mostre o banner "dia feito" de `comemoracao.md` (§3) e, abaixo, o XP ganho (se houver), streak atualizado, nível e título, avanço nos planos e medalhas novas (`pontuacao.md`), e quantos cartões vencem amanhã.
 
 Rodar de novo no mesmo dia mostra o cartão já feito, sem XP extra (passo 2).
 
